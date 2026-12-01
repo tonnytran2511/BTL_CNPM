@@ -68,4 +68,4 @@ Phiên ở cổng hỏng chuyển interrupted; scheduled không tăng pin, charg
 - Lịch đỗ đã ở trạng thái `cancelled` mà bị hủy lại (kể cả với Idempotency-Key khác) là thao tác không có tác dụng: hệ thống trả 201 với trạng thái `cancelled`.
 - Hủy lần hai giữ nguyên bản ghi hủy lần đầu (người hủy, thời điểm), không ghi thêm lịch sử và không đổi chỗ đỗ hay cổng sạc.
 - Người không phải chủ lịch vẫn nhận 403 như thông thường.
-- Quy tắc do Duy Tân (T26) và Mai Anh thống nhất ngày [ngày chốt]. Mã 201 cho thao tác không làm gì hơi lệch so với 200, nhóm giữ nguyên để không đổi code sau khi đóng băng chức năng.
+- Quy tắc do Duy Tân (T26) và Mai Anh thống nhất ngày 23-11-2026. Mã 201 cho thao tác không làm gì hơi lệch so với 200, nhóm giữ nguyên để không đổi code sau khi đóng băng chức năng.
