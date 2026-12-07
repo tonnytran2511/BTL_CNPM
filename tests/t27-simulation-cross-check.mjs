@@ -280,9 +280,7 @@ export async function checkT27({ t, request, pool, operator, student }) {
         );
         return id;
       };
-      const source =
-        "00000000-0000-4000-8000-" +
-        randomUUID().replaceAll("-", "").slice(0, 12);
+      const source = randomUUID();
       await pool.query(
         "INSERT INTO hubs(id,code,name,location) VALUES($1,$2,'T27 advice source','Temporary database')",
         [source, randomUUID()],
@@ -296,7 +294,7 @@ export async function checkT27({ t, request, pool, operator, student }) {
         200,
       );
       const target = await makeHub();
-      const vehicle = (
+      const fixtureVehicle = (
         await pool.query(
           "INSERT INTO vehicles(code,hub_id,type,battery_percent,status) VALUES($1,$2,'electric_bicycle',80,'available') RETURNING id",
           [randomUUID(), source],
@@ -304,17 +302,29 @@ export async function checkT27({ t, request, pool, operator, student }) {
       ).rows[0].id;
       await pool.query(
         "UPDATE parking_spaces SET status='occupied',vehicle_id=$2 WHERE hub_id=$1",
-        [source, vehicle],
+        [source, fixtureVehicle],
       );
-      // Stable low UUID selects this donor before the seed Hubs.
+      // Ensure at least one donor exists, then follow the actual recommendation
+      // and persisted eligible IDs rather than relying on fixture UUID order.
       const run = ok(
         await post("/simulations/runs", { ...base, hubId: target }),
       );
       const advice = run.result.recommendations[0];
       assert.equal(advice.kind, "review_redistribution");
-      assert.equal(advice.sourceHubId, source);
       assert.equal(advice.targetHubId, target);
       assert.equal(advice.quantity, 1);
+      const snapshot = (
+        await pool.query("SELECT snapshot FROM simulation_runs WHERE id=$1", [
+          run.id,
+        ])
+      ).rows[0].snapshot;
+      const vehicle = snapshot.resources.find(
+        (resource) => resource.hubId === advice.sourceHubId,
+      )?.eligibleVehicleIds[0];
+      assert.ok(
+        vehicle,
+        "recommendation donor must have a snapshotted eligible vehicle",
+      );
       const order = ok(
         await post("/redistributions", {
           sourceHubId: advice.sourceHubId,

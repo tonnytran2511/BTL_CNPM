@@ -204,7 +204,7 @@
     "tests/hub-management.test.mjs": "f2491ae0c3713159ada4c671db9baa522a4ba8072f59d400de53802e54137ab8",
     "tests/mobility-check.mjs": "de69755ec09b5fbae1551fc1ad7fc88f05e58cb4d11ad83fd99104405d9a4fa4",
     "tests/mobility-unit.test.mjs": "8ae5e739bb983a886553fc1d96f08f93bbf9bd5e38952b025d4a3d83715efb87",
-    "tests/operations.test.mjs": "65d112f621a70a6e5387353da0d4bbe6c13d630ad100249d10250477c8a165da",
+    "tests/operations.test.mjs": "11355d469bf9109f0df97bb9fe564299eb578d5a98574c2d2d0bf9a9251ffe8b",
     "tests/release-check.mjs": "61e75c628c619e88ba2ad8319e2b5ee4f646f03f19dffc6c5c1e66eebd3d7fe1",
     "tests/rental-charging-check.mjs": "1a5830ce643eeec8259ef120620f685a2617725cc6a1e28065d583724a2317a2",
     "tests/rental-hardening.test.mjs": "42e9acbd3f1cc191cdee7a43e4ebc29a76c49d7ba58f74aa5d57fdd70f867327",
@@ -215,7 +215,7 @@
     "tests/scenarios-check.mjs": "08575ff2a38932627215cdf109e3b2a08ee00394af3489f81429e0684aa15796",
     "tests/scenarios.test.mjs": "780d6a92e5a31b03e670c81bb71e4ed9997cfcc513a153c32718883647cc61e1",
     "tests/simulation.test.mjs": "0456393c82c1368525f033fac66240999834e38a8ccd183c10ae0bd1820d9234",
-    "tests/t27-simulation-cross-check.mjs": "145a35ba76c6d91ae459798fd0641813d1f25202961cc70307abf1601444215f",
+    "tests/t27-simulation-cross-check.mjs": "253b2e8a951104b8dcf7e27639b2cd0f5c1425cc3ec887cfbc391ad79a90dd2c",
     "tests/t27-simulation-cross.test.mjs": "fe1bc38de71d611b7c9983f9f9066ab56e3c8268679023cc6805394fd19fc453",
     "tests/t38-check.mjs": "053e1acb269bc6212f9e3d9e30b80429ddca139b199af9dde39e2d23c6559d50",
     "tests/transaction-check.mjs": "0f25f9b00687782a7782f3352aa12122c558d5abfa7b5c4d457bd37a2f86ca4e",
@@ -229,7 +229,16 @@
     "main-clean-install.txt": "ba25488f1c93b941cfae3a17b5fdc09d688a13c56a4983bec43cac06970a9e14",
     "parking-full.txt": "adf75ccc6281b25c3c9b3751022e072d982eff0fbb71e531abd70b82bce91287",
     "recorded-ui-verification.json": "6ffec2e20b5b1b713dcd0cfc0fd363660fcf84a04fa02a9f17d336eadfaca499",
+    "reviewed-clean-install.txt": "7a7ed5a23850c28d6ddeb133dc94bba3b63c8ba3aad8e4af58bfa35f19696a06",
     "t28-after-fix.txt": "9e592e3dc1ce03190ea9c734d9abfddad01b007a494030b9a5a26ec4d108135c",
-    "t28-before-fix.txt": "281f7f80a35c8809f5b58d4ef88da116ef49299fc223bd4e8fbca194b9712ffd"
-  }
+    "t28-before-fix.txt": "281f7f80a35c8809f5b58d4ef88da116ef49299fc223bd4e8fbca194b9712ffd",
+    "t28-direct-before-fix.txt": "fb549fa53a3f5c0a412eedd4c995e04d0eec3b96ba33ae6c0cfab046f43717f1"
+  },
+  "reviewedAt": "2026-12-07T16:37:49.148580+00:00",
+  "reviewAdditions": [
+    "IT36 donor and vehicle taken from persisted recommendation/snapshot",
+    "T28 same Idempotency-Key after incident resolution",
+    "T28 deterministic reservation wait on incident writer lock",
+    "T28 baseline direct request returned 201 instead of 409"
+  ]
 }

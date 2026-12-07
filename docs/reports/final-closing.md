@@ -16,7 +16,7 @@ Local ban đầu ở `91c4308`. Đã fast-forward tới main `0033d21cb7aa8a98ad
 
 Đợt này chạy lại ứng viên cùng T28 trên macOS trong thư mục sạch: **142 API và 63 web pass, không fail/skip**. Cài dependency, tạo cấu hình mới, format và build pass. Sáu case T27 nằm trong số 142, không cộng lại vào tổng.
 
-Claude review runner/teardown và fixture, ghi nhận giới hạn Windows chưa được chạy lại. Giới hạn hai test file đồng thời không loại bỏ các request race bên trong suite. Fixture IT-36 chủ động đặt donor UUID thấp để kiểm tra workflow của một nguồn xác định; không khẳng định bao phủ mọi thứ tự chọn donor. Test cuối để lại lệnh `in_progress` trong cluster tạm rồi harness hủy toàn bộ DB; không tác động DB vận hành. Các thay đổi fixture hoặc thêm assertion seed sau T27 phải xem lại thứ tự chạy này.
+Claude review runner/teardown và fixture, ghi nhận giới hạn Windows chưa được chạy lại. Giới hạn hai test file đồng thời không loại bỏ các request race bên trong suite. Đã bỏ phụ thuộc UUID thấp trong IT-36: test đọc source từ recommendation thật và ID xe đủ điều kiện từ snapshot đã lưu. Test cuối để lại lệnh `in_progress` trong cluster tạm rồi harness hủy toàn bộ DB; không tác động DB vận hành. Các thay đổi fixture hoặc thêm assertion seed sau T27 phải xem lại thứ tự chạy này. Chưa chứng minh đã loại hết EBUSY trên Windows; không diễn giải một lần retest xanh thành kết luận đó.
 
 Đã kiểm tra mọi hash log gốc: cả 11 hash khớp khi chuyển LF đang lưu trong Git về CRLF của Windows. Giữ hash lịch sử, bổ sung `repositoryEvidenceSha256` cho đúng byte LF hiện tại. Các cờ chưa commit/push trong manifest là trạng thái tại execution gốc; ghi chú mới phân biệt với remote commit đã tồn tại. Chưa có xác nhận Mai Anh đã tự review/giải thích, nên không tự đánh T27 Hoàn thành trên master plan.
 
@@ -24,9 +24,9 @@ Claude review runner/teardown và fixture, ghi nhận giới hạn Windows chưa
 
 **T28-R01, P2:** tạo chuyến, báo sự cố khi xe `in_use`, trả xe thành công. Trip trở thành `completed` và xe về Hub đích, nhưng `/vehicles` vẫn liệt kê xe có incident `open`; thao tác đặt trực tiếp cũng thiếu guard incident. Pickup T17 có guard nên người dùng có thể bị kẹt ở lượt đặt không thể nhận.
 
-Regression mới trong `tests/operations.test.mjs` thất bại trên main tại assertion tìm kiếm (`true !== false`). Sửa RentalRepository lọc incident khi tìm và ReservationService kiểm tra lại qua RentalTx sau khóa xe, trả 409 trước ghi reservation. Operations vẫn sở hữu việc tạo/resolve incident. Không đổi trạng thái maintenance hoặc đóng sự cố thay module khác.
+Regression mới trong `tests/operations.test.mjs` thất bại trên main tại assertion tìm kiếm (`true !== false`). Lần bổ sung theo review đặt assertion API trước và tái hiện trực tiếp **201 thay vì 409** trên source main. Sửa RentalRepository lọc incident khi tìm và ReservationService kiểm tra lại qua RentalTx sau khóa xe, trả 409 trước ghi reservation. Operations vẫn sở hữu việc tạo/resolve incident. Không đổi trạng thái maintenance hoặc đóng sự cố thay module khác.
 
-Sau sửa suite operations **14/14 pass**: xe trả còn incident bị ẩn/chặn đặt trực tiếp, không tạo reservation active; có hai incident thì resolve một vẫn bị chặn; resolve hết mới xuất hiện/đặt lại được; lịch sử trip cũ vẫn completed. Hồi quy đầy đủ 142 API/63 web pass. [Log trước/sau và cài mới](../test-runs/2026-12-07-final-closing/) giữ kết quả thực. Chưa giả xác nhận test chéo của Quỳnh Anh hoặc review của Duy Tân.
+Sau sửa suite operations **14/14 pass**: xe trả còn incident bị ẩn/chặn đặt trực tiếp, không tạo reservation active; có hai incident thì resolve một vẫn bị chặn; resolve hết mới xuất hiện/đặt lại được; lịch sử trip cũ vẫn completed. Cùng key từng trả 409 được dùng lại thành công sau resolve. Race tất định giữ khóa xe ở client ghi incident, quan sát request đặt thực sự bị chặn qua PostgreSQL rồi commit incident; request đặt phải trả 409, xe vẫn available và không sinh reservation. Hồi quy đầy đủ 142 API/63 web pass. [Log trước/sau và cài mới](../test-runs/2026-12-07-final-closing/) giữ kết quả thực. Chưa giả xác nhận test chéo của Quỳnh Anh hoặc review của Duy Tân.
 
 ## Report, slide và video
 
