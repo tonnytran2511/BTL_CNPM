@@ -1,5 +1,7 @@
 # Bàn giao tuần 2 và phần Minh Tường tuần 3
 
+**Cập nhật 07/12/2026:** phần dưới giữ lịch sử bàn giao tháng 10. Main đã tới `0033d21`; ứng viên `codex/final-closing` bổ sung T27, sửa T28 và có 142 API/63 web pass. Bộ ZIP cũ trên Drive không chứa bản mới. Nguồn bằng chứng, đóng góp và các gate video thuyết trình/LMS nằm tại [final-closing.md](final-closing.md). Lịch thuyết trình đã được Tường xử lý; yêu cầu tiếp theo từ mail giảng viên 01/12 là quay video thuyết trình và tải vào chỗ nộp report trên LMS. Không dùng demo 3 phút thay bản ghi trình bày đầy đủ, không tự xác nhận đã nộp.
+
 Đối chiếu bảng Công việc ngày 28/10/2026: T15–22, T36–37 đã hoàn thành/merge trước phiên này; công việc còn lại tuần 2 là T23–25. Phần Minh Tường tuần 3 là T29, T32–34; phần Cả nhóm T30/T31 được chuẩn bị đầu vào, không nhận thay xác nhận của chủ việc.
 
 Nguồn bảng: https://docs.google.com/spreadsheets/d/1z_K4Uaoy2dUGKJMkAiStlnrZ-ia73v0YJb8wn87KDRo/edit?gid=1474635418#gid=1474635418. Ngày bắt đầu/deadline là kế hoạch nội bộ, không phải hạn nộp chính thức. Không sửa lịch hay tự ghi xác nhận nộp.

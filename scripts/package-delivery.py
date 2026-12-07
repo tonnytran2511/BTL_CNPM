@@ -13,6 +13,10 @@ import zipfile
 from datetime import datetime, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+if subprocess.check_output(
+    ["git", "status", "--porcelain", "--untracked-files=normal"], cwd=ROOT, text=True
+).strip():
+    raise SystemExit("Commit the reviewed candidate before packaging; working tree is not clean.")
 OUTPUT = ROOT / ".local" / "submission"
 OUTPUT.mkdir(parents=True, exist_ok=True)
 ASSETS = {
@@ -57,6 +61,8 @@ files["HUONG-DAN.txt"] = (
     "Quay lai: npx playwright install chromium; npm run demo:record.\n"
     "Xem README.md va docs/reports/week2-week3-delivery.md de biet pham vi/gioi han.\n"
     "File nay chua phai bien nhan nop. Can nop dung cong/han giang vien cong bo.\n"
+    "Video 3 phut la demo; khong thay video thuyet trinh giang vien yeu cau.\n"
+    "Doc source/docs/reports/final-closing.md de xem gate va bang chung hien tai.\n"
 ).encode("utf-8")
 manifest = {
     "createdAt": datetime.now(timezone.utc).isoformat(),

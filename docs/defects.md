@@ -1,5 +1,9 @@
 # Defect / gap log tích hợp T14 — cập nhật 23/10/2026
 
+## T28 — cập nhật 07/12/2026
+
+**T28-R01 / P2 / rental:** xe đã trả nhưng còn incident `open` vẫn xuất hiện trong tìm kiếm và được đặt trực tiếp; pickup T17 từ chối khiến lượt đặt không thể nhận. Regression HTTP/PostgreSQL fail trước sửa. RentalRepository loại xe có incident mở khi tìm; ReservationService kiểm tra lại sau khóa xe trước đặt, giữ ranh giới module và history. Suite operations 14/14 và cài mới đầy đủ 142 API/63 web pass. Nhiều incident phải được xử lý hết mới cho đặt lại; không tự đổi maintenance/resolve incident. Log tại [execution 07/12](test-runs/2026-12-07-final-closing/). Bản sửa trong ứng viên chờ tích hợp; xác nhận sinh viên/video/LMS tại [final-closing](reports/final-closing.md). Các ghi nhận dưới đây là lịch sử.
+
 Nguồn: [demo T14](../demo/T14-integrated-demo.md), đọc code/API trên main sau PR #11 và yêu cầu bảng phân công. P1: chặn gate/phạm vi bắt buộc; P2: cần xử lý hoặc xác minh, chưa chặn các luồng đã demo. “Chưa triển khai” và “chưa xác minh” không đồng nghĩa lỗi đã tái hiện trong ứng dụng. Cột tái hiện giữ ghi nhận ban đầu ngày 20/10; cột trạng thái phản ánh kiểm tra lại ngày 23/10 tại [bàn giao T14/T35](../demo/T14-t35-completion.md).
 
 | ID / mức độ   | Loại / owner                                           | Bước tái hiện và mong đợi / thực tế                                                                                                                            | Trạng thái / kiểm tra lại                                                                                                                                                                    |

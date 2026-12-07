@@ -776,6 +776,78 @@ test(
             ).rows[0].status,
             "open",
           );
+
+          // Returning a vehicle closes the trip, not its unresolved incident.
+          // Search and a direct/stale reservation must agree with pickup safety.
+          const visible = async () =>
+            (await call("GET", "/vehicles", student)).body.vehicles.some(
+              (vehicle) => vehicle.id === activeVehicleId,
+            );
+          assert.equal(await visible(), false);
+          assert.equal(
+            (
+              await post(
+                "/vehicle-reservations",
+                { vehicleId: activeVehicleId },
+                student,
+              )
+            ).status,
+            409,
+          );
+          assert.equal(
+            (await states([activeVehicleId]))[0].status,
+            "available",
+          );
+          assert.equal(
+            (
+              await pool.query(
+                "SELECT count(*)::int AS count FROM vehicle_reservations WHERE vehicle_id=$1 AND status='active'",
+                [activeVehicleId],
+              )
+            ).rows[0].count,
+            0,
+          );
+          const secondIncident = await post("/incidents", {
+            resourceType: "vehicle",
+            resourceId: activeVehicleId,
+            description: "T28: second unresolved incident after return",
+          });
+          assert.equal(secondIncident.status, 201);
+          assert.equal(
+            (await post(`/incidents/${activeIncident.body.id}/resolve`)).status,
+            201,
+          );
+          assert.equal(await visible(), false);
+          assert.equal(
+            (
+              await post(
+                "/vehicle-reservations",
+                { vehicleId: activeVehicleId },
+                student,
+              )
+            ).status,
+            409,
+          );
+          assert.equal(
+            (await post(`/incidents/${secondIncident.body.id}/resolve`)).status,
+            201,
+          );
+          assert.equal(await visible(), true);
+          assert.equal(
+            (
+              await post(
+                "/vehicle-reservations",
+                { vehicleId: activeVehicleId },
+                student,
+              )
+            ).status,
+            201,
+          );
+          const history = await call("GET", "/trips", student);
+          assert.equal(
+            history.body.find((item) => item.id === trip.body.id)?.status,
+            "completed",
+          );
         },
       );
       await t.test(

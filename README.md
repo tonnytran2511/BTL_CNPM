@@ -16,7 +16,7 @@ Nền tảng bài tập lớn CNPM HK261, nhóm 5 người. Frontend React/TypeS
 
 Đã tích hợp thuê xe (tìm, đặt/hủy/hết hạn, nhận/trả, history, idempotency), xe cá nhân và lịch đỗ, phân bổ/phiên sạc và phục hồi cổng hỏng, Hub CRUD, sự cố/điều chuyển và operation log. Simulation có ba kịch bản, baseline/scenario, timeline, đề xuất và lịch sử lưu riêng. Mọi số liệu vận hành lấy từ API/database.
 
-Bản ứng viên tuần 2 và bàn giao leader tuần 3: [báo cáo](docs/reports/system-report.md), [kết quả tích hợp](docs/test-runs/2026-10-28-release.md), [gate và bộ nộp](docs/reports/week2-week3-delivery.md). Các xác nhận demo của thành viên, rehearsal và nộp bài ghi riêng; kiểm thử kỹ thuật không thay các xác nhận đó.
+Bản bàn giao cập nhật 07/12: [báo cáo](docs/reports/system-report.md), [evidence T27/T28 và gate cuối](docs/reports/final-closing.md), [kết quả cài mới](docs/test-runs/2026-12-07-final-closing/). Lịch sử tuần 2–3 tại [bàn giao cũ](docs/reports/week2-week3-delivery.md). Các xác nhận demo của thành viên, video thuyết trình, rehearsal và biên nhận LMS ghi riêng; kiểm thử kỹ thuật không thay các xác nhận đó.
 
 ## Setup
 

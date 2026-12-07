@@ -246,7 +246,7 @@ stateDiagram-v2
   maintenance --> available: xử lý xong và kiểm tra xe
 ```
 
-Các chuyển reserve/cancel/expire/pickup/return, charging và redistributing đã có service. maintenance là trạng thái dữ liệu hỗ trợ, incident xe không tự chuyển sang maintenance. Trường hợp sự cố khi reserved/in_use/charging cần chủ module thiết kế thêm; không cho phép cập nhật status tùy ý.
+Các chuyển reserve/cancel/expire/pickup/return, charging và redistributing đã có service. maintenance là trạng thái dữ liệu hỗ trợ, incident xe không tự chuyển sang maintenance. T28 kiểm tra incident `open` khi tìm/đặt xe, kể cả xe vừa trả; đặt kiểm tra sau khóa xe trong transaction. Pickup tiếp tục kiểm tra T17; trả xe không đóng sự cố và không xóa lịch sử. Workflow cứu hộ/chủ động xử lý chuyến bị ảnh hưởng còn cần thiết kế thêm; không cho phép cập nhật status tùy ý.
 
 ## Thuê xe: reservation và trip (T06, migration 003)
 

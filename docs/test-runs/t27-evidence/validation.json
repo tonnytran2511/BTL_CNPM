@@ -38,5 +38,19 @@
     "format.txt": "a988432afe96ff0699411bc354f2e9b1dd2ae16d2a537199430b443274743978",
     "reservation-retest.txt": "09af8cafbf851ff36033dd5a4f86793be6e3f1afaf930e512705293b8a696df5"
   },
-  "evidenceNormalization": "UTF-8 LF; trailing whitespace and blank EOF lines removed; original .log retained locally"
+  "evidenceNormalization": "Repository files are UTF-8 LF. Original evidenceSha256 values describe CRLF bytes; repositoryEvidenceSha256 describes the tracked LF bytes. Historical committed/merged/pushed flags are as of the original execution, not current branch status.",
+  "evidenceSha256Encoding": "Historical Windows execution: UTF-8 CRLF; reconstruct CRLF from repository LF bytes to verify these original hashes.",
+  "repositoryEvidenceSha256": {
+    "01-initial-regression.txt": "c1da76e5dd35f9d01766a45e3c157149024bb04e9073e19e9555a4ed507ce17d",
+    "02-initial-web-build.txt": "4d9d2ad403ce392056f05110e736214b95cf271843cb3f84463461a943a1993f",
+    "03-unbounded-regression.txt": "d12fe37776d81af1615e7f715b858d6ba8593b450531004808b183827e1023fa",
+    "04-bounded-regression.txt": "eb67c27d3d5f46908602b74bbeda47bda8897a056297250c47d427dc9f3d92cb",
+    "05-final-regression.txt": "56c4fb9abf83a9b23cc65bc09ba84550fc02b31a4db0e6c1cb864e120df391f1",
+    "build.txt": "2b0ce5126e0f6fd18a352f35817fbb78e6438feb168c7815e53bf38700ce10b3",
+    "changed-format.txt": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+    "demo-retest.txt": "b04683bdca9b7e532f06fd2382960a7f6bede1392990c3e3b11788f3d2f3c730",
+    "engine.txt": "a4b503f1fca42a8000015889621fb719313946b14b4199eb7edafb19387976e6",
+    "format.txt": "878a2c33a82adc06260445e2d235a1d045d7aef9757c0bea589dcba72b3681d4",
+    "reservation-retest.txt": "bc5b85c3217d2c2f917f6cf99147f0e70d820a5a5172d9fd704fa26d0ce972d9"
+  }
 }

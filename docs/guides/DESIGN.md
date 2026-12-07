@@ -1,5 +1,9 @@
 # Smart E-Mobility Hub — định hướng thiết kế
 
+## T27/T28 — ứng viên bàn giao ngày 07/12/2026
+
+T27 kế thừa commit Mai Anh `727129b`: oracle simulation, bất biến 19 bảng vận hành, history/revalidation, IPC cleanup Windows và giới hạn số test file chạy cùng lúc. Không đổi engine hoặc giới hạn nghiệp vụ. T28 tái hiện xe đã trả nhưng còn incident `open` vẫn xuất hiện/đặt được. RentalRepository lọc incident khi tìm; ReservationService dùng RentalTx kiểm tra lại sau khóa xe trước khi đặt. Không tự resolve incident hoặc đổi maintenance, không cập nhật dữ liệu module vận hành. Hợp đồng phản hồi giữ nguyên, trả 409 cho lượt đặt mới bị chặn. Regression kiểm tra nhiều incident, khôi phục sau resolve và history completed. Bằng chứng và trạng thái review/tích hợp hiện tại tại `docs/reports/final-closing.md`; không coi xác minh AI là nghiệm thu sinh viên.
+
 ## T22/T36 — 25/10/2026, baseline implementation chờ review
 
 Ba kịch bản resource-flow-v1 thuần dùng snapshot chung REPEATABLE READ READ ONLY qua HubsService, MobilitySnapshotService và rental projection. Parking loại chỗ đã hứa trong horizon; charging dùng queue BR-07 T19 và giả định service time công khai. History riêng simulation_runs lưu snapshot/params/limits/result/model/actor; retry key không nhân bản. Không tự áp dụng recommendation. Công thức/đề xuất/giới hạn tại docs/scenarios.md, contract tại packages/contracts/scenarios.ts. Giả định cần review nhóm, không thay quy tắc vận hành T19/T21 hoặc dự báo đã xác thực. T13 giữ nguyên.

@@ -1,5 +1,7 @@
 # T27 — kiểm thử chéo Simulation với đỗ/sạc
 
+Ghi chú đối chiếu 07/12/2026: đây là execution lịch sử, không mô tả trạng thái Git hiện tại. Commit nguồn `727129b` đã có trên remote và được đưa vào ứng viên `codex/final-closing`; trạng thái tích hợp mới tại [final-closing](../reports/final-closing.md). Hash gốc trong `validation.json` khớp chính xác khi dựng lại CRLF; trường `repositoryEvidenceSha256` bổ sung hash LF đang được Git lưu. Giữ nguyên kết quả và trạng thái execution ban đầu. Chưa chạy lại Windows trong đợt 07/12.
+
 - Execution: T27-20261105, ngày 05/11/2026 (Asia/Saigon).
 - Thư mục thực hiện: `C:\Users\Mai Anh\Downloads\BTL_T27_Work\BTL_CNPM`.
 - Nhánh: `t27/simulation-cross-testing`; base `3478f56ed49ca08310ec652be41b3414cc309464`.

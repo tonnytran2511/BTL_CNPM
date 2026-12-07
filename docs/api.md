@@ -125,7 +125,7 @@ Mỗi request frontend có deadline `VITE_API_TIMEOUT_MS` từ cấu hình công
 
 ## GET /vehicles (T06, đã triển khai)
 
-Query tùy chọn: `hubId` (UUID), `type` (`electric_bicycle` | `electric_motorcycle`), `minBatteryPercent` (0–100). Chỉ trả xe `available` ở Hub `active` có pin không thấp hơn `minimumRentalBatteryPercent` trong bảng `settings`; bộ lọc của người dùng chỉ có thể nâng ngưỡng này lên. Response: `{minimumBatteryPercent, vehicles: RentableVehicle[]}` sắp xếp theo pin giảm dần. Chưa phân trang.
+Query tùy chọn: `hubId` (UUID), `type` (`electric_bicycle` | `electric_motorcycle`), `minBatteryPercent` (0–100). Chỉ trả xe `available` ở Hub `active` có pin không thấp hơn `minimumRentalBatteryPercent` trong bảng `settings` và không có incident xe `open`; bộ lọc của người dùng chỉ có thể nâng ngưỡng này lên. Response: `{minimumBatteryPercent, vehicles: RentableVehicle[]}` sắp xếp theo pin giảm dần. Chưa phân trang.
 
 ## Đặt / hủy xe (T07, đã triển khai)
 
@@ -137,7 +137,7 @@ Mọi endpoint cần đăng nhập (cookie session). `userId` lấy từ session
 | POST /vehicle-reservations            | `VehicleReservationView`   | 201; body `{vehicleId}` sai 400; xe không tồn tại 404; xe không còn đặt được 409               |
 | POST /vehicle-reservations/:id/cancel | `VehicleReservationView`   | 200; id sai 400; không tồn tại 404; không phải chủ 403; không còn `active` hoặc đã hết hạn 409 |
 
-- Đặt xe (BR-01): xe phải `available`, thuộc Hub `active`, pin không thấp hơn `minimumRentalBatteryPercent`. Xe chuyển `reserved`, tạo reservation `active` với `expiresAt = now + reservationHoldMinutes` (settings, tính bằng đồng hồ DB). Tất cả trong một transaction; hai người đặt cùng xe thì đúng một người thành công (khóa hàng xe + cập nhật có điều kiện + unique index `vehicle_reservations_active_vehicle_idx`).
+- Đặt xe (BR-01/BR-10): xe phải `available`, thuộc Hub `active`, pin không thấp hơn `minimumRentalBatteryPercent` và không có incident xe `open`. Service kiểm tra lại incident sau khi khóa xe; request trực tiếp hoặc danh sách tìm kiếm cũ vẫn trả 409 khi có sự cố. Xe chuyển `reserved`, tạo reservation `active` với `expiresAt = now + reservationHoldMinutes` (settings, tính bằng đồng hồ DB). Tất cả trong một transaction; hai người đặt cùng xe thì đúng một người thành công (khóa hàng xe + cập nhật có điều kiện + unique index `vehicle_reservations_active_vehicle_idx`). Trả xe không đóng incident: xe chỉ trở lại kết quả tìm kiếm/được đặt khi mọi incident xe đã được xử lý và các điều kiện còn lại hợp lệ.
 - Hủy xe: chỉ chủ lượt đặt, chỉ khi `active`. Reservation thành `cancelled` (`closedAt` được ghi) và xe `reserved → available` bằng cập nhật có điều kiện: nếu xe đã bị đổi sang trạng thái khác (ví dụ sự cố, BR-10) thì không ghi đè.
 - Lỗi vẫn theo dạng `{statusCode, code: "HTTP_<status>", message}`; chưa có mã lỗi nghiệp vụ riêng.
 - Hết hạn (T16, BR-01): reservation `active` có `expires_at <= now()` (đồng hồ DB) chuyển `expired`, ghi `closedAt`, xe `reserved → available` (cập nhật có điều kiện, không ghi đè xe đã sang trạng thái khác) trong một transaction, khóa theo thứ tự reservation → xe. Được kích hoạt bởi: scheduler nội bộ chu kỳ `reservationExpirySweepSeconds`; trước khi đặt xe, liệt kê lượt đặt, tìm xe; và khi hủy một lượt đã quá hạn (commit việc nhả xe rồi trả 409). Quét lặp/song song an toàn vì từng reservation được khóa và kiểm tra lại.

@@ -490,6 +490,11 @@ export class RentalRepository {
         WHERE h.status = 'active'
           AND v.status = 'available'
           AND v.battery_percent >= $1
+          AND NOT EXISTS (
+            SELECT 1 FROM incidents i
+             WHERE i.resource_type = 'vehicle' AND i.resource_id = v.id
+               AND i.status = 'open'
+          )
           AND ($2::uuid IS NULL OR v.hub_id = $2::uuid)
           AND ($3::text IS NULL OR v.type = $3::text)
         ORDER BY v.battery_percent DESC, h.name, v.code`,
