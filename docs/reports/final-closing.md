@@ -10,6 +10,8 @@ Local ban đầu ở `91c4308`. Đã fast-forward tới main `0033d21cb7aa8a98ad
 
 Ứng viên `codex/final-closing` giữ author commit T27 của Mai Anh `727129b`, bổ sung bản sửa T28, tài liệu và bộ trình bày được đồng bộ. Trạng thái PR/CI của ứng viên phải được đối chiếu riêng với main; không dùng CI main cũ để chứng nhận thay đổi mới.
 
+[PR #26](https://github.com/tonnytran2511/BTL_CNPM/pull/26) được mở dạng nháp để review bộ cuối. Head kỹ thuật `e3b8a2d` có cả [push CI](https://github.com/tonnytran2511/BTL_CNPM/actions/runs/47869103489) và [PR CI](https://github.com/tonnytran2511/BTL_CNPM/actions/runs/47869295513) pass trên Ubuntu/Node 22, gồm cài mới/build/test và UI. Các thay đổi lời dẫn/speaker notes sau head này không thay code ứng dụng; CI head cuối vẫn cần được đọc riêng.
+
 ## T27 — evidence đã tìm thấy và tích hợp vào ứng viên
 
 [Execution gốc](../test-runs/2026-11-05-t27-cross-simulation.md) và thư mục `t27-evidence/` có hai oracle engine, bốn subtest HTTP/PostgreSQL; kiểm tra ba scenario, history, giới hạn tài nguyên, đề xuất và bất biến 19 bảng vận hành. Bản gốc có kết quả Windows 140 API/62 web; đây là lịch sử execution, không phải số test của ứng viên mới.
@@ -19,6 +21,8 @@ Local ban đầu ở `91c4308`. Đã fast-forward tới main `0033d21cb7aa8a98ad
 Claude review runner/teardown và fixture, ghi nhận giới hạn Windows chưa được chạy lại. Giới hạn hai test file đồng thời không loại bỏ các request race bên trong suite. Đã bỏ phụ thuộc UUID thấp trong IT-36: test đọc source từ recommendation thật và ID xe đủ điều kiện từ snapshot đã lưu. Test cuối để lại lệnh `in_progress` trong cluster tạm rồi harness hủy toàn bộ DB; không tác động DB vận hành. Các thay đổi fixture hoặc thêm assertion seed sau T27 phải xem lại thứ tự chạy này. Chưa chứng minh đã loại hết EBUSY trên Windows; không diễn giải một lần retest xanh thành kết luận đó.
 
 Đã kiểm tra mọi hash log gốc: cả 11 hash khớp khi chuyển LF đang lưu trong Git về CRLF của Windows. Giữ hash lịch sử, bổ sung `repositoryEvidenceSha256` cho đúng byte LF hiện tại. Các cờ chưa commit/push trong manifest là trạng thái tại execution gốc; ghi chú mới phân biệt với remote commit đã tồn tại. Chưa có xác nhận Mai Anh đã tự review/giải thích, nên không tự đánh T27 Hoàn thành trên master plan.
+
+Gói review Claude đã tải về và được đọc lại: log Linux/Node 22 của main+T27, hash CRLF/LF và ví dụ donor khác làm fixture cũ fail. `git merge-tree` dựng lại đúng tree `b7593e36155752c890fc0e26ad8894f4c63041a2`. Bản sao chọn lọc tại [claude-review](../test-runs/2026-12-07-final-closing/claude-review/). Log này chưa có guard T28 mới, nên không dùng làm chứng cứ T28 đã pass; CI ứng viên và execution macOS kiểm chứng phần đó.
 
 ## T28 — xe đã trả nhưng còn sự cố mở
 
@@ -33,6 +37,8 @@ Sau sửa suite operations **14/14 pass**: xe trả còn incident bị ẩn/ch�
 Report Markdown/PDF và cả hai file PPTX được cập nhật theo kết quả mới; slide giữ 10 trang, speaker notes và phân vai. Video demo 3 phút được quay lại từ ứng viên trên DB/Chromium tạm, không dùng tài khoản hoặc DB vận hành. Manifest của bộ ZIP ghi commit và hash từng payload; script đóng gói từ chối working tree chưa commit để tránh nộp source cũ.
 
 Phản hồi giảng viên ngày 01/12 trong Gmail trường đã được đọc trực tiếp: không còn slot tuần 50, nhóm có thể quay **video thuyết trình** rồi tải vào chỗ nộp report trên LMS để thầy xem xét. Video demo 3 phút chỉ là phần trình diễn, chưa phải video thuyết trình khoảng 20 phút theo rubric. Chưa xác minh có bản ghi thuyết trình đầy đủ của nhóm. Không tự tạo giọng thành viên hoặc coi giọng tổng hợp là bằng chứng từng người đã trình bày.
+
+Tường xác nhận trong chat ngày 07/12: **chưa có video thuyết trình và biên nhận**; nhóm sẽ tự thu âm. Đã chuẩn bị [lời dẫn và thời lượng 20 phút](presentation-narration.md), phân vai đề xuất và speaker notes cho 10 slide. Demo chiếm ba phút tại 15:30–18:30. Chưa đánh dấu T32/video thuyết trình hoàn thành; cần bản ghi giọng thật và review của nhóm.
 
 ## Đóng góp thành viên và gate còn cần xác nhận
 

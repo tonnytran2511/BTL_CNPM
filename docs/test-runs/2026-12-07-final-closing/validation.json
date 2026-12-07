@@ -185,7 +185,7 @@
     "scripts/env.mjs": "2957e1991d9e1fb50cffbb607b19a7c688e83f06d734e9700dc9d1e026e85f89",
     "scripts/local-db.mjs": "bcfdfc1a5d21ed837a0b75b0d0dffbe22fa7628b7b753704bbc9061fe76c8961",
     "scripts/migrate.mjs": "765b2c3b42896705df5df007c14d3dd495f6bf223e7eb9736957631691ca2e3a",
-    "scripts/package-delivery.py": "20fadfee99bb946534569117ca25d03790d78f874472a5a071197b8abb35ff7e",
+    "scripts/package-delivery.py": "d1a5c5c119a845631eafd2e714e28306a8066f41197effbb68e4251766535332",
     "scripts/record-demo.mjs": "f54adc6c533950466baf47ff5e78a8087ff2d8b5b69e912ae4102dc67c116113",
     "scripts/seed.mjs": "a1ec0e11f22888b2a1fa803af56e45aa40625bb1478b61ae9b5da9ca744ae89c",
     "scripts/setup-env.mjs": "ff0516b2fd0ddfd40497ba9386714187745f8f1477e9f08184eac6081dd1c0ea",
@@ -240,5 +240,6 @@
     "T28 same Idempotency-Key after incident resolution",
     "T28 deterministic reservation wait on incident writer lock",
     "T28 baseline direct request returned 201 instead of 409"
-  ]
+  ],
+  "packagingNote": "Packaging documentation update after test execution adds the team narration to the bundle; final clean-tree packaging is checked separately."
 }

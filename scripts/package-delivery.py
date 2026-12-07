@@ -24,6 +24,7 @@ ASSETS = {
     "Trinh-bay.pptx": ROOT / "demo/delivery/Smart-E-Mobility-Hub-final.pptx",
     "Demo-3-phut.mp4": ROOT / "demo/delivery/Smart-E-Mobility-Hub-demo.mp4",
     "Demo-3-phut.srt": ROOT / "demo/delivery/Smart-E-Mobility-Hub-demo.srt",
+    "Loi-dan-thuyet-trinh.md": ROOT / "docs/reports/presentation-narration.md",
 }
 for source in ASSETS.values():
     if not source.is_file() or source.stat().st_size == 0:
@@ -56,6 +57,7 @@ files["HUONG-DAN.txt"] = (
     "3. Demo-3-phut.mp4: video 180 giay, H.264/AAC; giong doc tong hop Linh.\n"
     "4. Demo-3-phut.srt: phu de tieng Viet; video cung co tieu de tung canh.\n"
     "5. source/: ma nguon, lockfile, migration, tai lieu va bang chung.\n\n"
+    "6. Loi-dan-thuyet-trinh.md: moc 20 phut, phan vai de xuat; nhom tu thu am.\n\n"
     "CAI MOI: Node >=22.13; cd source; npm ci; npm run setup:env;\n"
     "npm run build; npm test. Demo DB tam: npm run demo:t14.\n"
     "Quay lai: npx playwright install chromium; npm run demo:record.\n"

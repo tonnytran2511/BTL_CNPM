@@ -139,4 +139,4 @@ Bộ trình bày và lịch rehearsal nằm trong [bàn giao tuần 2–3](week2
 
 ### 6.1 Khai báo Generative AI
 
-Codex hỗ trợ triển khai, review kỹ thuật, tạo regression, chạy test/Chrome smoke, đối chiếu tài liệu và soạn báo cáo/slide theo yêu cầu Minh Tường. Các đợt trước được lưu ở [ai-usage.md](../ai-usage.md). Nhóm phải đọc, sửa, xác nhận số liệu và tự giải thích thiết kế/test/phần mình. Báo cáo không khẳng định sinh viên đã review hoặc nghiệm thu nội dung do AI soạn khi chưa có xác nhận.
+Codex hỗ trợ triển khai, review kỹ thuật, tạo regression, chạy test/Chrome smoke, đối chiếu tài liệu và soạn báo cáo/slide theo yêu cầu Minh Tường; Claude hỗ trợ review độc lập. Các đợt trước được lưu ở [ai-usage.md](../ai-usage.md). Theo lựa chọn Tường, nhóm tự thu âm phần thuyết trình; [lời dẫn, phân vai và thời lượng](presentation-narration.md) đã được chuẩn bị và đặt vào speaker notes. Chưa có video thuyết trình hoặc biên nhận LMS theo xác nhận Tường ngày 07/12. Nhóm phải đọc, sửa, xác nhận số liệu và tự giải thích thiết kế/test/phần mình. Báo cáo không khẳng định sinh viên đã review hoặc nghiệm thu nội dung do AI soạn khi chưa có xác nhận.

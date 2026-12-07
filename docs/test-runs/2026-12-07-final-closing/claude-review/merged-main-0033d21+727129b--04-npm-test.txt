@@ -1,0 +1,899 @@
+
+> smart-e-mobility-hub@0.1.0 test
+> npm run test:api && npm run test:web
+
+
+> smart-e-mobility-hub@0.1.0 test:api
+> npm run build -w @emobility/api && node scripts/test-api.mjs
+
+
+> @emobility/api@0.1.0 build
+> tsc -p tsconfig.json
+
+TAP version 13
+# Subtest: BR-07 long waiting requests lead with FIFO, even ahead of urgent/low battery
+ok 1 - BR-07 long waiting requests lead with FIFO, even ahead of urgent/low battery
+  ---
+  duration_ms: 1.351014
+  type: 'test'
+  ...
+# Subtest: BR-07 urgency, low battery, deadlines and stable IDs break ties
+ok 2 - BR-07 urgency, low battery, deadlines and stable IDs break ties
+  ---
+  duration_ms: 0.282906
+  type: 'test'
+  ...
+# Subtest: Priority is deterministic and does not mutate caller data
+ok 3 - Priority is deterministic and does not mutate caller data
+  ---
+  duration_ms: 0.319241
+  type: 'test'
+  ...
+# Subtest: Changing configured urgency and waiting thresholds changes order at the boundary
+ok 4 - Changing configured urgency and waiting thresholds changes order at the boundary
+  ---
+  duration_ms: 0.127431
+  type: 'test'
+  ...
+# Subtest: disposable demo shuts down with an open Vite HMR websocket and removes its cluster
+ok 5 - disposable demo shuts down with an open Vite HMR websocket and removes its cluster
+  ---
+  duration_ms: 2236.212579
+  type: 'test'
+  ...
+# Subtest: T15 all server failures redact internal messages in responses and logs
+ok 6 - T15 all server failures redact internal messages in responses and logs
+  ---
+  duration_ms: 1.018662
+  type: 'test'
+  ...
+# Subtest: T08 safe client error details survive the shared filter
+ok 7 - T08 safe client error details survive the shared filter
+  ---
+  duration_ms: 0.634934
+  type: 'test'
+  ...
+# Subtest: T15 validation messages remain actionable and client errors keep their status
+ok 8 - T15 validation messages remain actionable and client errors keep their status
+  ---
+  duration_ms: 0.327427
+  type: 'test'
+  ...
+# Subtest: Foundation against isolated PostgreSQL and real HTTP server
+    # Subtest: T20 charging failure, recovery and incident integration
+    ok 1 - T20 charging failure, recovery and incident integration
+      ---
+      duration_ms: 1617.86099
+      type: 'test'
+      ...
+    # Subtest: T19 rental charging lifecycle and cross-module races
+    ok 2 - T19 rental charging lifecycle and cross-module races
+      ---
+      duration_ms: 1044.733926
+      type: 'test'
+      ...
+    # Subtest: T19 private charging workflow
+    ok 3 - T19 private charging workflow
+      ---
+      duration_ms: 435.588229
+      type: 'test'
+      ...
+    # Subtest: Mai Anh parking and charging integration
+    ok 4 - Mai Anh parking and charging integration
+      ---
+      duration_ms: 677.305856
+      type: 'test'
+      ...
+    # Subtest: T18 concurrent parking and charging allocation safety
+    ok 5 - T18 concurrent parking and charging allocation safety
+      ---
+      duration_ms: 544.318827
+      type: 'test'
+      ...
+    # Subtest: T26 cross-check of parking and charging boundaries
+    ok 6 - T26 cross-check of parking and charging boundaries
+      ---
+      duration_ms: 794.030374
+      type: 'test'
+      ...
+    # Subtest: T14/T35 Hub management integration and incident race
+    ok 7 - T14/T35 Hub management integration and incident race
+      ---
+      duration_ms: 539.314195
+      type: 'test'
+      ...
+    # Subtest: shared transaction commits, rolls back and enforces read-only snapshots
+    ok 8 - shared transaction commits, rolls back and enforces read-only snapshots
+      ---
+      duration_ms: 213.806887
+      type: 'test'
+      ...
+    # Subtest: config uses environment and unauthenticated routes are protected
+    ok 9 - config uses environment and unauthenticated routes are protected
+      ---
+      duration_ms: 8.621229
+      type: 'test'
+      ...
+    # Subtest: invalid credentials, role injection and invalid DTO rejected
+    ok 10 - invalid credentials, role injection and invalid DTO rejected
+      ---
+      duration_ms: 74.572201
+      type: 'test'
+      ...
+    # Subtest: T15 integrated routes enforce authentication and operator permissions with consistent errors
+    ok 11 - T15 integrated routes enforce authentication and operator permissions with consistent errors
+      ---
+      duration_ms: 68.692112
+      type: 'test'
+      ...
+    # Subtest: T15 rental mutations update overview, Hub detail and student Hub list through real APIs
+    ok 12 - T15 rental mutations update overview, Hub detail and student Hub list through real APIs
+      ---
+      duration_ms: 53.002805
+      type: 'test'
+      ...
+    # Subtest: sessions do not expose credentials; authorization is server-side
+    ok 13 - sessions do not expose credentials; authorization is server-side
+      ---
+      duration_ms: 6.649168
+      type: 'test'
+      ...
+    # Subtest: T13 operator simulation validates requests and leaves operational tables unchanged
+    ok 14 - T13 operator simulation validates requests and leaves operational tables unchanged
+      ---
+      duration_ms: 100.742499
+      type: 'test'
+      ...
+    # Subtest: T22 scenarios, persisted history, permissions, retries and operational isolation
+    ok 15 - T22 scenarios, persisted history, permissions, retries and operational isolation
+      ---
+      duration_ms: 230.926602
+      type: 'test'
+      ...
+    # Subtest: seed is idempotent; Hub counts match actual database resources
+    ok 16 - seed is idempotent; Hub counts match actual database resources
+      ---
+      duration_ms: 8.440691
+      type: 'test'
+      ...
+    # Subtest: resource mutations and configured threshold affect dashboard dynamically
+    ok 17 - resource mutations and configured threshold affect dashboard dynamically
+      ---
+      duration_ms: 17.356977
+      type: 'test'
+      ...
+    # Subtest: inactive Hub excluded for students; expired holds free capacity; empty Hub supported
+    ok 18 - inactive Hub excluded for students; expired holds free capacity; empty Hub supported
+      ---
+      duration_ms: 28.998278
+      type: 'test'
+      ...
+    # Subtest: snapshot is consistent and read-only; database constraints enforce valid core data
+    ok 19 - snapshot is consistent and read-only; database constraints enforce valid core data
+      ---
+      duration_ms: 10.232288
+      type: 'test'
+      ...
+    # Subtest: T29 all operator route families reject anonymous/student before mutation
+    ok 20 - T29 all operator route families reject anonymous/student before mutation
+      ---
+      duration_ms: 123.463758
+      type: 'test'
+      ...
+    # Subtest: T23 rental return, charging interruption/recovery and redistribution share the same vehicle
+    ok 21 - T23 rental return, charging interruption/recovery and redistribution share the same vehicle
+      ---
+      duration_ms: 263.151934
+      type: 'test'
+      ...
+    # Subtest: T29 saved simulation remains read-only and stale dispatch is revalidated
+    ok 22 - T29 saved simulation remains read-only and stale dispatch is revalidated
+      ---
+      duration_ms: 117.806547
+      type: 'test'
+      ...
+# T27 operational tables=19; before/after SHA256=ae8de547e30cfc983946bfd9727e48fc44c2c70bf33937c192f5e82faf945eac
+    # Subtest: T27 IT-33/35: HTTP projection excludes bookings, live holds and failed/open-incident chargers; all operational tables unchanged
+    ok 23 - T27 IT-33/35: HTTP projection excludes bookings, live holds and failed/open-incident chargers; all operational tables unchanged
+      ---
+      duration_ms: 154.329318
+      type: 'test'
+      ...
+    # Subtest: T27 IT-32: HTTP invalid resources/time rejected without simulation history or operational writes
+    ok 24 - T27 IT-32: HTTP invalid resources/time rejected without simulation history or operational writes
+      ---
+      duration_ms: 136.150887
+      type: 'test'
+      ...
+    # Subtest: T27 IT-33/35: old report remains immutable after real booking consumes a modeled free space
+    ok 25 - T27 IT-33/35: old report remains immutable after real booking consumes a modeled free space
+      ---
+      duration_ms: 115.621705
+      type: 'test'
+      ...
+    # Subtest: T27 IT-36: dispatch from actual recommendation revalidates reserved source and full destination
+    ok 26 - T27 IT-36: dispatch from actual recommendation revalidates reserved source and full destination
+      ---
+      duration_ms: 219.97625
+      type: 'test'
+      ...
+    # Subtest: current account role and activation take effect on an existing session
+    ok 27 - current account role and activation take effect on an existing session
+      ---
+      duration_ms: 81.459396
+      type: 'test'
+      ...
+    # Subtest: login rotates the current session and stores only a token hash
+    ok 28 - login rotates the current session and stores only a token hash
+      ---
+      duration_ms: 137.875368
+      type: 'test'
+      ...
+    # Subtest: login rate limit and Secure cookie config enforced on an isolated API instance
+    ok 29 - login rate limit and Secure cookie config enforced on an isolated API instance
+      ---
+      duration_ms: 632.515643
+      type: 'test'
+      ...
+    # Subtest: cross-origin mutations rejected; logout revokes existing token immediately
+    ok 30 - cross-origin mutations rejected; logout revokes existing token immediately
+      ---
+      duration_ms: 12.747561
+      type: 'test'
+      ...
+    # Subtest: API survives closed idle connections and reconnects
+    ok 31 - API survives closed idle connections and reconnects
+      ---
+      duration_ms: 13.438969
+      type: 'test'
+      ...
+    1..31
+ok 9 - Foundation against isolated PostgreSQL and real HTTP server
+  ---
+  duration_ms: 10598.878698
+  type: 'test'
+  ...
+# Subtest: T35 DTOs validate Hub, capacity and charging point input
+ok 10 - T35 DTOs validate Hub, capacity and charging point input
+  ---
+  duration_ms: 7.114685
+  type: 'test'
+  ...
+# Subtest: T35 rejects capacity above persisted configuration or occupied/held resources
+ok 11 - T35 rejects capacity above persisted configuration or occupied/held resources
+  ---
+  duration_ms: 1.638239
+  type: 'test'
+  ...
+# Subtest: T35 reduces only removable spaces and creates unique DB-backed space codes
+ok 12 - T35 reduces only removable spaces and creates unique DB-backed space codes
+  ---
+  duration_ms: 0.740031
+  type: 'test'
+  ...
+# Subtest: T35 protects Hub and charging point records with open incidents
+ok 13 - T35 protects Hub and charging point records with open incidents
+  ---
+  duration_ms: 0.650049
+  type: 'test'
+  ...
+# Subtest: T35 locks a charging point before checking incidents and deleting it
+ok 14 - T35 locks a charging point before checking incidents and deleting it
+  ---
+  duration_ms: 0.466888
+  type: 'test'
+  ...
+# Subtest: Mobility DTO rejects missing nested vehicle, spoofed owner, invalid pin and time without timezone
+ok 15 - Mobility DTO rejects missing nested vehicle, spoofed owner, invalid pin and time without timezone
+  ---
+  duration_ms: 9.685873
+  type: 'test'
+  ...
+# Subtest: Parking service enforces ownership, configured duration, active Hub and capacity
+ok 16 - Parking service enforces ownership, configured duration, active Hub and capacity
+  ---
+  duration_ms: 1.777491
+  type: 'test'
+  ...
+# Subtest: Charging requires ownership, physical presence and a higher target; students cannot charge rental vehicles
+ok 17 - Charging requires ownership, physical presence and a higher target; students cannot charge rental vehicles
+  ---
+  duration_ms: 1.198965
+  type: 'test'
+  ...
+# Subtest: Allocation reuses the caller transaction and rejects missing source or full target
+ok 18 - Allocation reuses the caller transaction and rejects missing source or full target
+  ---
+  duration_ms: 1.225947
+  type: 'test'
+  ...
+# Subtest: Operations and rental integration against real PostgreSQL
+    # Subtest: operators only; invalid/blank/spoofed payloads rejected before writes
+    ok 1 - operators only; invalid/blank/spoofed payloads rejected before writes
+      ---
+      duration_ms: 52.893627
+      type: 'test'
+      ...
+    # Subtest: incident actor/time, revalidation at start, resolve and terminal-state guards
+    ok 2 - incident actor/time, revalidation at start, resolve and terminal-state guards
+      ---
+      duration_ms: 135.905392
+      type: 'test'
+      ...
+    # Subtest: pending/cancel does not move vehicles; active Hub/source/duplicate checks
+    ok 3 - pending/cancel does not move vehicles; active Hub/source/duplicate checks
+      ---
+      duration_ms: 102.580513
+      type: 'test'
+      ...
+    # Subtest: start rejects changed Hub or one busy vehicle without partial writes
+    ok 4 - start rejects changed Hub or one busy vehicle without partial writes
+      ---
+      duration_ms: 48.395038
+      type: 'test'
+      ...
+    # Subtest: two orders race for the same fleet: one start succeeds
+    ok 5 - two orders race for the same fleet: one start succeeds
+      ---
+      duration_ms: 44.792882
+      type: 'test'
+      ...
+    # Subtest: completion moves a vehicle and its parking allocation atomically
+    ok 6 - completion moves a vehicle and its parking allocation atomically
+      ---
+      duration_ms: 81.573493
+      type: 'test'
+      ...
+    # Subtest: redistribution Hub locks allow concurrent reservation foreign-key checks
+    ok 7 - redistribution Hub locks allow concurrent reservation foreign-key checks
+      ---
+      duration_ms: 16.449798
+      type: 'test'
+      ...
+    # Subtest: rental reservation and redistribution start cannot both claim a vehicle
+    ok 8 - rental reservation and redistribution start cannot both claim a vehicle
+      ---
+      duration_ms: 33.291073
+      type: 'test'
+      ...
+    # Subtest: expired rental reservation releases its vehicle for redistribution
+    ok 9 - expired rental reservation releases its vehicle for redistribution
+      ---
+      duration_ms: 49.325941
+      type: 'test'
+      ...
+    # Subtest: T28 incidents on reserved and rented vehicles preserve rental history
+    ok 10 - T28 incidents on reserved and rented vehicles preserve rental history
+      ---
+      duration_ms: 95.423061
+      type: 'test'
+      ...
+    # Subtest: failure after claiming vehicles rolls back the complete start
+    ok 11 - failure after claiming vehicles rolls back the complete start
+      ---
+      duration_ms: 31.15289
+      type: 'test'
+      ...
+    # Subtest: T38 stale recommendation: source resources change before execution
+    ok 12 - T38 stale recommendation: source resources change before execution
+      ---
+      duration_ms: 356.824305
+      type: 'test'
+      ...
+    # Subtest: T38 stale recommendation: destination resources change before execution
+    ok 13 - T38 stale recommendation: destination resources change before execution
+      ---
+      duration_ms: 364.817763
+      type: 'test'
+      ...
+    1..13
+ok 19 - Operations and rental integration against real PostgreSQL
+  ---
+  duration_ms: 3673.591345
+  type: 'test'
+  ...
+# Subtest: T17 rental error handling and Idempotency-Key against real PostgreSQL
+    # Subtest: pickup is refused when the held vehicle's battery fell below the minimum
+    ok 1 - pickup is refused when the held vehicle's battery fell below the minimum
+      ---
+      duration_ms: 64.293811
+      type: 'test'
+      ...
+    # Subtest: pickup is refused while the vehicle has an open incident, then allowed once resolved
+    ok 2 - pickup is refused while the vehicle has an open incident, then allowed once resolved
+      ---
+      duration_ms: 55.084826
+      type: 'test'
+      ...
+    # Subtest: pickup is refused when the source hub is inactive
+    ok 3 - pickup is refused when the source hub is inactive
+      ---
+      duration_ms: 26.214071
+      type: 'test'
+      ...
+    # Subtest: return to a full hub keeps the trip active and suggests other hubs
+    ok 4 - return to a full hub keeps the trip active and suggests other hubs
+      ---
+      duration_ms: 76.020839
+      type: 'test'
+      ...
+    # Subtest: Idempotency-Key validation
+    ok 5 - Idempotency-Key validation
+      ---
+      duration_ms: 15.812026
+      type: 'test'
+      ...
+    # Subtest: reserve: same key and payload replays, different payload is 409
+    ok 6 - reserve: same key and payload replays, different payload is 409
+      ---
+      duration_ms: 57.945254
+      type: 'test'
+      ...
+    # Subtest: reserve: 8 concurrent requests with one key create one reservation
+    ok 7 - reserve: 8 concurrent requests with one key create one reservation
+      ---
+      duration_ms: 68.25437
+      type: 'test'
+      ...
+    # Subtest: a failed request does not burn its key
+    ok 8 - a failed request does not burn its key
+      ---
+      duration_ms: 37.547837
+      type: 'test'
+      ...
+    # Subtest: cancel: repeating with the same key returns the same result
+    ok 9 - cancel: repeating with the same key returns the same result
+      ---
+      duration_ms: 26.51693
+      type: 'test'
+      ...
+    # Subtest: pickup: repeated and concurrent requests create exactly one trip
+    ok 10 - pickup: repeated and concurrent requests create exactly one trip
+      ---
+      duration_ms: 69.464862
+      type: 'test'
+      ...
+    # Subtest: return: repeated and concurrent requests complete the trip once
+    ok 11 - return: repeated and concurrent requests complete the trip once
+      ---
+      duration_ms: 84.204326
+      type: 'test'
+      ...
+    # Subtest: return blocked by a full hub is retryable with the same key
+    ok 12 - return blocked by a full hub is retryable with the same key
+      ---
+      duration_ms: 57.716202
+      type: 'test'
+      ...
+    1..12
+ok 20 - T17 rental error handling and Idempotency-Key against real PostgreSQL
+  ---
+  duration_ms: 3070.156182
+  type: 'test'
+  ...
+# Subtest: reservation: only active can move, final states never return
+ok 21 - reservation: only active can move, final states never return
+  ---
+  duration_ms: 1.191929
+  type: 'test'
+  ...
+# Subtest: trip: active -> completed only
+ok 22 - trip: active -> completed only
+  ---
+  duration_ms: 0.235022
+  type: 'test'
+  ...
+# Subtest: vehicle status changes follow the rental lifecycle
+ok 23 - vehicle status changes follow the rental lifecycle
+  ---
+  duration_ms: 0.976084
+  type: 'test'
+  ...
+# Subtest: isRentable blocks broken, busy, low-battery and inactive-Hub vehicles
+ok 24 - isRentable blocks broken, busy, low-battery and inactive-Hub vehicles
+  ---
+  duration_ms: 0.231859
+  type: 'test'
+  ...
+# Subtest: user filter can only raise the configured minimum battery
+ok 25 - user filter can only raise the configured minimum battery
+  ---
+  duration_ms: 0.159472
+  type: 'test'
+  ...
+# Subtest: search DTO converts numbers and rejects bad or unknown input
+ok 26 - search DTO converts numbers and rejects bad or unknown input
+  ---
+  duration_ms: 6.296541
+  type: 'test'
+  ...
+# Subtest: T06 schema constraints and GET /vehicles against real PostgreSQL
+    # Subtest: anonymous request is rejected
+    ok 1 - anonymous request is rejected
+      ---
+      duration_ms: 6.053958
+      type: 'test'
+      ...
+    # Subtest: only available, sufficiently charged vehicles in active Hubs are listed
+    ok 2 - only available, sufficiently charged vehicles in active Hubs are listed
+      ---
+      duration_ms: 11.675418
+      type: 'test'
+      ...
+    # Subtest: filters by Hub, type and battery; user filter cannot go below the configured minimum
+    ok 3 - filters by Hub, type and battery; user filter cannot go below the configured minimum
+      ---
+      duration_ms: 37.041403
+      type: 'test'
+      ...
+    # Subtest: inactive Hub, reserved or low-battery vehicles disappear
+    ok 4 - inactive Hub, reserved or low-battery vehicles disappear
+      ---
+      duration_ms: 11.475571
+      type: 'test'
+      ...
+    # Subtest: schema: one active reservation per vehicle, one trip per reservation, state checks
+    ok 5 - schema: one active reservation per vehicle, one trip per reservation, state checks
+      ---
+      duration_ms: 34.367299
+      type: 'test'
+      ...
+    1..5
+ok 27 - T06 schema constraints and GET /vehicles against real PostgreSQL
+  ---
+  duration_ms: 2963.176802
+  type: 'test'
+  ...
+# Subtest: T16 anti double booking and lazy expiry against real PostgreSQL
+    # Subtest: 10 simultaneous requests for one vehicle: exactly one reservation
+    ok 1 - 10 simultaneous requests for one vehicle: exactly one reservation
+      ---
+      duration_ms: 113.804464
+      type: 'test'
+      ...
+    # Subtest: simultaneous requests on two different vehicles do not block each other
+    ok 2 - simultaneous requests on two different vehicles do not block each other
+      ---
+      duration_ms: 25.303852
+      type: 'test'
+      ...
+    # Subtest: listing my reservations expires overdue ones and releases the vehicle
+    ok 3 - listing my reservations expires overdue ones and releases the vehicle
+      ---
+      duration_ms: 19.603264
+      type: 'test'
+      ...
+    # Subtest: a not-yet-due reservation is left alone
+    ok 4 - a not-yet-due reservation is left alone
+      ---
+      duration_ms: 23.989979
+      type: 'test'
+      ...
+    # Subtest: vehicle search shows an expired-held vehicle again
+    ok 5 - vehicle search shows an expired-held vehicle again
+      ---
+      duration_ms: 12.298203
+      type: 'test'
+      ...
+    # Subtest: another user can reserve a vehicle whose hold expired
+    ok 6 - another user can reserve a vehicle whose hold expired
+      ---
+      duration_ms: 19.644215
+      type: 'test'
+      ...
+    # Subtest: cancelling an overdue reservation returns 409 but still releases the vehicle
+    ok 7 - cancelling an overdue reservation returns 409 but still releases the vehicle
+      ---
+      duration_ms: 14.220633
+      type: 'test'
+      ...
+    # Subtest: only the owner can trigger cancel on overdue
+    ok 8 - only the owner can trigger cancel on overdue
+      ---
+      duration_ms: 10.966121
+      type: 'test'
+      ...
+    # Subtest: expiry never overwrites a vehicle moved to another state
+    ok 9 - expiry never overwrites a vehicle moved to another state
+      ---
+      duration_ms: 14.23763
+      type: 'test'
+      ...
+    # Subtest: expiry racing with cancel, list and reserve keeps data consistent
+    ok 10 - expiry racing with cancel, list and reserve keeps data consistent
+      ---
+      duration_ms: 164.74331
+      type: 'test'
+      ...
+    1..10
+ok 28 - T16 anti double booking and lazy expiry against real PostgreSQL
+  ---
+  duration_ms: 2849.121807
+  type: 'test'
+  ...
+# Subtest: T16 background scheduler releases overdue reservations without any request
+ok 29 - T16 background scheduler releases overdue reservations without any request
+  ---
+  duration_ms: 3741.471467
+  type: 'test'
+  ...
+# Subtest: T07 reserve / cancel vehicle against real PostgreSQL
+    # Subtest: anonymous requests are rejected
+    ok 1 - anonymous requests are rejected
+      ---
+      duration_ms: 8.497924
+      type: 'test'
+      ...
+    # Subtest: request validation and unknown vehicle
+    ok 2 - request validation and unknown vehicle
+      ---
+      duration_ms: 33.718099
+      type: 'test'
+      ...
+    # Subtest: reserving saves the hold, marks the vehicle reserved and uses the configured hold time
+    ok 3 - reserving saves the hold, marks the vehicle reserved and uses the configured hold time
+      ---
+      duration_ms: 39.426705
+      type: 'test'
+      ...
+    # Subtest: a held vehicle cannot be reserved again
+    ok 4 - a held vehicle cannot be reserved again
+      ---
+      duration_ms: 10.637391
+      type: 'test'
+      ...
+    # Subtest: my list only contains my own reservations
+    ok 5 - my list only contains my own reservations
+      ---
+      duration_ms: 12.702057
+      type: 'test'
+      ...
+    # Subtest: low battery, maintenance and inactive-Hub vehicles are refused
+    ok 6 - low battery, maintenance and inactive-Hub vehicles are refused
+      ---
+      duration_ms: 44.979468
+      type: 'test'
+      ...
+    # Subtest: two users reserving the same vehicle at once: exactly one succeeds
+    ok 7 - two users reserving the same vehicle at once: exactly one succeeds
+      ---
+      duration_ms: 25.634684
+      type: 'test'
+      ...
+    # Subtest: a failed reservation rolls the vehicle status back
+    ok 8 - a failed reservation rolls the vehicle status back
+      ---
+      duration_ms: 14.58826
+      type: 'test'
+      ...
+    # Subtest: cancel: ownership, state, vehicle release
+    ok 9 - cancel: ownership, state, vehicle release
+      ---
+      duration_ms: 94.300629
+      type: 'test'
+      ...
+    # Subtest: cancel never overwrites a vehicle that was moved to another state
+    ok 10 - cancel never overwrites a vehicle that was moved to another state
+      ---
+      duration_ms: 18.324535
+      type: 'test'
+      ...
+    1..10
+ok 30 - T07 reserve / cancel vehicle against real PostgreSQL
+  ---
+  duration_ms: 2764.531951
+  type: 'test'
+  ...
+# Subtest: T22 three scenarios produce dynamic results without modifying their snapshot
+ok 31 - T22 three scenarios produce dynamic results without modifying their snapshot
+  ---
+  duration_ms: 3.011383
+  type: 'test'
+  ...
+# Subtest: T22 validates scenario-specific resources and workload before simulation
+ok 32 - T22 validates scenario-specific resources and workload before simulation
+  ---
+  duration_ms: 0.370846
+  type: 'test'
+  ...
+# Subtest: T36 known charging queue produces correct completion, utilization, served-only wait and censored wait
+ok 33 - T36 known charging queue produces correct completion, utilization, served-only wait and censored wait
+  ---
+  duration_ms: 0.466135
+  type: 'test'
+  ...
+# Subtest: T36 failure interrupts an initial session only in copied state and preserves its outstanding demand
+ok 34 - T36 failure interrupts an initial session only in copied state and preserves its outstanding demand
+  ---
+  duration_ms: 0.305155
+  type: 'test'
+  ...
+# Subtest: T36 60 seeds preserve determinism, immutability, capacity and demand conservation across all scenarios
+ok 35 - T36 60 seeds preserve determinism, immutability, capacity and demand conservation across all scenarios
+  ---
+  duration_ms: 25.220749
+  type: 'test'
+  ...
+# Subtest: T36 recommendations stay bounded by source/target snapshot resources and disappear without a deficit
+ok 36 - T36 recommendations stay bounded by source/target snapshot resources and disappear without a deficit
+  ---
+  duration_ms: 0.277438
+  type: 'test'
+  ...
+# Subtest: T36 empty fleet, minimum battery, zero charger service samples and invalid edge inputs
+ok 37 - T36 empty fleet, minimum battery, zero charger service samples and invalid edge inputs
+  ---
+  duration_ms: 0.917871
+  type: 'test'
+  ...
+# Subtest: T38 redistribution advice respects scarce source fleet and full destination independently
+ok 38 - T38 redistribution advice respects scarce source fleet and full destination independently
+  ---
+  duration_ms: 0.774362
+  type: 'test'
+  ...
+# Subtest: T13 is reproducible, immutable, conserves vehicles and demand; higher demand cannot reduce unmet demand
+ok 39 - T13 is reproducible, immutable, conserves vehicles and demand; higher demand cannot reduce unmet demand
+  ---
+  duration_ms: 2.224655
+  type: 'test'
+  ...
+# Subtest: T13 zero demand, empty fleet, minimum battery and invalid parameters
+ok 40 - T13 zero demand, empty fleet, minimum battery and invalid parameters
+  ---
+  duration_ms: 0.376804
+  type: 'test'
+  ...
+# Subtest: T27 IT-34/35: independent charging oracle includes active session, queue age, failed port and completion at horizon
+ok 41 - T27 IT-34/35: independent charging oracle includes active session, queue age, failed port and completion at horizon
+  ---
+  duration_ms: 5.188968
+  type: 'test'
+  ...
+# Subtest: T27 IT-35: parking/charging advice excludes inactive, occupied and failed resources and has explicit fallback
+ok 42 - T27 IT-35: parking/charging advice excludes inactive, occupied and failed resources and has explicit fallback
+  ---
+  duration_ms: 1.229692
+  type: 'test'
+  ...
+# Subtest: T08 pickup / return trip against real PostgreSQL
+    # Subtest: anonymous requests are rejected
+    ok 1 - anonymous requests are rejected
+      ---
+      duration_ms: 11.628613
+      type: 'test'
+      ...
+    # Subtest: validation: bad ids, unknown ids, missing or extra fields
+    ok 2 - validation: bad ids, unknown ids, missing or extra fields
+      ---
+      duration_ms: 122.673704
+      type: 'test'
+      ...
+    # Subtest: pickup: one transaction fulfils the reservation, starts the trip, frees the source space
+    ok 3 - pickup: one transaction fulfils the reservation, starts the trip, frees the source space
+      ---
+      duration_ms: 62.677832
+      type: 'test'
+      ...
+    # Subtest: return: claims a target space, completes the trip and moves the vehicle
+    ok 4 - return: claims a target space, completes the trip and moves the vehicle
+      ---
+      duration_ms: 52.64255
+      type: 'test'
+      ...
+    # Subtest: repeated pickup and return do not duplicate or corrupt data
+    ok 5 - repeated pickup and return do not duplicate or corrupt data
+      ---
+      duration_ms: 45.769999
+      type: 'test'
+      ...
+    # Subtest: two parallel pickups of the same reservation create exactly one trip
+    ok 6 - two parallel pickups of the same reservation create exactly one trip
+      ---
+      duration_ms: 33.396249
+      type: 'test'
+      ...
+    # Subtest: only the owner may pick up or return
+    ok 7 - only the owner may pick up or return
+      ---
+      duration_ms: 28.535284
+      type: 'test'
+      ...
+    # Subtest: pickup refused for cancelled, expired or broken reservations; nothing changes
+    ok 8 - pickup refused for cancelled, expired or broken reservations; nothing changes
+      ---
+      duration_ms: 75.455336
+      type: 'test'
+      ...
+    # Subtest: pickup rolls everything back when the vehicle does not occupy its source space
+    ok 9 - pickup rolls everything back when the vehicle does not occupy its source space
+      ---
+      duration_ms: 30.970368
+      type: 'test'
+      ...
+    # Subtest: return to a full Hub keeps the trip active and suggests other Hubs
+    ok 10 - return to a full Hub keeps the trip active and suggests other Hubs
+      ---
+      duration_ms: 63.631965
+      type: 'test'
+      ...
+    # Subtest: return to an inactive Hub is refused and the trip stays active
+    ok 11 - return to an inactive Hub is refused and the trip stays active
+      ---
+      duration_ms: 36.5004
+      type: 'test'
+      ...
+    # Subtest: a space promised to a future parking booking is not given to a returning rental
+    ok 12 - a space promised to a future parking booking is not given to a returning rental
+      ---
+      duration_ms: 56.486789
+      type: 'test'
+      ...
+    # Subtest: two vehicles racing for the last space: exactly one return succeeds
+    ok 13 - two vehicles racing for the last space: exactly one return succeeds
+      ---
+      duration_ms: 56.510592
+      type: 'test'
+      ...
+    # Subtest: return refused when the vehicle was taken out of in_use (incident)
+    ok 14 - return refused when the vehicle was taken out of in_use (incident)
+      ---
+      duration_ms: 32.044156
+      type: 'test'
+      ...
+    # Subtest: all active trips remain listed even when older than the history window
+    ok 15 - all active trips remain listed even when older than the history window
+      ---
+      duration_ms: 92.93493
+      type: 'test'
+      ...
+    # Subtest: return suggestions use validated operational configuration
+    ok 16 - return suggestions use validated operational configuration
+      ---
+      duration_ms: 72.099534
+      type: 'test'
+      ...
+    # Subtest: pickup and return wait for a Hub without holding the vehicle lock
+    ok 17 - pickup and return wait for a Hub without holding the vehicle lock
+      ---
+      duration_ms: 45.381146
+      type: 'test'
+      ...
+    # Subtest: pickup rechecks expiry after waiting for resource locks
+    ok 18 - pickup rechecks expiry after waiting for resource locks
+      ---
+      duration_ms: 1033.707834
+      type: 'test'
+      ...
+    1..18
+ok 43 - T08 pickup / return trip against real PostgreSQL
+  ---
+  duration_ms: 4556.28436
+  type: 'test'
+  ...
+1..43
+# tests 142
+# suites 0
+# pass 142
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20946.590916
+
+> smart-e-mobility-hub@0.1.0 test:web
+> npm run test -w @emobility/web
+
+
+> @emobility/web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.11 /tmp/rev/repo/apps/web
+
+
+ Test Files  11 passed (11)
+      Tests  63 passed (63)
+   Start at  16:26:31
+   Duration  3.85s (transform 609ms, setup 0ms, import 1.93s, tests 789ms, environment 6.67s)
+

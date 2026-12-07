@@ -1,0 +1,16 @@
+commit 727129b
+file                         recorded   git-LF     CRLF       match
+01-initial-regression.txt    137b48160f c1da76e5dd 137b48160f CRLF (CR bytes in blob: 0)
+02-initial-web-build.txt     1793017cd7 4d9d2ad403 1793017cd7 CRLF (CR bytes in blob: 0)
+03-unbounded-regression.txt  05b079681f d12fe37776 05b079681f CRLF (CR bytes in blob: 0)
+04-bounded-regression.txt    962deb2671 eb67c27d3d 962deb2671 CRLF (CR bytes in blob: 0)
+05-final-regression.txt      8b1c6db35b 56c4fb9abf 8b1c6db35b CRLF (CR bytes in blob: 0)
+build.txt                    85df725066 2b0ce5126e 85df725066 CRLF (CR bytes in blob: 0)
+changed-format.txt           f20510a9da 17aa973d3f f20510a9da CRLF (CR bytes in blob: 0)
+demo-retest.txt              3d8cd2d7fc b04683bdca 3d8cd2d7fc CRLF (CR bytes in blob: 0)
+engine.txt                   2d6cb8ccd6 a4b503f1fc 2d6cb8ccd6 CRLF (CR bytes in blob: 0)
+format.txt                   a988432afe 878a2c33a8 a988432afe CRLF (CR bytes in blob: 0)
+reservation-retest.txt       09af8cafbf bc5b85c321 09af8cafbf CRLF (CR bytes in blob: 0)
+
+Full hashes:
+01-initial-regression.txt recorded=137b48160f991ee2a5c2db4039f4d1c575c2fbb3f634e13f04402cd27833c3ab

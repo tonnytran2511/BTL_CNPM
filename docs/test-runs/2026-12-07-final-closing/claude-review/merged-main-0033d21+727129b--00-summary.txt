@@ -1,0 +1,29 @@
+date_utc: 2026-12-07T16:25:55Z
+uname: Linux 6.18.44-fc-v1300 x86_64  nproc: 4  user: tester
+node: v22.23.5  npm: 10.9.9
+HEAD: 4173c2cc9b6f085f34d7fa2ecfca1f2c70049edd
+tree: b7593e36155752c890fc0e26ad8894f4c63041a2
+parents: 0033d21cb7aa8a98ad871c83ae401a7741d7e620 727129b2bf78d81ed5029263188da42fad4c3d41
+git status --porcelain (tracked changes): 0 lines
+--- 01-npm-ci: npm ci --no-audit --no-fund
+exit_code: 0
+--- 02-setup-env: npm run setup:env
+exit_code: 0
+--- 03-format-check: npm run format:check
+exit_code: 0
+--- 04-npm-test: npm test
+exit_code: 0
+    # tests 142
+    # pass 142
+    # fail 0
+    # duration_ms 20946.590916
+     Test Files  11 passed (11)
+          Tests  63 passed (63)
+--- 05-unbounded-api: bash -c node --test tests/*.test.mjs
+exit_code: 0
+    # tests 142
+    # pass 142
+    # fail 0
+    # duration_ms 16959.355874
+leftover /tmp/emobility-*: 0
+leftover postgres processes: 0
