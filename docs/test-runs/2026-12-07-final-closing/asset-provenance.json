@@ -1,6 +1,6 @@
 {
-  "createdAt": "2026-12-07T16:38:47.659509+00:00",
-  "sourceCodeCommit": "297f8b0ab3f4701f809708b78eddb437a9312bce",
+  "createdAt": "2026-12-07T16:50:49.835595+00:00",
+  "sourceCodeCommit": "5439c361fe474463bedc0b9d4daa795d383c4522",
   "applicationTree": "8b126c3a626214a609f4b21ccbbb1b0a7abf70ef",
   "reportPages": 15,
   "slides": 10,
@@ -18,18 +18,18 @@
   "files": [
     {
       "path": "demo/delivery/Smart-E-Mobility-Hub-report.pdf",
-      "bytes": 1228611,
-      "sha256": "039126258d43b629b772e110e73562c24b7e1354a413223cf95b4ef01bf44e00"
+      "bytes": 1229379,
+      "sha256": "7c91e6916e55fddc0d5c8d0d12b7b864cc5c2702c2ae32e5e57c3a9e921dbe71"
     },
     {
       "path": "demo/delivery/Smart-E-Mobility-Hub-final.pptx",
-      "bytes": 49415,
-      "sha256": "00dd3b3ab6cb068db16ed79b9497760e97593a3d14d67c01e3f60e5dc5ee7e89"
+      "bytes": 56109,
+      "sha256": "4e1839bd7408ddebfbb6cf2327c1ee4cd7dd45683db9195cdd80178411dfab57"
     },
     {
       "path": "demo/delivery/Smart-E-Mobility-Hub.pptx",
-      "bytes": 49415,
-      "sha256": "00dd3b3ab6cb068db16ed79b9497760e97593a3d14d67c01e3f60e5dc5ee7e89"
+      "bytes": 56109,
+      "sha256": "4e1839bd7408ddebfbb6cf2327c1ee4cd7dd45683db9195cdd80178411dfab57"
     },
     {
       "path": "demo/delivery/Smart-E-Mobility-Hub-demo.mp4",
@@ -41,5 +41,8 @@
       "bytes": 3567,
       "sha256": "e20f43e40859c1a059e3a315ef9f6939ac16332ca02c741a9617b2b387186f81"
     }
-  ]
+  ],
+  "recordingPreference": "Team records its own voices; no full presentation video or LMS receipt yet, confirmed by Tuong.",
+  "narration": "docs/reports/presentation-narration.md",
+  "speakerNotes": "Full narration, proposed speakers and target timing embedded in all 10 slides."
 }
