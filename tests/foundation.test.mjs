@@ -588,15 +588,21 @@ test(
         },
       );
       await t.test(
-        "login rate limit and Secure cookie config enforced on an isolated API instance",
+        "cloud PORT, proxy rate limit and Secure cookie config enforced on an isolated API instance",
         async () => {
           const isolatedPort = await freePort();
           const isolatedBase = `http://127.0.0.1:${isolatedPort}/api`;
+          const isolatedOrigin = "https://emobility.example.test";
           const limited = spawn(process.execPath, ["apps/api/dist/main.js"], {
             cwd: root,
             env: {
               ...env,
-              API_PORT: String(isolatedPort),
+              API_PORT: "invalid-local-port-must-not-be-used",
+              PORT: String(isolatedPort),
+              API_HOST: "0.0.0.0",
+              TRUST_PROXY_HOPS: "1",
+              DATABASE_POOL_MAX: "2",
+              WEB_ORIGIN: isolatedOrigin,
               COOKIE_SECURE: "true",
               LOGIN_MAX_ATTEMPTS: "2",
             },
@@ -622,12 +628,14 @@ test(
               await new Promise((resolve) => setTimeout(resolve, 100));
             }
             assert.ok(ready, "Isolated API should start");
-            const login = (password) =>
+            const login = (password, ip = "198.51.100.21") =>
               fetch(isolatedBase + "/auth/login", {
                 method: "POST",
                 headers: {
                   "Content-Type": "application/json",
-                  Origin: env.WEB_ORIGIN,
+                  Origin: isolatedOrigin,
+                  "X-Forwarded-For": `203.0.113.99, ${ip}`,
+                  "X-Forwarded-Proto": "https",
                 },
                 body: JSON.stringify({
                   email: env.SEED_OPERATOR_EMAIL,
@@ -659,6 +667,13 @@ test(
               ),
               count,
             );
+            const otherClient = await login(
+              env.SEED_OPERATOR_PASSWORD,
+              "198.51.100.22",
+            );
+            assert.equal(otherClient.status, 201);
+            await otherClient.json();
+            assert.doesNotMatch(output, /ERR_ERL_/);
           } finally {
             if (limited.exitCode === null) {
               limited.kill("SIGTERM");

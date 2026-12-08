@@ -11,6 +11,7 @@ import { config } from "../config";
 export class Database implements OnModuleDestroy {
   private readonly pool = new Pool({
     connectionString: config.databaseUrl,
+    max: config.databasePoolMax,
     connectionTimeoutMillis: 5000,
     statement_timeout: 10000,
     application_name: config.appName,

@@ -105,7 +105,7 @@ Nhóm trưởng dùng `docs/leader-review.md` để review/bàn giao; baseline n
 
 Đặc tả 15 use case: `docs/use-cases.md`; UML source: `docs/diagrams/`; kế hoạch 36 testcase tích hợp và traceability: `docs/integration-test-plan.md`. Kết quả chạy thực tế được ghi riêng tại `docs/testing.md`.
 
-Chạy production cần hosting, HTTPS/cookie Secure, cấu hình DB và chiến lược vận hành riêng; compose/local hiện phục vụ phát triển. Hướng dẫn này không khẳng định hệ thống đã được triển khai production.
+Cấu hình triển khai dùng chung tại [hướng dẫn deployment](docs/guides/DEPLOYMENT.md): Vercel Services chạy web/API cùng origin và PostgreSQL riêng. Compose/local tiếp tục phục vụ phát triển. Chỉ công bố URL sau khi đã kiểm tra bản cloud; file cấu hình không phải bằng chứng triển khai thành công.
 
 ## Simulation T13
 
