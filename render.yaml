@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: cnpm-cc01-nhom-4
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev --no-audit --no-fund && npm run build
+    startCommand: npm run db:migrate && npm run start -w @emobility/api
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: API_HOST
+        value: 0.0.0.0
+      - key: WEB_DIST_DIR
+        value: apps/web/dist
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      - key: DATABASE_POOL_MAX
+        value: "3"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: APP_NAME
+        value: Smart E-Mobility Hub
+      - key: POLL_INTERVAL_MS
+        value: "10000"
+      - key: VITE_API_TIMEOUT_MS
+        value: "15000"
+      - key: SESSION_TTL_SECONDS
+        value: "28800"
+      - key: LOGIN_WINDOW_MS
+        value: "900000"
+      - key: LOGIN_MAX_ATTEMPTS
+        value: "20"
+      - key: DATABASE_URL
+        sync: false

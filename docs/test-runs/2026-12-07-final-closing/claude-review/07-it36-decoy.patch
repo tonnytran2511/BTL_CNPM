@@ -1,0 +1,17 @@
+diff --git a/tests/t27-simulation-cross-check.mjs b/tests/t27-simulation-cross-check.mjs
+index beb6e3b..1643b58 100644
+--- a/tests/t27-simulation-cross-check.mjs
++++ b/tests/t27-simulation-cross-check.mjs
+@@ -306,6 +306,12 @@ export async function checkT27({ t, request, pool, operator, student }) {
+         "UPDATE parking_spaces SET status='occupied',vehicle_id=$2 WHERE hub_id=$1",
+         [source, vehicle],
+       );
++      // REVIEW-ONLY DECOY: one active Hub whose id sorts before `source`, with one eligible vehicle.
++      const decoy = "00000000-0000-4000-8000-000000000000";
++      await pool.query("INSERT INTO hubs(id,code,name,location) VALUES($1,$2,'decoy','tmp')", [decoy, randomUUID()]);
++      ok(await request(`/hubs/${decoy}/parking-capacity`, { method: "PUT", cookie: operator.cookie, body: { capacity: 1 } }), 200);
++      const dv = (await pool.query("INSERT INTO vehicles(code,hub_id,type,battery_percent,status) VALUES($1,$2,'electric_bicycle',80,'available') RETURNING id", [randomUUID(), decoy])).rows[0].id;
++      await pool.query("UPDATE parking_spaces SET status='occupied',vehicle_id=$2 WHERE hub_id=$1", [decoy, dv]);
+       // Stable low UUID selects this donor before the seed Hubs.
+       const run = ok(
+         await post("/simulations/runs", { ...base, hubId: target }),

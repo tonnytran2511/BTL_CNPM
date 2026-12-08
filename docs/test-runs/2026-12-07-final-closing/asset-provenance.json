@@ -1,0 +1,48 @@
+{
+  "createdAt": "2026-12-07T16:50:49.835595+00:00",
+  "sourceCodeCommit": "5439c361fe474463bedc0b9d4daa795d383c4522",
+  "applicationTree": "8b126c3a626214a609f4b21ccbbb1b0a7abf70ef",
+  "reportPages": 15,
+  "slides": 10,
+  "slideValidation": "pass; XML/schema/relationships checked against original; rendered all ten slides",
+  "reportValidation": "all pages rendered; final blank page removed; final page inspected",
+  "demo": {
+    "durationSeconds": 180.021333,
+    "video": "h264",
+    "audio": "aac",
+    "width": 1280,
+    "height": 720,
+    "recordedUiEvidence": "recorded-ui-verification.json",
+    "fullPresentationVideoVerified": false
+  },
+  "files": [
+    {
+      "path": "demo/delivery/Smart-E-Mobility-Hub-report.pdf",
+      "bytes": 1229379,
+      "sha256": "7c91e6916e55fddc0d5c8d0d12b7b864cc5c2702c2ae32e5e57c3a9e921dbe71"
+    },
+    {
+      "path": "demo/delivery/Smart-E-Mobility-Hub-final.pptx",
+      "bytes": 56109,
+      "sha256": "4e1839bd7408ddebfbb6cf2327c1ee4cd7dd45683db9195cdd80178411dfab57"
+    },
+    {
+      "path": "demo/delivery/Smart-E-Mobility-Hub.pptx",
+      "bytes": 56109,
+      "sha256": "4e1839bd7408ddebfbb6cf2327c1ee4cd7dd45683db9195cdd80178411dfab57"
+    },
+    {
+      "path": "demo/delivery/Smart-E-Mobility-Hub-demo.mp4",
+      "bytes": 5947183,
+      "sha256": "719d5c713135813ed6f79f66e85de243f987905a23fbbdd54ef03402d426d721"
+    },
+    {
+      "path": "demo/delivery/Smart-E-Mobility-Hub-demo.srt",
+      "bytes": 3567,
+      "sha256": "e20f43e40859c1a059e3a315ef9f6939ac16332ca02c741a9617b2b387186f81"
+    }
+  ],
+  "recordingPreference": "Team records its own voices; no full presentation video or LMS receipt yet, confirmed by Tuong.",
+  "narration": "docs/reports/presentation-narration.md",
+  "speakerNotes": "Full narration, proposed speakers and target timing embedded in all 10 slides."
+}

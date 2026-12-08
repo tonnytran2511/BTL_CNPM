@@ -1,6 +1,6 @@
 # Smart E-Mobility Hub — báo cáo hệ thống
 
-Bản bàn giao kỹ thuật ngày 29/10/2026, đối chiếu main `376b160` và ứng viên `codex/week2-week3-delivery`. Thành viên: Minh Tường (lead/nền tảng/tích hợp), Duy Tân (thuê xe), Mai Anh (đỗ/sạc), Quỳnh Anh (Hub/vận hành), Minh Khuê (simulation). Báo cáo này tổng hợp công việc T24, cung cấp nội dung cho T30; không ghi nhận thay xác nhận đọc/giải thích của từng thành viên.
+Bản cập nhật kỹ thuật ngày 07/12/2026, kế thừa main `0033d21` (PR #25) và ứng viên `codex/final-closing` với evidence T27, sửa lỗi T28. Thành viên: Minh Tường (lead/nền tảng/tích hợp), Duy Tân (thuê xe), Mai Anh (đỗ/sạc), Quỳnh Anh (Hub/vận hành), Minh Khuê (simulation). Báo cáo tổng hợp T24/T30; không ghi nhận thay xác nhận đọc/giải thích của từng thành viên. [Đối chiếu bàn giao](final-closing.md) ghi riêng nguồn, bằng chứng và gate còn chờ.
 
 ## 1. Bối cảnh, mục tiêu và ranh giới
 
@@ -115,6 +115,8 @@ Dùng partition/decision table cho DTO/quyền; boundary cho pin/thời gian/cap
 
 ### 5.2 Kết quả thực
 
+Ngày 07/12, main `0033d21` cài mới pass **136 backend + 63 frontend**. Ứng viên bổ sung sáu case T27 từ commit Mai Anh `727129b` và mở rộng regression T28: cài mới trong thư mục sạch trên macOS/Node 25.9.0, setup/format/build và **142 backend + 63 frontend pass, 0 fail/skip**. T27 kiểm tra oracle sạc, bất biến 19 bảng vận hành, projection, history và revalidation. T28 tái hiện xe đã trả còn sự cố mở vẫn được tìm/đặt; bản sửa chặn tìm kiếm và đặt trực tiếp ở backend, giữ history và chỉ cho đặt lại khi mọi sự cố đã xử lý. Suite operations fail trước sửa rồi **14/14 pass** sau sửa. Log tại [execution 07/12](../test-runs/2026-12-07-final-closing/). Các số bên dưới là execution lịch sử, không cộng dồn. CI main `0033d21` trên Ubuntu/Node 22 đã pass cả UI; CI ứng viên theo dõi riêng trong PR.
+
 [Execution ngày 28/10](../test-runs/2026-10-28-release.md) là nguồn số test và lệnh thực thi. Baseline trước thay đổi có 126 backend và 62 frontend tests pass. Ba regression T23/T29 mới đã pass riêng trong foundation suite; bổ sung regression shutdown demo W23-R01 cũng pass. Kết quả cài mới qua `npm run verify:delivery` là 130 backend + 62 frontend pass, 0 fail; cài dependency/setup/format/build cũng pass. Thư mục sạch trên cùng host, không tuyên bố là máy vật lý khác.
 
 Bằng chứng chuỗi tích hợp kiểm tra một xe trở về đúng Hub, đúng một chỗ, pin quan sát 90% sau hoàn tất, charge request fulfilled, operation log đúng actor; gửi lặp không tạo hiệu ứng lần hai. Snapshot/history giữ nguyên, start dispatch khi xe đã reserved trả 409; complete khi đích đầy rollback và không log completed giả. Ma trận operator kiểm tra 32 method/path families × anonymous/student = 64 responses, đây là assertions trong một test, không tính thành 64 tests độc lập.
@@ -133,8 +135,8 @@ Giới hạn còn công khai: không hao pin/telemetry; không tự phân bổ s
 
 Bài học kỹ thuật rút từ log tích hợp: khóa theo thứ tự chung giữa module, kiểm tra lại sau chờ lock, không giữ form pin cũ khi đổi phiên, và không đánh đồng seed với state vận hành. Hướng cải tiến sau phạm vi bài: telemetry, workflow cứu hộ/Hub ngưng hoạt động, đo tải và hiệu chuẩn mô hình, rollout production có HTTPS/backup/monitoring.
 
-Bộ trình bày và lịch rehearsal nằm trong [bàn giao tuần 2–3](week2-week3-delivery.md). Tổng trình bày khoảng 20 phút gồm video demo quay sẵn khoảng 3 phút theo rubric. Video 180 giây và phụ đề đã được tạo từ các luồng UI thật, giọng đọc tổng hợp macOS Linh; lời dẫn tại demo-narration.md. Slide final gồm 10 trang và speaker notes. Báo cáo PDF có UML/ERD vector; các SVG chi tiết nằm trong docs/diagrams/rendered. Rehearsal, từng người hiểu phần mình và xác nhận nộp vẫn cần nhóm thực hiện, không lấy test của Codex thay cho các bằng chứng đó.
+Bộ trình bày và lịch rehearsal nằm trong [bàn giao tuần 2–3](week2-week3-delivery.md). Tổng trình bày khoảng 20 phút gồm video demo quay sẵn khoảng 3 phút theo rubric. Video demo được quay lại trên ứng viên ngày 07/12, giữ lời dẫn/giọng tổng hợp macOS Linh và phụ đề tại demo-narration.md. Slide gồm 10 trang và speaker notes, cập nhật kết quả 142 backend/63 frontend. Báo cáo PDF có UML/ERD vector; các SVG chi tiết nằm trong docs/diagrams/rendered. Theo phản hồi giảng viên 01/12 đã đọc trong Gmail, nhóm cần tải video thuyết trình vào chỗ nộp report trên LMS. Video demo 3 phút chưa thay bản ghi trình bày đầy đủ. Rehearsal, từng người hiểu phần mình và biên nhận LMS vẫn cần bằng chứng riêng; xem final-closing.md.
 
 ### 6.1 Khai báo Generative AI
 
-Codex hỗ trợ triển khai, review kỹ thuật, tạo regression, chạy test/Chrome smoke, đối chiếu tài liệu và soạn báo cáo/slide theo yêu cầu Minh Tường. Các đợt trước được lưu ở [ai-usage.md](../ai-usage.md). Nhóm phải đọc, sửa, xác nhận số liệu và tự giải thích thiết kế/test/phần mình. Báo cáo không khẳng định sinh viên đã review hoặc nghiệm thu nội dung do AI soạn khi chưa có xác nhận.
+Codex hỗ trợ triển khai, review kỹ thuật, tạo regression, chạy test/Chrome smoke, đối chiếu tài liệu và soạn báo cáo/slide theo yêu cầu Minh Tường; Claude hỗ trợ review độc lập. Các đợt trước được lưu ở [ai-usage.md](../ai-usage.md). Theo lựa chọn Tường, nhóm tự thu âm phần thuyết trình; [lời dẫn, phân vai và thời lượng](presentation-narration.md) đã được chuẩn bị và đặt vào speaker notes. Chưa có video thuyết trình hoặc biên nhận LMS theo xác nhận Tường ngày 07/12. Nhóm phải đọc, sửa, xác nhận số liệu và tự giải thích thiết kế/test/phần mình. Báo cáo không khẳng định sinh viên đã review hoặc nghiệm thu nội dung do AI soạn khi chưa có xác nhận.

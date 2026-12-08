@@ -45,6 +45,7 @@ TV4 triển khai lưu/resolve sự cố với actor và thời gian; lệnh đi�
 
 - Vehicle reservation: active → cancelled / expired / fulfilled. Trạng thái kết thúc không quay lại active.
 - Trip: active → completed; sự cố không tự completed.
+- T28 (07/12/2026): trả xe hoàn tất trip và cập nhật chỗ/vị trí nhưng không resolve incident. Tìm xe loại mọi xe có incident `open`; đặt trực tiếp kiểm tra lại cùng transaction sau khóa xe. Xử lý một trong nhiều incident chưa đủ cho thuê lại. Đây là sửa thiếu kiểm tra BR-10, không thêm trạng thái maintenance hoặc workflow cứu hộ.
 - Charging request: queued → allocated → fulfilled; gián đoạn có thể đưa về queued; hủy phải giải phóng tài nguyên.
 - Charging session: scheduled → charging → completed / interrupted / cancelled; chỉ một session charging cho một request/point.
 - Redistribution: pending → in_progress → completed / cancelled; hủy đang in_progress phải có xử lý vị trí thực tế, không chỉ đổi status.

@@ -127,6 +127,8 @@ export class ReservationService {
           !isRentable(vehicle, vehicle.hubStatus, minimumBatteryPercent)
         )
           throw new ConflictException(NOT_AVAILABLE);
+        if (await tx.hasOpenVehicleIncident(vehicle.id))
+          throw new ConflictException("Xe có sự cố chưa được xử lý.");
         if (!(await tx.moveVehicle(vehicle.id, "reserve")))
           throw new ConflictException(NOT_AVAILABLE);
         let id: string;

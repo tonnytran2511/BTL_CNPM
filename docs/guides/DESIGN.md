@@ -1,5 +1,9 @@
 # Smart E-Mobility Hub — định hướng thiết kế
 
+## T27/T28 — ứng viên bàn giao ngày 07/12/2026
+
+T27 kế thừa commit Mai Anh `727129b`: oracle simulation, bất biến 19 bảng vận hành, history/revalidation, IPC cleanup Windows và giới hạn số test file chạy cùng lúc. Không đổi engine hoặc giới hạn nghiệp vụ. T28 tái hiện xe đã trả nhưng còn incident `open` vẫn xuất hiện/đặt được. RentalRepository lọc incident khi tìm; ReservationService dùng RentalTx kiểm tra lại sau khóa xe trước khi đặt. Không tự resolve incident hoặc đổi maintenance, không cập nhật dữ liệu module vận hành. Hợp đồng phản hồi giữ nguyên, trả 409 cho lượt đặt mới bị chặn. Regression kiểm tra nhiều incident, khôi phục sau resolve và history completed. Bằng chứng và trạng thái review/tích hợp hiện tại tại `docs/reports/final-closing.md`; không coi xác minh AI là nghiệm thu sinh viên.
+
 ## T22/T36 — 25/10/2026, baseline implementation chờ review
 
 Ba kịch bản resource-flow-v1 thuần dùng snapshot chung REPEATABLE READ READ ONLY qua HubsService, MobilitySnapshotService và rental projection. Parking loại chỗ đã hứa trong horizon; charging dùng queue BR-07 T19 và giả định service time công khai. History riêng simulation_runs lưu snapshot/params/limits/result/model/actor; retry key không nhân bản. Không tự áp dụng recommendation. Công thức/đề xuất/giới hạn tại docs/scenarios.md, contract tại packages/contracts/scenarios.ts. Giả định cần review nhóm, không thay quy tắc vận hành T19/T21 hoặc dự báo đã xác thực. T13 giữ nguyên.
@@ -50,6 +54,8 @@ Frontend → API → services/domain → data access → database.
 - Đề xuất simulation không tự thay đổi vận hành. Khi thực thi, tạo lệnh nghiệp vụ và kiểm tra lại điều kiện hiện tại.
 
 Stack: React + TypeScript + Vite; NestJS + TypeScript; PostgreSQL. Data access dùng `pg` và migration SQL, chưa dùng ORM. Workspace chia `apps/web`, `apps/api`, `packages/contracts`.
+
+08/12 — đã triển khai demo dùng chung từ GitHub trên Render Free và PostgreSQL Neon riêng. Khi có `WEB_DIST_DIR`, backend phục vụ bundle Vite và fallback SPA cùng origin; `/api` tiếp tục đi qua Nest/auth, không trở thành HTML. Backend nhận `PORT`, địa chỉ bind, số proxy tin cậy và giới hạn pool qua cấu hình có kiểm tra hợp lệ. Origin lấy `WEB_ORIGIN` được cấu hình hoặc `RENDER_EXTERNAL_URL` do hosting cấp. Không thay nghiệp vụ, session SameSite Strict hoặc đưa seed vào UI. API cloud đã kiểm tra thuê/trả, T28 nhiều incident, history và bất biến 19 bảng khi mô phỏng; trình duyệt đã kiểm tra hai vai trò, refresh, đặt/hủy và bản lưu mô phỏng. URL, bằng chứng và giới hạn gói miễn phí tại [DEPLOYMENT.md](DEPLOYMENT.md); không thay xác nhận nghiệm thu/nộp bài.
 
 Xác thực: session opaque, token ngẫu nhiên chỉ nằm trong cookie HttpOnly/SameSite Strict; database lưu SHA-256 của token, thời hạn và user. Mật khẩu dùng scrypt với salt riêng. Logout xóa session; mỗi request đọc quyền hiện tại từ user đang active. Mutation kiểm tra Origin; login có rate limit cấu hình được. Bản hiện tại chỉ có đăng nhập tài khoản được cấp qua seed, chưa có đăng ký/quên mật khẩu.
 

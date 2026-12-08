@@ -1,5 +1,6 @@
 import "reflect-metadata";
 import { NestFactory } from "@nestjs/core";
+import { NestExpressApplication } from "@nestjs/platform-express";
 import { ValidationPipe } from "@nestjs/common";
 import cookieParser from "cookie-parser";
 import helmet from "helmet";
@@ -7,8 +8,10 @@ import { rateLimit } from "express-rate-limit";
 import { AppModule } from "./app.module";
 import { config } from "./config";
 import { ErrorFilter } from "./common/error.filter";
+import { configureWebHosting } from "./hosting/web-hosting";
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  app.set("trust proxy", config.trustProxyHops);
   app.setGlobalPrefix("api");
   app.use(helmet());
   app.use(cookieParser());
@@ -60,7 +63,8 @@ async function bootstrap() {
     }),
   );
   app.useGlobalFilters(new ErrorFilter());
+  configureWebHosting(app, config.webDistDirectory);
   app.enableShutdownHooks();
-  await app.listen(config.apiPort, "127.0.0.1");
+  await app.listen(config.apiPort, config.apiHost);
 }
 void bootstrap();
