@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash, randomBytes } from "node:crypto";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, rm, mkdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { createServer } from "node:net";
@@ -12,6 +12,7 @@ import pg from "pg";
 import { root } from "../scripts/env.mjs";
 import { checkDashboard } from "./dashboard-check.mjs";
 import { checkScenarios } from "./scenarios-check.mjs";
+import { checkT27 } from "./t27-simulation-cross-check.mjs";
 import { checkRelease } from "./release-check.mjs";
 async function freePort() {
   const server = createServer();
@@ -474,6 +475,7 @@ test(
         },
       );
       await checkRelease({ t, request, pool, operator, student });
+      await checkT27({ t, request, pool, operator, student });
       await t.test(
         "current account role and activation take effect on an existing session",
         async () => {
@@ -586,15 +588,29 @@ test(
         },
       );
       await t.test(
-        "login rate limit and Secure cookie config enforced on an isolated API instance",
+        "same-origin web hosting, cloud PORT, proxy rate limit and Secure cookie config enforced on an isolated API instance",
         async () => {
           const isolatedPort = await freePort();
           const isolatedBase = `http://127.0.0.1:${isolatedPort}/api`;
+          const isolatedOrigin = "https://emobility.example.test";
+          const webDirectory = resolve(directory, "web-fixture");
+          await mkdir(webDirectory);
+          await writeFile(
+            resolve(webDirectory, "index.html"),
+            "<!doctype html><title>Same-origin test web</title>",
+          );
+          await writeFile(resolve(webDirectory, "app.js"), "/* web asset */");
           const limited = spawn(process.execPath, ["apps/api/dist/main.js"], {
             cwd: root,
             env: {
               ...env,
-              API_PORT: String(isolatedPort),
+              API_PORT: "invalid-local-port-must-not-be-used",
+              PORT: String(isolatedPort),
+              API_HOST: "0.0.0.0",
+              TRUST_PROXY_HOPS: "1",
+              DATABASE_POOL_MAX: "2",
+              WEB_ORIGIN: isolatedOrigin,
+              WEB_DIST_DIR: webDirectory,
               COOKIE_SECURE: "true",
               LOGIN_MAX_ATTEMPTS: "2",
             },
@@ -620,12 +636,36 @@ test(
               await new Promise((resolve) => setTimeout(resolve, 100));
             }
             assert.ok(ready, "Isolated API should start");
-            const login = (password) =>
+            const webBase = `http://127.0.0.1:${isolatedPort}`;
+            for (const path of ["/", "/nested/web-route"]) {
+              const page = await fetch(webBase + path);
+              assert.equal(page.status, 200);
+              assert.match(page.headers.get("content-type"), /text\/html/);
+              assert.match(await page.text(), /Same-origin test web/);
+            }
+            const asset = await fetch(webBase + "/app.js");
+            assert.match(asset.headers.get("content-type"), /javascript/);
+            assert.equal(await asset.text(), "/* web asset */");
+            for (const [path, status] of [
+              ["/api/hubs", 401],
+              ["/API/hubs", 401],
+              ["/api/not-a-route", 404],
+              ["/missing.js", 404],
+            ]) {
+              const response = await fetch(webBase + path, {
+                headers: { Accept: "text/html" },
+              });
+              assert.equal(response.status, status);
+              assert.match(response.headers.get("content-type"), /json/);
+            }
+            const login = (password, ip = "198.51.100.21") =>
               fetch(isolatedBase + "/auth/login", {
                 method: "POST",
                 headers: {
                   "Content-Type": "application/json",
-                  Origin: env.WEB_ORIGIN,
+                  Origin: isolatedOrigin,
+                  "X-Forwarded-For": `203.0.113.99, ${ip}`,
+                  "X-Forwarded-Proto": "https",
                 },
                 body: JSON.stringify({
                   email: env.SEED_OPERATOR_EMAIL,
@@ -657,6 +697,13 @@ test(
               ),
               count,
             );
+            const otherClient = await login(
+              env.SEED_OPERATOR_PASSWORD,
+              "198.51.100.22",
+            );
+            assert.equal(otherClient.status, 201);
+            await otherClient.json();
+            assert.doesNotMatch(output, /ERR_ERL_/);
           } finally {
             if (limited.exitCode === null) {
               limited.kill("SIGTERM");

@@ -1,0 +1,238 @@
+
+> smart-e-mobility-hub@0.1.0 verify:delivery
+> node scripts/verify-delivery.mjs
+
+Copied 308 candidate paths; isolated build uses fresh generated credentials.
+
+[isolated checkout] npm ci --no-audit --no-fund
+
+added 270 packages in 4s
+
+[isolated checkout] npm run setup:env
+
+> smart-e-mobility-hub@0.1.0 setup:env
+> node scripts/setup-env.mjs
+
+Created .env with random credentials. Read demo accounts there; do not share this file.
+
+[isolated checkout] npm run format:check
+
+> smart-e-mobility-hub@0.1.0 format:check
+> prettier --check apps packages scripts tests docs AGENTS.md README.md package.json compose.yaml .github/workflows
+
+Checking formatting...
+All matched files use Prettier code style!
+
+[isolated checkout] npm run build
+
+> smart-e-mobility-hub@0.1.0 build
+> npm run build -w @emobility/api && npm run build -w @emobility/web
+
+
+> @emobility/api@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @emobility/web@0.1.0 build
+> tsc -b && vite build
+
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 76 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.45 kB │ gzip:   0.29 kB
+dist/assets/index-OwyVFuSI.css   21.64 kB │ gzip:   5.03 kB
+dist/assets/index-CsNZAGMG.js   353.34 kB │ gzip: 100.26 kB
+
+✓ built in 905ms
+
+[isolated checkout] npm test
+
+> smart-e-mobility-hub@0.1.0 test
+> npm run test:api && npm run test:web
+
+
+> smart-e-mobility-hub@0.1.0 test:api
+> npm run build -w @emobility/api && node scripts/test-api.mjs
+
+
+> @emobility/api@0.1.0 build
+> tsc -p tsconfig.json
+
+✔ BR-07 long waiting requests lead with FIFO, even ahead of urgent/low battery (7.079966ms)
+✔ BR-07 urgency, low battery, deadlines and stable IDs break ties (0.435022ms)
+✔ Priority is deterministic and does not mutate caller data (0.532469ms)
+✔ Changing configured urgency and waiting thresholds changes order at the boundary (0.294284ms)
+✔ disposable demo shuts down with an open Vite HMR websocket and removes its cluster (15854.817459ms)
+✔ T15 all server failures redact internal messages in responses and logs (3.140912ms)
+✔ T08 safe client error details survive the shared filter (2.700933ms)
+✔ T15 validation messages remain actionable and client errors keep their status (0.900614ms)
+▶ Foundation against isolated PostgreSQL and real HTTP server
+  ✔ T20 charging failure, recovery and incident integration (2185.674878ms)
+  ✔ T19 rental charging lifecycle and cross-module races (1661.804715ms)
+  ✔ T19 private charging workflow (835.262127ms)
+  ✔ Mai Anh parking and charging integration (1401.718592ms)
+  ✔ T18 concurrent parking and charging allocation safety (1142.829617ms)
+  ✔ T26 cross-check of parking and charging boundaries (1427.752366ms)
+  ✔ T14/T35 Hub management integration and incident race (1030.186197ms)
+  ✔ shared transaction commits, rolls back and enforces read-only snapshots (554.817764ms)
+  ✔ config uses environment and unauthenticated routes are protected (7.047045ms)
+  ✔ invalid credentials, role injection and invalid DTO rejected (92.556342ms)
+  ✔ T15 integrated routes enforce authentication and operator permissions with consistent errors (72.991326ms)
+  ✔ T15 rental mutations update overview, Hub detail and student Hub list through real APIs (75.50688ms)
+  ✔ sessions do not expose credentials; authorization is server-side (5.705544ms)
+  ✔ T13 operator simulation validates requests and leaves operational tables unchanged (118.901042ms)
+  ✔ T22 scenarios, persisted history, permissions, retries and operational isolation (277.390037ms)
+  ✔ seed is idempotent; Hub counts match actual database resources (16.343076ms)
+  ✔ resource mutations and configured threshold affect dashboard dynamically (11.57744ms)
+  ✔ inactive Hub excluded for students; expired holds free capacity; empty Hub supported (39.465676ms)
+  ✔ snapshot is consistent and read-only; database constraints enforce valid core data (19.165878ms)
+  ✔ T29 all operator route families reject anonymous/student before mutation (197.319139ms)
+  ✔ T23 rental return, charging interruption/recovery and redistribution share the same vehicle (314.506227ms)
+  ✔ T29 saved simulation remains read-only and stale dispatch is revalidated (180.280386ms)
+T27 operational tables=19; before/after SHA256=8fc3b0fd798186bbda26ba56065c714f2d64f6db5d3867fa2276796818c9d3c2
+  ✔ T27 IT-33/35: HTTP projection excludes bookings, live holds and failed/open-incident chargers; all operational tables unchanged (228.376919ms)
+  ✔ T27 IT-32: HTTP invalid resources/time rejected without simulation history or operational writes (142.54795ms)
+  ✔ T27 IT-33/35: old report remains immutable after real booking consumes a modeled free space (107.586241ms)
+  ✔ T27 IT-36: dispatch from actual recommendation revalidates reserved source and full destination (210.769765ms)
+  ✔ current account role and activation take effect on an existing session (89.543004ms)
+  ✔ login rotates the current session and stores only a token hash (148.60653ms)
+  ✔ login rate limit and Secure cookie config enforced on an isolated API instance (1327.00933ms)
+  ✔ cross-origin mutations rejected; logout revokes existing token immediately (11.214904ms)
+  ✔ API survives closed idle connections and reconnects (23.138576ms)
+✔ Foundation against isolated PostgreSQL and real HTTP server (29711.759545ms)
+✔ T35 DTOs validate Hub, capacity and charging point input (10.006458ms)
+✔ T35 rejects capacity above persisted configuration or occupied/held resources (3.70777ms)
+✔ T35 reduces only removable spaces and creates unique DB-backed space codes (1.205334ms)
+✔ T35 protects Hub and charging point records with open incidents (1.099689ms)
+✔ T35 locks a charging point before checking incidents and deleting it (0.802317ms)
+✔ Mobility DTO rejects missing nested vehicle, spoofed owner, invalid pin and time without timezone (18.160638ms)
+✔ Parking service enforces ownership, configured duration, active Hub and capacity (2.47915ms)
+✔ Charging requires ownership, physical presence and a higher target; students cannot charge rental vehicles (1.475677ms)
+✔ Allocation reuses the caller transaction and rejects missing source or full target (3.848063ms)
+▶ Operations and rental integration against real PostgreSQL
+  ✔ operators only; invalid/blank/spoofed payloads rejected before writes (81.041986ms)
+  ✔ incident actor/time, revalidation at start, resolve and terminal-state guards (191.820639ms)
+  ✔ pending/cancel does not move vehicles; active Hub/source/duplicate checks (154.158206ms)
+  ✔ start rejects changed Hub or one busy vehicle without partial writes (73.59483ms)
+  ✔ two orders race for the same fleet: one start succeeds (67.65366ms)
+  ✔ completion moves a vehicle and its parking allocation atomically (106.310983ms)
+  ✔ redistribution Hub locks allow concurrent reservation foreign-key checks (19.728004ms)
+  ✔ rental reservation and redistribution start cannot both claim a vehicle (47.267728ms)
+  ✔ expired rental reservation releases its vehicle for redistribution (44.999231ms)
+  ✔ T28 incidents on reserved and rented vehicles preserve rental history (225.53894ms)
+  ✔ failure after claiming vehicles rolls back the complete start (33.851747ms)
+  ✔ T38 stale recommendation: source resources change before execution (455.64185ms)
+  ✔ T38 stale recommendation: destination resources change before execution (391.875144ms)
+✔ Operations and rental integration against real PostgreSQL (6453.88981ms)
+▶ T17 rental error handling and Idempotency-Key against real PostgreSQL
+  ✔ pickup is refused when the held vehicle's battery fell below the minimum (88.71851ms)
+  ✔ pickup is refused while the vehicle has an open incident, then allowed once resolved (66.240297ms)
+  ✔ pickup is refused when the source hub is inactive (28.087717ms)
+  ✔ return to a full hub keeps the trip active and suggests other hubs (93.203631ms)
+  ✔ Idempotency-Key validation (14.789653ms)
+  ✔ reserve: same key and payload replays, different payload is 409 (73.251399ms)
+  ✔ reserve: 8 concurrent requests with one key create one reservation (73.184782ms)
+  ✔ a failed request does not burn its key (34.745613ms)
+  ✔ cancel: repeating with the same key returns the same result (36.084526ms)
+  ✔ pickup: repeated and concurrent requests create exactly one trip (79.725027ms)
+  ✔ return: repeated and concurrent requests complete the trip once (71.910797ms)
+  ✔ return blocked by a full hub is retryable with the same key (64.744931ms)
+✔ T17 rental error handling and Idempotency-Key against real PostgreSQL (5362.61831ms)
+✔ reservation: only active can move, final states never return (2.48851ms)
+✔ trip: active -> completed only (0.204318ms)
+✔ vehicle status changes follow the rental lifecycle (1.939363ms)
+✔ isRentable blocks broken, busy, low-battery and inactive-Hub vehicles (0.302625ms)
+✔ user filter can only raise the configured minimum battery (0.217543ms)
+✔ search DTO converts numbers and rejects bad or unknown input (7.935076ms)
+▶ T06 schema constraints and GET /vehicles against real PostgreSQL
+  ✔ anonymous request is rejected (8.961051ms)
+  ✔ only available, sufficiently charged vehicles in active Hubs are listed (13.347077ms)
+  ✔ filters by Hub, type and battery; user filter cannot go below the configured minimum (55.431744ms)
+  ✔ inactive Hub, reserved or low-battery vehicles disappear (14.065344ms)
+  ✔ schema: one active reservation per vehicle, one trip per reservation, state checks (71.130116ms)
+✔ T06 schema constraints and GET /vehicles against real PostgreSQL (5391.634366ms)
+▶ T16 anti double booking and lazy expiry against real PostgreSQL
+  ✔ 10 simultaneous requests for one vehicle: exactly one reservation (88.179758ms)
+  ✔ simultaneous requests on two different vehicles do not block each other (42.027711ms)
+  ✔ listing my reservations expires overdue ones and releases the vehicle (15.081526ms)
+  ✔ a not-yet-due reservation is left alone (21.20451ms)
+  ✔ vehicle search shows an expired-held vehicle again (11.684764ms)
+  ✔ another user can reserve a vehicle whose hold expired (20.412903ms)
+  ✔ cancelling an overdue reservation returns 409 but still releases the vehicle (13.913457ms)
+  ✔ only the owner can trigger cancel on overdue (7.922737ms)
+  ✔ expiry never overwrites a vehicle moved to another state (22.529635ms)
+  ✔ expiry racing with cancel, list and reserve keeps data consistent (191.006031ms)
+✔ T16 anti double booking and lazy expiry against real PostgreSQL (4954.737819ms)
+✔ T16 background scheduler releases overdue reservations without any request (5233.536601ms)
+▶ T07 reserve / cancel vehicle against real PostgreSQL
+  ✔ anonymous requests are rejected (9.090128ms)
+  ✔ request validation and unknown vehicle (52.748659ms)
+  ✔ reserving saves the hold, marks the vehicle reserved and uses the configured hold time (59.394181ms)
+  ✔ a held vehicle cannot be reserved again (9.030254ms)
+  ✔ my list only contains my own reservations (23.171711ms)
+  ✔ low battery, maintenance and inactive-Hub vehicles are refused (63.546631ms)
+  ✔ two users reserving the same vehicle at once: exactly one succeeds (45.144251ms)
+  ✔ a failed reservation rolls the vehicle status back (13.197673ms)
+  ✔ cancel: ownership, state, vehicle release (140.259744ms)
+  ✔ cancel never overwrites a vehicle that was moved to another state (27.279882ms)
+✔ T07 reserve / cancel vehicle against real PostgreSQL (4878.926978ms)
+✔ T22 three scenarios produce dynamic results without modifying their snapshot (7.74993ms)
+✔ T22 validates scenario-specific resources and workload before simulation (0.673187ms)
+✔ T36 known charging queue produces correct completion, utilization, served-only wait and censored wait (1.485772ms)
+✔ T36 failure interrupts an initial session only in copied state and preserves its outstanding demand (0.583026ms)
+✔ T36 60 seeds preserve determinism, immutability, capacity and demand conservation across all scenarios (27.287003ms)
+✔ T36 recommendations stay bounded by source/target snapshot resources and disappear without a deficit (0.571496ms)
+✔ T36 empty fleet, minimum battery, zero charger service samples and invalid edge inputs (1.338591ms)
+✔ T38 redistribution advice respects scarce source fleet and full destination independently (1.902374ms)
+✔ T13 is reproducible, immutable, conserves vehicles and demand; higher demand cannot reduce unmet demand (5.34344ms)
+✔ T13 zero demand, empty fleet, minimum battery and invalid parameters (0.84564ms)
+✔ T27 IT-34/35: independent charging oracle includes active session, queue age, failed port and completion at horizon (7.772209ms)
+✔ T27 IT-35: parking/charging advice excludes inactive, occupied and failed resources and has explicit fallback (1.178814ms)
+▶ T08 pickup / return trip against real PostgreSQL
+  ✔ anonymous requests are rejected (13.967677ms)
+  ✔ validation: bad ids, unknown ids, missing or extra fields (143.709185ms)
+  ✔ pickup: one transaction fulfils the reservation, starts the trip, frees the source space (77.516096ms)
+  ✔ return: claims a target space, completes the trip and moves the vehicle (55.099372ms)
+  ✔ repeated pickup and return do not duplicate or corrupt data (50.422216ms)
+  ✔ two parallel pickups of the same reservation create exactly one trip (64.37434ms)
+  ✔ only the owner may pick up or return (38.341823ms)
+  ✔ pickup refused for cancelled, expired or broken reservations; nothing changes (133.897877ms)
+  ✔ pickup rolls everything back when the vehicle does not occupy its source space (41.532229ms)
+  ✔ return to a full Hub keeps the trip active and suggests other Hubs (103.755944ms)
+  ✔ return to an inactive Hub is refused and the trip stays active (56.501097ms)
+  ✔ a space promised to a future parking booking is not given to a returning rental (74.643481ms)
+  ✔ two vehicles racing for the last space: exactly one return succeeds (78.175287ms)
+  ✔ return refused when the vehicle was taken out of in_use (incident) (31.628202ms)
+  ✔ all active trips remain listed even when older than the history window (113.157132ms)
+  ✔ return suggestions use validated operational configuration (111.788419ms)
+  ✔ pickup and return wait for a Hub without holding the vehicle lock (73.860462ms)
+  ✔ pickup rechecks expiry after waiting for resource locks (1030.898819ms)
+✔ T08 pickup / return trip against real PostgreSQL (6680.319711ms)
+ℹ tests 142
+ℹ suites 0
+ℹ pass 142
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48941.011621
+
+> smart-e-mobility-hub@0.1.0 test:web
+> npm run test -w @emobility/web
+
+
+> @emobility/web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.11 /private/var/folders/gk/cg5x7s8512jfnd3n1r1r9_tc0000gn/T/emobility-delivery-OAJIPv/apps/web
+
+
+ Test Files  11 passed (11)
+      Tests  63 passed (63)
+   Start at  23:26:22
+   Duration  3.73s (transform 2.65s, setup 0ms, import 6.59s, tests 1.49s, environment 22.08s)
+
+Isolated setup, formatting, build and tests passed. This is the same host, not a second-machine acceptance.

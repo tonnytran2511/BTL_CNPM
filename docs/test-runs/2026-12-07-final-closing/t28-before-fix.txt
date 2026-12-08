@@ -1,0 +1,45 @@
+▶ Operations and rental integration against real PostgreSQL
+  ✔ operators only; invalid/blank/spoofed payloads rejected before writes (72.866991ms)
+  ✔ incident actor/time, revalidation at start, resolve and terminal-state guards (173.698977ms)
+  ✔ pending/cancel does not move vehicles; active Hub/source/duplicate checks (137.209553ms)
+  ✔ start rejects changed Hub or one busy vehicle without partial writes (68.357355ms)
+  ✔ two orders race for the same fleet: one start succeeds (61.074091ms)
+  ✔ completion moves a vehicle and its parking allocation atomically (95.68691ms)
+  ✔ redistribution Hub locks allow concurrent reservation foreign-key checks (23.821512ms)
+  ✔ rental reservation and redistribution start cannot both claim a vehicle (40.262141ms)
+  ✔ expired rental reservation releases its vehicle for redistribution (40.33762ms)
+  ✖ T28 incidents on reserved and rented vehicles preserve rental history (112.336383ms)
+  ✔ failure after claiming vehicles rolls back the complete start (32.815862ms)
+  ✔ T38 stale recommendation: source resources change before execution (418.34749ms)
+  ✔ T38 stale recommendation: destination resources change before execution (357.92883ms)
+✖ Operations and rental integration against real PostgreSQL (8204.635024ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 12
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9034.847518
+
+✖ failing tests:
+
+test at tests/operations.test.mjs:674:15
+✖ T28 incidents on reserved and rented vehicles preserve rental history (112.336383ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/tranminhtuong/Desktop/261/CNPM/CNPM_BTL/tests/operations.test.mjs:786:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async TestContext.<anonymous> (file:///Users/tranminhtuong/Desktop/261/CNPM/CNPM_BTL/tests/operations.test.mjs:674:7)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

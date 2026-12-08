@@ -1,0 +1,48 @@
+{
+  "checkedAt": "2026-12-08T09:01:22.167Z",
+  "url": "https://cnpm-cc01-nhom-4.onrender.com",
+  "sourceCommit": "e2d964299f8e3f38d028b676d517530e682ffac7",
+  "deploymentId": "dep-dcbsa0mc6qcc73cqaae0",
+  "checks": [
+    {
+      "name": "health, public config and anonymous protection",
+      "result": "pass"
+    },
+    {
+      "name": "operator/student login and Secure HttpOnly SameSite Strict cookies",
+      "result": "pass"
+    },
+    {
+      "name": "role authorization and cross-origin mutation rejection",
+      "result": "pass"
+    },
+    {
+      "name": "reserve, idempotent retry, pickup and return persisted through public API",
+      "result": "pass"
+    },
+    {
+      "name": "T28: both open incidents block search/reserve; final resolve restores same-key retry",
+      "result": "pass"
+    },
+    {
+      "name": "simulation history persisted with unchanged operational-table digest",
+      "result": "pass",
+      "tables": 19
+    },
+    {
+      "name": "logout revokes both sessions",
+      "result": "pass"
+    }
+  ],
+  "ids": {
+    "vehicle": "3dca9321-7377-47ff-9fd0-6fce0e7526ba",
+    "trip": "9196f33a-2d20-4f9a-ac4b-5708526ce848"
+  },
+  "simulation": {
+    "runId": "d0fbd0a3-dc5c-4adb-a46d-80395f00b90e",
+    "model": "resource-flow-v1",
+    "tables": 19,
+    "sha256": "ecd03083771346340867ffe0beb2817c06330d817f5f0161744c1303971aefeb"
+  },
+  "result": "pass"
+}

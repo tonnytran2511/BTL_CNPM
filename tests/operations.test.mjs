@@ -776,6 +776,120 @@ test(
             ).rows[0].status,
             "open",
           );
+
+          // Returning a vehicle closes the trip, not its unresolved incident.
+          // Search and a direct/stale reservation must agree with pickup safety.
+          const visible = async () =>
+            (await call("GET", "/vehicles", student)).body.vehicles.some(
+              (vehicle) => vehicle.id === activeVehicleId,
+            );
+          const retryKey = randomUUID();
+          const reserveReturned = () =>
+            call(
+              "POST",
+              "/vehicle-reservations",
+              student,
+              { vehicleId: activeVehicleId },
+              { "Idempotency-Key": retryKey },
+            );
+          assert.equal((await reserveReturned()).status, 409);
+          assert.equal(await visible(), false);
+          assert.equal(
+            (await states([activeVehicleId]))[0].status,
+            "available",
+          );
+          assert.equal(
+            (
+              await pool.query(
+                "SELECT count(*)::int AS count FROM vehicle_reservations WHERE vehicle_id=$1 AND status='active'",
+                [activeVehicleId],
+              )
+            ).rows[0].count,
+            0,
+          );
+          const secondIncident = await post("/incidents", {
+            resourceType: "vehicle",
+            resourceId: activeVehicleId,
+            description: "T28: second unresolved incident after return",
+          });
+          assert.equal(secondIncident.status, 201);
+          assert.equal(
+            (await post(`/incidents/${activeIncident.body.id}/resolve`)).status,
+            201,
+          );
+          assert.equal(await visible(), false);
+          assert.equal((await reserveReturned()).status, 409);
+          assert.equal(
+            (await post(`/incidents/${secondIncident.body.id}/resolve`)).status,
+            201,
+          );
+          assert.equal(await visible(), true);
+          const rebooked = await reserveReturned();
+          assert.equal(rebooked.status, 201);
+          const history = await call("GET", "/trips", student);
+          assert.equal(
+            history.body.find((item) => item.id === trip.body.id)?.status,
+            "completed",
+          );
+
+          // Force reserve to wait for an incident writer on the same vehicle.
+          // Its incident query must run after the lock becomes available.
+          const raceFleet = await fleet();
+          const raceVehicle = raceFleet.vehicleIds[0];
+          const writer = await pool.connect();
+          let pending;
+          try {
+            await writer.query("BEGIN");
+            const writerPid = (
+              await writer.query("SELECT pg_backend_pid() AS pid")
+            ).rows[0].pid;
+            await writer.query(
+              "SELECT id FROM vehicles WHERE id=$1 FOR UPDATE",
+              [raceVehicle],
+            );
+            pending = post(
+              "/vehicle-reservations",
+              { vehicleId: raceVehicle },
+              student,
+            );
+            const deadline = performance.now() + 5000;
+            let waiting = false;
+            while (performance.now() < deadline) {
+              const blockers = await pool.query(
+                "SELECT 1 FROM pg_stat_activity WHERE $1::int = ANY(pg_blocking_pids(pid))",
+                [writerPid],
+              );
+              if (blockers.rowCount) {
+                waiting = true;
+                break;
+              }
+              await new Promise((done) => setTimeout(done, 20));
+            }
+            assert.ok(
+              waiting,
+              "reservation must be blocked by the incident writer",
+            );
+            await writer.query(
+              "INSERT INTO incidents(resource_type,resource_id,description,reported_by) SELECT 'vehicle',$1,'T28 locked incident',id FROM users WHERE email=$2",
+              [raceVehicle, env.SEED_OPERATOR_EMAIL],
+            );
+            await writer.query("COMMIT");
+            assert.equal((await pending).status, 409);
+            assert.equal((await states([raceVehicle]))[0].status, "available");
+            assert.equal(
+              (
+                await pool.query(
+                  "SELECT count(*)::int AS count FROM vehicle_reservations WHERE vehicle_id=$1",
+                  [raceVehicle],
+                )
+              ).rows[0].count,
+              0,
+            );
+          } finally {
+            await writer.query("ROLLBACK");
+            writer.release();
+            await pending;
+          }
         },
       );
       await t.test(

@@ -1,0 +1,6 @@
+
+> smart-e-mobility-hub@0.1.0 format:check
+> prettier --check apps packages scripts tests docs AGENTS.md README.md package.json compose.yaml .github/workflows
+
+Checking formatting...
+All matched files use Prettier code style!

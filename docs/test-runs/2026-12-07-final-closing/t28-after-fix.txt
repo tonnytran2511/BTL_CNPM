@@ -1,0 +1,23 @@
+▶ Operations and rental integration against real PostgreSQL
+  ✔ operators only; invalid/blank/spoofed payloads rejected before writes (81.335778ms)
+  ✔ incident actor/time, revalidation at start, resolve and terminal-state guards (200.246437ms)
+  ✔ pending/cancel does not move vehicles; active Hub/source/duplicate checks (152.447157ms)
+  ✔ start rejects changed Hub or one busy vehicle without partial writes (67.508233ms)
+  ✔ two orders race for the same fleet: one start succeeds (68.166366ms)
+  ✔ completion moves a vehicle and its parking allocation atomically (105.737894ms)
+  ✔ redistribution Hub locks allow concurrent reservation foreign-key checks (20.578057ms)
+  ✔ rental reservation and redistribution start cannot both claim a vehicle (41.804413ms)
+  ✔ expired rental reservation releases its vehicle for redistribution (39.440261ms)
+  ✔ T28 incidents on reserved and rented vehicles preserve rental history (205.017976ms)
+  ✔ failure after claiming vehicles rolls back the complete start (26.892541ms)
+  ✔ T38 stale recommendation: source resources change before execution (410.753956ms)
+  ✔ T38 stale recommendation: destination resources change before execution (340.164264ms)
+✔ Operations and rental integration against real PostgreSQL (6072.133313ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6616.841107
