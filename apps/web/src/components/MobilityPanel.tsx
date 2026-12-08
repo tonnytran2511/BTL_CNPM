@@ -28,7 +28,6 @@ export function MobilityPanel({ model: m, hubs }: Props) {
       >
         <div className="section-heading">
           <div>
-            <p className="eyebrow">XE CÁ NHÂN</p>
             <h2>Đỗ xe & yêu cầu sạc</h2>
           </div>
           <button
@@ -52,12 +51,12 @@ export function MobilityPanel({ model: m, hubs }: Props) {
         )}
         {!m.loading && (
           <div className="mobility-flow">
-            <p className="eyebrow">
+            <p className="step-label">
               {m.step === "register" || m.step === "vehicle"
-                ? "BƯỚC 1 · ĐĂNG KÝ XE"
+                ? "Bước 1/3 · Đăng ký xe"
                 : m.step === "choose"
-                  ? "BƯỚC 2 · CHỌN DỊCH VỤ"
-                  : "BƯỚC 3 · NHẬP THÔNG TIN"}
+                  ? "Bước 2/3 · Chọn dịch vụ"
+                  : "Bước 3/3 · Nhập thông tin"}
             </p>
             {m.step === "vehicle" && (
               <>
@@ -69,7 +68,7 @@ export function MobilityPanel({ model: m, hubs }: Props) {
                     disabled={m.busy}
                     onClick={() => m.selectStep("choose")}
                   >
-                    <strong>Đã có xe đăng ký →</strong>
+                    <strong>Đã có xe đăng ký</strong>
                     <span>
                       Sử dụng xe đã đăng ký để chọn dịch vụ đỗ hoặc sạc.
                     </span>
@@ -79,7 +78,7 @@ export function MobilityPanel({ model: m, hubs }: Props) {
                     disabled={m.busy}
                     onClick={() => m.selectStep("register")}
                   >
-                    <strong>Chưa đăng ký xe →</strong>
+                    <strong>Chưa đăng ký xe</strong>
                     <span>
                       Đăng ký thông tin xe cá nhân trước khi chọn dịch vụ.
                     </span>
@@ -99,7 +98,7 @@ export function MobilityPanel({ model: m, hubs }: Props) {
                     disabled={m.busy}
                     onClick={() => m.selectStep("parking")}
                   >
-                    <strong>Đặt chỗ đỗ →</strong>
+                    <strong>Đặt chỗ đỗ</strong>
                     <span>Chọn Hub và thời gian đỗ phù hợp.</span>
                   </button>
                   <button
@@ -107,7 +106,7 @@ export function MobilityPanel({ model: m, hubs }: Props) {
                     disabled={m.busy}
                     onClick={() => m.selectStep("charging")}
                   >
-                    <strong>Yêu cầu sạc →</strong>
+                    <strong>Yêu cầu sạc</strong>
                     <span>Gửi yêu cầu cho xe đã check-in tại Hub.</span>
                   </button>
                 </div>

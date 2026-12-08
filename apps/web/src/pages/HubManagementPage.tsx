@@ -6,7 +6,6 @@ export function HubManagementPage({ model }: { model: HubManagementModel }) {
     <section className="hub-admin">
       <div className="hero">
         <div>
-          <p className="eyebrow">OPERATOR / HUBS</p>
           <h1>Quản lý Hub và tài nguyên</h1>
           <p>Cấu hình thông tin Hub, số chỗ đỗ và cổng sạc.</p>
         </div>
@@ -15,7 +14,7 @@ export function HubManagementPage({ model }: { model: HubManagementModel }) {
           onClick={model.refresh}
           disabled={model.busy}
         >
-          Làm mới ↻
+          Làm mới
         </button>
       </div>
       {model.error && (

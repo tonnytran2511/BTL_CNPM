@@ -18,7 +18,6 @@ export function HubDetailPanel({
     <section className="detail-panel" aria-label="Chi tiết Hub">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">THÔNG TIN TÀI NGUYÊN</p>
           <h2>{detail?.name ?? "Chi tiết Hub"}</h2>
         </div>
         <button className="secondary" onClick={onClose}>

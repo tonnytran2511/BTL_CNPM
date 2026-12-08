@@ -25,7 +25,6 @@ export function TripPanel(props: Props) {
     <section className="trips" aria-label="Chuyến thuê của tôi">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">CHUYẾN THUÊ</p>
           <h2>Chuyến thuê của tôi</h2>
         </div>
         <span className="muted">

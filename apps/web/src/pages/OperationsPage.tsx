@@ -15,7 +15,6 @@ export function OperationsPage({ model }: { model: OperationsModel }) {
     <section className="operations-page">
       <div className="hero">
         <div>
-          <p className="eyebrow">OPERATOR / OPERATIONS</p>
           <h1>Sự cố và điều chuyển</h1>
           <p>Theo dõi lệnh, xử lý sự cố và tra cứu lịch sử vận hành.</p>
         </div>
@@ -24,7 +23,7 @@ export function OperationsPage({ model }: { model: OperationsModel }) {
           onClick={model.refresh}
           disabled={model.loading || model.busy}
         >
-          {model.loading ? "Đang cập nhật…" : "Làm mới ↻"}
+          {model.loading ? "Đang cập nhật…" : "Làm mới"}
         </button>
       </div>
       {model.error && (
@@ -131,9 +130,9 @@ export function OperationsPage({ model }: { model: OperationsModel }) {
           </label>
           <div className="operation-vehicle-picker">
             <span className="operation-vehicle-title">
-              Xe available tại nguồn
+              Xe sẵn sàng tại nguồn
             </span>
-            <fieldset aria-label="Xe available tại nguồn">
+            <fieldset aria-label="Xe sẵn sàng tại nguồn">
               {model.availableVehicles.length ? (
                 model.availableVehicles.map((vehicle) => (
                   <label className="operation-checkbox" key={vehicle.id}>
