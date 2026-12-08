@@ -10,12 +10,13 @@ export function HubCard({
   return (
     <article className="hub-card">
       <div className="hub-card-top">
+        <h3>
+          <button className="hub-name" onClick={() => onOpen(hub.id)}>
+            {hub.name}
+          </button>
+        </h3>
         <span className={`badge ${hub.status}`}>{statusLabel(hub.status)}</span>
-        <span className="hub-symbol" aria-hidden="true">
-          ↗
-        </span>
       </div>
-      <h3>{hub.name}</h3>
       <p className="muted">{hub.location}</p>
       <dl className="resources">
         <div>
@@ -56,7 +57,7 @@ export function HubCard({
             : "Không có sự cố cổng sạc"}
         </span>
         <button className="text-button" onClick={() => onOpen(hub.id)}>
-          Chi tiết ↗
+          Chi tiết
         </button>
       </div>
     </article>

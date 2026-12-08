@@ -3,7 +3,6 @@ export function SimulationGuide() {
     <article className="simulation-guide">
       <section className="hero">
         <div>
-          <p className="eyebrow">HƯỚNG DẪN SỬ DỤNG</p>
           <h2 id="simulation-guide-title">Chạy và đọc mô phỏng</h2>
           <p>
             Dùng kịch bản tăng nhu cầu để tìm hiểu khi nào Hub có thể thiếu xe.

@@ -12,7 +12,6 @@ export function SimulationPanel({ model: m, hubs, onOpenGuide }: Props) {
     <section className="simulation-panel" aria-labelledby="simulation-title">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">THAM SỐ VÀ KẾT QUẢ</p>
           <h2 id="simulation-title">Mô phỏng tăng nhu cầu</h2>
         </div>
         {onOpenGuide && (
@@ -154,7 +153,7 @@ export function SimulationPanel({ model: m, hubs, onOpenGuide }: Props) {
                   type="button"
                   onClick={m.randomize}
                 >
-                  Ngẫu nhiên tham số ↻
+                  Ngẫu nhiên tham số
                 </button>
                 <button className="primary" type="submit">
                   {m.busy ? "Đang mô phỏng…" : "Chạy mô phỏng"}

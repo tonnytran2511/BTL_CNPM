@@ -100,18 +100,11 @@ export function App() {
     <div className="app-shell">
       <header className="topbar">
         <a className="brand" href="#/">
-          <span className="brand-mark" aria-hidden="true">
-            ↗
-          </span>
-          <span>
-            {model.config.appName}
-            <small>ĐHQG–HCM · MOBILITY NETWORK</small>
-          </span>
+          <span>{model.config.appName}</span>
         </a>
         <div className="account">
           <span>
-            <strong>{model.user.name}</strong>
-            <small>{model.role}</small>
+            {model.user.name} <small>· {model.role}</small>
           </span>
           <button
             className="secondary"
@@ -167,9 +160,6 @@ export function App() {
           <>
             <section className="hero">
               <div>
-                <p className="eyebrow">
-                  {model.role.toUpperCase()} / MOBILITY HUBS
-                </p>
                 <h1>{model.heading}</h1>
                 <p>
                   Theo dõi phương tiện, chỗ đỗ và khả năng sạc tại từng điểm.
@@ -186,7 +176,7 @@ export function App() {
                   onClick={model.refresh}
                   disabled={model.refreshing}
                 >
-                  {model.refreshing ? "Đang cập nhật…" : "Làm mới ↻"}
+                  {model.refreshing ? "Đang cập nhật…" : "Làm mới"}
                 </button>
               </div>
             </section>
@@ -211,11 +201,11 @@ export function App() {
             <section className="hubs-section">
               <div className="section-heading">
                 <div>
-                  <p className="eyebrow">MẠNG LƯỚI</p>
                   <h2>Các Mobility Hub</h2>
                 </div>
                 <span className="muted">
-                  {formatNumber(model.hubs.length)} điểm phục vụ
+                  {formatNumber(model.hubs.length)} Hub · bấm vào tên để xem chi
+                  tiết
                 </span>
               </div>
               {!model.updatedAt && !model.error && (
@@ -292,7 +282,6 @@ export function App() {
         )}
         <footer className="page-footer">
           <span>{model.config.appName}</span>
-          <span>Di chuyển thuận tiện. Kết nối khu đô thị.</span>
         </footer>
       </main>
     </div>

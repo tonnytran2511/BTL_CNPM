@@ -141,7 +141,6 @@ export function ReservationList(props: Props) {
     <section className="reservations" aria-label="Đặt xe của tôi">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">ĐẶT XE</p>
           <h2>Đặt xe của tôi</h2>
         </div>
         <span className="muted">

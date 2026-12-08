@@ -25,7 +25,6 @@ export function VehicleSearch(props: Props) {
     <section className="vehicle-search" aria-label="Tìm xe">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">THUÊ XE</p>
           <h2>Tìm xe còn trống</h2>
         </div>
         <span className="muted">

@@ -17,7 +17,7 @@
   padding: 0.8rem 1rem;
   background: white;
   border: 1px solid var(--line);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-box);
 }
 .reservation-item.active {
   border-left: 4px solid var(--green);

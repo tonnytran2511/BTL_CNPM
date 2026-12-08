@@ -22,7 +22,6 @@ export function SimulationPage(props: Props) {
     <>
       <section className="hero">
         <div>
-          <p className="eyebrow">WHAT-IF SIMULATION</p>
           <h1>Điều gì xảy ra nếu…?</h1>
           <p>
             So sánh nhu cầu tăng, chỗ đỗ đầy và cổng sạc hỏng trên cùng dữ liệu

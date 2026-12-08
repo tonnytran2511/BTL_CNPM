@@ -14,7 +14,6 @@ export function ChargingManager({ model: m, hubs }: Props) {
     >
       <div className="section-heading">
         <div>
-          <p className="eyebrow">NGƯỜI VẬN HÀNH</p>
           <h2>Điều phối sạc</h2>
         </div>
         <button

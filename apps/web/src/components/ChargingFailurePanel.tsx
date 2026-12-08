@@ -11,7 +11,6 @@ export function ChargingFailurePanel({
     >
       <div className="section-heading">
         <div>
-          <p className="eyebrow">NGƯỜI VẬN HÀNH</p>
           <h2>Sự cố cổng sạc</h2>
         </div>
         <button

@@ -15,7 +15,6 @@ export function ScenarioPanel({
 }) {
   return (
     <section className="simulation-panel" aria-labelledby="scenario-title">
-      <p className="eyebrow">THỬ CÁC TÌNH HUỐNG</p>
       <h2 id="scenario-title">So sánh ba kịch bản</h2>
       <p className="simulation-intro">
         Chọn một thay đổi để xem Hub sẽ phục vụ ra sao so với ban đầu. Kết quả
