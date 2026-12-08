@@ -58,8 +58,12 @@ export class HubsRepository {
         count(*) FILTER(WHERE status='held' AND hold_expires_at>now())::int AS held
         FROM parking_spaces WHERE hub_id=h.id) p
       CROSS JOIN LATERAL (SELECT count(*)::int AS total,
-        count(*) FILTER(WHERE status='available')::int AS available,
-        count(*) FILTER(WHERE battery_percent<$1)::int AS low_battery FROM vehicles WHERE hub_id=h.id) v
+        count(*) FILTER(WHERE vehicle.status='available' AND NOT EXISTS (
+          SELECT 1 FROM incidents i
+           WHERE i.resource_type='vehicle' AND i.resource_id=vehicle.id AND i.status='open'
+        ))::int AS available,
+        count(*) FILTER(WHERE vehicle.battery_percent<$1)::int AS low_battery
+        FROM vehicles vehicle WHERE vehicle.hub_id=h.id) v
       CROSS JOIN LATERAL (SELECT count(*)::int AS total,
         count(*) FILTER(WHERE status='available')::int AS available,
         count(*) FILTER(WHERE status='occupied')::int AS occupied,
@@ -73,7 +77,10 @@ export class HubsRepository {
     const hub = (await this.summaries(client)).find((h) => h.id === id);
     if (!hub) return null;
     const vehicles = await client.query<VehicleSummary>(
-      'SELECT id,code,type,battery_percent AS "batteryPercent",status FROM vehicles WHERE hub_id=$1 ORDER BY code',
+      `SELECT v.id,v.code,v.type,v.battery_percent AS "batteryPercent",v.status,
+         EXISTS (SELECT 1 FROM incidents i
+                  WHERE i.resource_type='vehicle' AND i.resource_id=v.id AND i.status='open') AS "hasOpenIncident"
+         FROM vehicles v WHERE v.hub_id=$1 ORDER BY v.code`,
       [id],
     );
     const points = await client.query<ChargingPointSummary>(

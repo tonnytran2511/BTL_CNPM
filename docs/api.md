@@ -49,7 +49,7 @@ T15 (20/10): mọi lỗi 5xx, kể cả `HttpException` chứa message nội b�
 - `parking.capacity`: số hàng parking_spaces tại Hub; sức chứa không sao chép vào frontend.
 - `occupied`: chỗ đang đỗ; `held`: chỗ giữ còn hạn; hết hạn không tính giữ chỗ.
 - `available = capacity - occupied - held`; Hub inactive trả available bằng 0.
-- Xe available tính theo trạng thái; lọc xe đủ pin cho hành trình thuộc nghiệp vụ TV2. `lowBattery` theo settings `lowBatteryThreshold` trong DB.
+- Xe available có trạng thái `available` và không có sự cố xe đang mở. Chi tiết xe trả `hasOpenIncident` để giao diện hiển thị cảnh báo. `GET /vehicles` loại xe có sự cố mở và kiểm tra ngưỡng pin thuê. Khi đặt xe, API kiểm tra lại sự cố sau khi khóa hàng xe và trả 409 nếu sự cố còn mở. `lowBattery` theo settings `lowBatteryThreshold` trong DB.
 - Cổng sạc available/occupied/failed tính từ charging_points; Hub inactive không công bố cổng khả dụng.
 - Tỷ lệ sử dụng tính chỗ occupied + held; Hub không có chỗ trả tỷ lệ 0.
 - Snapshot bao gồm Hub detail tại cùng một transaction REPEATABLE READ READ ONLY. Đây là điểm mở rộng, chưa có nhu cầu/đặt chỗ/phiên sạc vì các module đó chưa tồn tại.
@@ -180,3 +180,11 @@ Xem [hợp đồng điều phối sạc](charging-scheduler.md): overview, sched
 ## T20 — sự cố cổng sạc
 
 GET /mobility/charging/points và POST /mobility/charging/points/:id/fail|recover chỉ dành operator. Các POST mới cần Idempotency-Key; phiên charging cần sessionId và pin quan sát. POST incidents/resolve cho charging_point dùng cùng workflow T20, giữ contract trả Incident. Phần ghi chú incident chỉ là nhật ký ở các mục trước là lịch sử trước T20. Hợp đồng và mã lỗi chi tiết: [charging-failure-recovery.md](charging-failure-recovery.md).
+
+## Hồ sơ tài khoản và hỗ trợ
+
+- `GET /api/account/profile` và `PUT /api/account/profile` yêu cầu phiên đăng nhập và chỉ đọc hoặc cập nhật hồ sơ của người đang đăng nhập. Hồ sơ gồm `name`, `avatar`, `university`, `studentNumber`, `contactEmail` và `phone`. Email liên hệ tách khỏi email đăng nhập. Tên và điện thoại cần có giá trị khi lưu. Ảnh ở dạng data URL JPG, PNG hoặc WebP có giới hạn độ dài.
+- `DELETE /api/account` thu hồi tất cả phiên, xóa hồ sơ cá nhân và vô hiệu hóa thông tin đăng nhập. Các bản ghi vận hành vẫn liên kết với một định danh đã ẩn danh. Yêu cầu trả 409 nếu tài khoản có lượt giữ xe còn hiệu lực, chuyến đi, lịch đỗ hoặc yêu cầu sạc đang mở.
+- `GET /api/support/posts` công khai tối đa 100 bài mới nhất. Phản hồi gồm nội dung, Hub, vị trí và thời điểm đăng do máy chủ ghi nhận. `POST /api/support/posts` yêu cầu phiên đăng nhập, nhận `hubId` và nội dung tối đa 2.000 ký tự. API công khai chỉ trả thông tin trên bài, không trả hồ sơ hay mã người đăng.
+
+Chạy `npm run db:migrate` để cài migration 008. Với môi trường phát triển local, chọn Hub ở mục **Bản đồ** để xem tài nguyên hoặc mở tra cứu địa điểm trên OpenStreetMap. Sơ đồ trong app biểu diễn các Hub theo danh sách hiện có, vị trí trên sơ đồ không theo tỷ lệ địa lý.

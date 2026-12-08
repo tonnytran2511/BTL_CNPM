@@ -1,9 +1,38 @@
+import { t } from "../i18n/language";
 import type { HubSummary, NetworkOverview } from "@emobility/contracts";
 export interface Stat {
   label: string;
   value: number;
   hint: string;
 }
+
+export function hubsNeedingAttention(hubs: HubSummary[]) {
+  return hubs
+    .filter((hub) => hub.status === "active")
+    .map((hub) => {
+      const problems = [
+        hub.parking.capacity > 0 &&
+          hub.parking.available === 0 &&
+          t("Hết chỗ đỗ"),
+        hub.charging.total > 0 &&
+          hub.charging.available === 0 &&
+          t("Hết cổng sạc trống"),
+        hub.vehicles.available === 0 && t("Không có xe sẵn sàng"),
+      ].filter((reason): reason is string => typeof reason === "string");
+      const lastParkingSpace = hub.parking.available === 1;
+      return {
+        hubId: hub.id,
+        name: hub.name,
+        problemCount: problems.length,
+        reasons: lastParkingSpace
+          ? [...problems, t("Chỉ còn một chỗ đỗ")]
+          : problems,
+      };
+    })
+    .filter((item) => item.reasons.length > 0)
+    .sort((a, b) => b.problemCount - a.problemCount);
+}
+
 export function dashboardStats(
   hubs: HubSummary[],
   overview: NetworkOverview | null,
@@ -11,46 +40,46 @@ export function dashboardStats(
   if (overview)
     return [
       {
-        label: "Xe sẵn sàng",
+        label: t("Xe sẵn sàng"),
         value: overview.totals.availableVehicles,
-        hint: "Trong các Hub đang hoạt động",
+        hint: t("Trong các Hub đang hoạt động"),
       },
       {
-        label: "Chỗ đỗ còn trống",
+        label: t("Chỗ đỗ còn trống"),
         value: overview.totals.availableParking,
-        hint: "Đã tính chỗ đang giữ",
+        hint: t("Đã tính chỗ đang giữ"),
       },
       {
-        label: "Cổng sạc khả dụng",
+        label: t("Cổng sạc khả dụng"),
         value: overview.totals.availableCharging,
-        hint: "Sẵn sàng phục vụ",
+        hint: t("Sẵn sàng phục vụ"),
       },
       {
-        label: "Cổng sạc cần xử lý",
+        label: t("Cổng sạc cần xử lý"),
         value: overview.totals.failedCharging,
-        hint: "Đang ghi nhận sự cố",
+        hint: t("Đang ghi nhận sự cố"),
       },
     ];
   return [
     {
-      label: "Hub đang hoạt động",
+      label: t("Hub đang hoạt động"),
       value: hubs.length,
-      hint: "Các điểm phục vụ hiện tại",
+      hint: t("Các điểm phục vụ hiện tại"),
     },
     {
-      label: "Xe sẵn sàng",
+      label: t("Xe sẵn sàng"),
       value: hubs.reduce((s, h) => s + h.vehicles.available, 0),
-      hint: "Xem mức pin tại từng Hub",
+      hint: t("Xem mức pin tại từng Hub"),
     },
     {
-      label: "Chỗ đỗ còn trống",
+      label: t("Chỗ đỗ còn trống"),
       value: hubs.reduce((s, h) => s + h.parking.available, 0),
-      hint: "Tình trạng hiện tại",
+      hint: t("Tình trạng hiện tại"),
     },
     {
-      label: "Cổng sạc khả dụng",
+      label: t("Cổng sạc khả dụng"),
       value: hubs.reduce((s, h) => s + h.charging.available, 0),
-      hint: "Các cổng đang sẵn sàng",
+      hint: t("Các cổng đang sẵn sàng"),
     },
   ];
 }

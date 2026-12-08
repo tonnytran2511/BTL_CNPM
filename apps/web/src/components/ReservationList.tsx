@@ -1,3 +1,4 @@
+import { t } from "../i18n/language";
 import { useReservationConfirmation } from "../hooks/useReservationConfirmation";
 import type { VehicleReservationView } from "@emobility/contracts";
 import { minutesLeft, reservationStatusLabel } from "../models/reservation";
@@ -50,24 +51,33 @@ function Item({
         </small>
       </div>
       <div>
-        <span>{item.hub.name}</span>
+        <span>{t(item.hub.name)}</span>
         <small>{item.hub.location}</small>
       </div>
       <div>
         {isActive ? (
           <>
-            <span>Giữ đến {formatDateTime(item.expiresAt)}</span>
+            <span>
+              {t("Giữ đến ")}
+              {formatDateTime(item.expiresAt)}
+            </span>
             <small className={left <= 0 ? "overdue" : undefined}>
               {left > 0
-                ? `Còn ${formatNumber(left)} phút`
-                : "Đã quá hạn giữ xe"}
+                ? `${t("Còn ")}${formatNumber(left)}${t(" phút")}`
+                : t("Đã quá hạn giữ xe")}
             </small>
           </>
         ) : (
           <>
-            <span>Đặt lúc {formatDateTime(item.createdAt)}</span>
+            <span>
+              {t("Đặt lúc ")}
+              {formatDateTime(item.createdAt)}
+            </span>
             {item.closedAt && (
-              <small>Kết thúc {formatDateTime(item.closedAt)}</small>
+              <small>
+                {t("Kết thúc ")}
+                {formatDateTime(item.closedAt)}
+              </small>
             )}
           </>
         )}
@@ -83,7 +93,7 @@ function Item({
             disabled={busyId !== null}
             onClick={onPickup}
           >
-            {busy ? "Đang xử lý…" : "Nhận xe"}
+            {busy ? t("Đang xử lý…") : t("Nhận xe")}
           </button>
         )}
         {isActive &&
@@ -95,7 +105,7 @@ function Item({
                 disabled={busyId !== null}
                 onClick={onCancel}
               >
-                {busy ? "Đang hủy…" : "Xác nhận hủy"}
+                {busy ? t("Đang hủy…") : t("Xác nhận hủy")}
               </button>
               <button
                 type="button"
@@ -103,7 +113,7 @@ function Item({
                 disabled={busy}
                 onClick={onDismiss}
               >
-                Giữ xe
+                {t("Giữ xe")}
               </button>
             </span>
           ) : (
@@ -113,7 +123,7 @@ function Item({
               disabled={busyId !== null}
               onClick={onAsk}
             >
-              Hủy đặt xe
+              {t("Hủy đặt xe")}
             </button>
           ))}
       </div>
@@ -138,39 +148,41 @@ export function ReservationList(props: Props) {
     />
   );
   return (
-    <section className="reservations" aria-label="Đặt xe của tôi">
+    <section className="reservations" aria-label={t("Đặt xe của tôi")}>
       <div className="section-heading">
         <div>
-          <h2>Đặt xe của tôi</h2>
+          <p className="eyebrow">{t("ĐẶT XE")}</p>
+          <h2>{t("Đặt xe của tôi")}</h2>
         </div>
         <span className="muted">
           {props.loaded
-            ? `${formatNumber(props.active.length)} xe đang giữ`
+            ? `${formatNumber(props.active.length)}${t(" xe đang giữ")}`
             : ""}
         </span>
       </div>
       {props.error && (
         <p className="notice error" role="alert">
-          {props.error}
+          {t(props.error)}
         </p>
       )}
       {props.cancelError && (
         <p className="notice error" role="alert">
-          {props.cancelError}
+          {t(props.cancelError)}
         </p>
       )}
       {props.pickupError && (
         <p className="notice error" role="alert">
-          {props.pickupError}
+          {t(props.pickupError)}
         </p>
       )}
       {props.loading && !props.loaded && (
-        <p role="status">Đang tải lượt đặt xe…</p>
+        <p role="status">{t("Đang tải lượt đặt xe…")}</p>
       )}
       {empty && !props.error && (
         <p className="empty">
-          Bạn chưa đặt xe nào. Chọn một xe ở phần “Tìm xe còn trống” và bấm “Đặt
-          xe”.
+          {t(
+            "Bạn chưa đặt xe nào. Chọn Hub trong mục Mobility Hubs, rồi bấm “Đặt xe” cạnh xe bạn muốn.",
+          )}
         </p>
       )}
       {props.active.length > 0 && (
@@ -178,7 +190,7 @@ export function ReservationList(props: Props) {
       )}
       {props.history.length > 0 && (
         <>
-          <h3 className="reservation-history-title">Lịch sử</h3>
+          <h3 className="reservation-history-title">{t("Lịch sử")}</h3>
           <ul className="reservation-list">{props.history.map(row)}</ul>
         </>
       )}

@@ -30,6 +30,7 @@ export interface VehicleSummary {
   type: string;
   batteryPercent: number;
   status: VehicleStatus;
+  hasOpenIncident?: boolean;
 }
 export interface ChargingPointSummary {
   id: string;
@@ -84,3 +85,26 @@ export interface SimulationSnapshot {
 }
 
 export * from "./charging-failure";
+
+export interface AccountProfile {
+  name: string;
+  avatar: string | null;
+  university: string | null;
+  studentNumber: string | null;
+  contactEmail: string | null;
+  phone: string | null;
+}
+
+export interface CreateSupportPost {
+  hubId: string;
+  content: string;
+}
+
+export interface SupportPost {
+  id: string;
+  hubId: string | null;
+  hubName: string;
+  hubLocation: string;
+  content: string;
+  createdAt: string;
+}

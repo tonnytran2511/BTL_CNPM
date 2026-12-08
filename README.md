@@ -10,7 +10,7 @@ Nền tảng bài tập lớn CNPM HK261, nhóm 5 người. Frontend React/TypeS
 
 - Đăng nhập/đăng xuất; session lưu database; quyền sinh viên/operator kiểm tra tại backend.
 - Danh sách/chi tiết Hub, xe/mức pin, chỗ đỗ và cổng sạc từ database.
-- Dashboard operator và polling theo cấu hình server.
+- Trang chủ gồm các lối tắt dịch vụ và dashboard cập nhật theo cấu hình server. Mục Mobility Hubs hiển thị trước hai Hub. Tìm theo tên hoặc vị trí, hoặc bấm Xem thêm Hub để mở danh sách tên theo chiều dọc. Bấm tên Hub để xem và đặt xe đang sẵn sàng ngay bên dưới.
 - Snapshot nhất quán chỉ đọc để TV5 xây simulation.
 - Seed giả lập từ JSON; migration, kiểm thử PostgreSQL riêng và kiểu API dùng chung.
 
@@ -62,6 +62,12 @@ npm run dev
 Mở URL `WEB_ORIGIN` trong `.env` (mặc định `http://localhost:5173`). Vite proxy `/api` đến `API_PORT`; không có database credentials trong bundle frontend. Nếu đổi origin/port, khởi động lại dev server. `VITE_API_TIMEOUT_MS` là thời gian chờ tối đa mỗi request (ms, ví dụ trong `.env.example`); khi cập nhật từ bản cũ, bổ sung biến này vào `.env` trước khi build/dev. Giá trị được kiểm tra khi Vite khởi động và được đưa vào bundle; thay đổi cần restart/rebuild. Chỉ đưa cấu hình công khai vào biến `VITE_*`.
 
 Seed là dữ liệu ví dụ do nhóm kiểm soát qua `SEED_DATA_FILE`; có thể thay JSON trước lần seed đầu. Chạy lại seed giữ nguyên user, Hub và trạng thái vận hành đã tồn tại; thay mật khẩu trong `.env` sau seed không tự đổi mật khẩu user cũ. Các thay đổi dữ liệu đang vận hành phải đi qua migration/service hoặc công cụ quản trị phù hợp.
+
+`database/seed.campus.json` là bộ seed mặc định cho local, gồm 21 Hub đại diện cho các trường, khu dịch vụ và điểm giao thông tại Khu đô thị ĐHQG-HCM. Xe, pin, chỗ đỗ và cổng sạc là dữ liệu giả lập. Nếu bản local cũ đang dùng `database/seed.example.json`, đổi `SEED_DATA_FILE` trong `.env` sang `database/seed.campus.json` rồi chạy lại `npm run db:seed`. Bộ seed hai Hub tiếp tục phục vụ kiểm thử và demo T14.
+
+## Ngôn ngữ giao diện
+
+Chọn **VI** hoặc **EN** ở màn hình đăng nhập hoặc thanh đầu trang. Trình duyệt ghi nhớ lựa chọn. Thông báo, báo cáo TXT và tên hiển thị của các Hub trong bộ seed dùng ngôn ngữ đang chọn. Tên Hub do người dùng đặt và mô tả sự cố hiển thị theo nội dung đã lưu.
 
 ## Kiểm tra
 

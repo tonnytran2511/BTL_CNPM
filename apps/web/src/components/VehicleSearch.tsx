@@ -1,3 +1,4 @@
+import { t } from "../i18n/language";
 import type { HubSummary, VehicleSearchResult } from "@emobility/contracts";
 import {
   vehicleTypeOptions,
@@ -6,12 +7,11 @@ import {
 import { formatNumber, statusLabel } from "../utils/format";
 
 interface Props {
-  hubs: HubSummary[];
+  hub: HubSummary;
   filter: VehicleFilterState;
   result: VehicleSearchResult | null;
   loading: boolean;
   error: string;
-  onHub: (id: string) => void;
   onType: (type: VehicleFilterState["type"]) => void;
   onMinBattery: (value: string) => void;
   onReset: () => void;
@@ -20,41 +20,35 @@ interface Props {
   reserveError: string;
 }
 export function VehicleSearch(props: Props) {
-  const { filter, result } = props;
+  const { filter, result, hub } = props;
   return (
-    <section className="vehicle-search" aria-label="Tìm xe">
+    <section
+      className="vehicle-search"
+      id="hub-rental-results"
+      aria-labelledby="hub-rental-heading"
+    >
       <div className="section-heading">
         <div>
-          <h2>Tìm xe còn trống</h2>
+          <h3 id="hub-rental-heading">
+            {t("Xe có thể đặt tại")} {t(hub.name)}
+          </h3>
         </div>
         <span className="muted">
-          {result ? `${formatNumber(result.vehicles.length)} xe phù hợp` : ""}
+          {result
+            ? `${formatNumber(result.vehicles.length)}${t(" xe phù hợp")}`
+            : ""}
         </span>
       </div>
       <div className="filter-bar">
         <label>
-          Hub
-          <select
-            value={filter.hubId}
-            onChange={(e) => props.onHub(e.target.value)}
-          >
-            <option value="">Tất cả Hub</option>
-            {props.hubs.map((hub) => (
-              <option key={hub.id} value={hub.id}>
-                {hub.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Loại xe
+          {t("Loại xe")}
           <select
             value={filter.type}
             onChange={(e) =>
               props.onType(e.target.value as VehicleFilterState["type"])
             }
           >
-            <option value="">Tất cả loại</option>
+            <option value="">{t("Tất cả loại")}</option>
             {vehicleTypeOptions.map((type) => (
               <option key={type} value={type}>
                 {statusLabel(type)}
@@ -63,7 +57,7 @@ export function VehicleSearch(props: Props) {
           </select>
         </label>
         <label>
-          Pin tối thiểu (%)
+          {t("Pin tối thiểu (%)")}
           <input
             type="number"
             inputMode="numeric"
@@ -75,22 +69,26 @@ export function VehicleSearch(props: Props) {
           />
         </label>
         <button className="secondary" onClick={props.onReset}>
-          Xóa bộ lọc
+          {t("Xóa bộ lọc")}
         </button>
       </div>
       {props.error && (
         <p className="notice error" role="alert">
-          {props.error}
+          {t(props.error)}
         </p>
       )}
       {props.reserveError && (
         <p className="notice error" role="alert">
-          {props.reserveError}
+          {t(props.reserveError)}
         </p>
       )}
-      {props.loading && !result && <p role="status">Đang tìm xe…</p>}
+      {props.loading && !result && <p role="status">{t("Đang tìm xe…")}</p>}
       {result && result.vehicles.length === 0 && !props.error && (
-        <p className="empty">Không có xe phù hợp với bộ lọc hiện tại.</p>
+        <p className="empty" role="status">
+          {filter.type || filter.minBattery
+            ? t("Không có xe phù hợp với bộ lọc hiện tại.")
+            : t("Hub này hiện chưa có xe có thể đặt.")}
+        </p>
       )}
       <ul className="vehicle-list">
         {result?.vehicles.map((vehicle) => (
@@ -100,13 +98,15 @@ export function VehicleSearch(props: Props) {
               <small>{statusLabel(vehicle.type)}</small>
             </div>
             <div>
-              <span>{vehicle.hubName}</span>
+              <span>{t(vehicle.hubName)}</span>
               <small>{vehicle.hubLocation}</small>
             </div>
             <div>
-              <span>Pin {formatNumber(vehicle.batteryPercent)}%</span>
+              <span>
+                {t("Pin")} {formatNumber(vehicle.batteryPercent)}%
+              </span>
               <progress
-                aria-label={`Pin ${vehicle.code}`}
+                aria-label={`${t("Pin")} ${vehicle.code}`}
                 max={100}
                 value={vehicle.batteryPercent}
               />
@@ -121,7 +121,7 @@ export function VehicleSearch(props: Props) {
                 disabled={props.busyId !== null}
                 onClick={() => props.onReserve(vehicle.id)}
               >
-                {props.busyId === vehicle.id ? "Đang đặt…" : "Đặt xe"}
+                {props.busyId === vehicle.id ? t("Đang đặt…") : t("Đặt xe")}
               </button>
             </div>
           </li>

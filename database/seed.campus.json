@@ -1,0 +1,821 @@
+{
+  "settings": {
+    "simulationMaximumSteps": 288,
+    "simulationMaximumArrivalsPerStep": 1000,
+    "lowBatteryThreshold": 25,
+    "maximumParkingDurationMinutes": 1440,
+    "reservationHoldMinutes": 15,
+    "reservationExpirySweepSeconds": 30,
+    "minimumRentalBatteryPercent": 20,
+    "chargingUrgencyWindowMinutes": 60,
+    "chargingMaximumWaitMinutes": 120
+  },
+  "hubs": [
+    {
+      "code": "METRO",
+      "name": "Hub ga Metro",
+      "location": "Khu vực ga Metro ĐHQG",
+      "parkingCapacity": 12,
+      "vehicles": [
+        {
+          "code": "METRO-B01",
+          "type": "electric_bicycle",
+          "batteryPercent": 82,
+          "status": "available"
+        },
+        {
+          "code": "METRO-B02",
+          "type": "electric_bicycle",
+          "batteryPercent": 18,
+          "status": "charging"
+        },
+        {
+          "code": "METRO-M01",
+          "type": "electric_motorcycle",
+          "batteryPercent": 65,
+          "status": "reserved"
+        }
+      ],
+      "chargingPoints": [
+        {
+          "code": "C01",
+          "status": "occupied"
+        },
+        {
+          "code": "C02",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "code": "DORM",
+      "name": "Hub ký túc xá",
+      "location": "Khu ký túc xá ĐHQG",
+      "parkingCapacity": 8,
+      "vehicles": [
+        {
+          "code": "DORM-B01",
+          "type": "electric_bicycle",
+          "batteryPercent": 90,
+          "status": "available"
+        },
+        {
+          "code": "DORM-M01",
+          "type": "electric_motorcycle",
+          "batteryPercent": 12,
+          "status": "maintenance"
+        }
+      ],
+      "chargingPoints": [
+        {
+          "code": "C01",
+          "status": "available"
+        },
+        {
+          "code": "C02",
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "code": "HCMUT",
+      "name": "Hub Đại học Bách khoa",
+      "location": "Cơ sở 2, phường Đông Hòa",
+      "parkingCapacity": 16,
+      "vehicles": [
+        {
+          "code": "HCMUT-B01",
+          "type": "electric_bicycle",
+          "batteryPercent": 88,
+          "status": "available"
+        },
+        {
+          "code": "HCMUT-B02",
+          "type": "electric_bicycle",
+          "batteryPercent": 73,
+          "status": "available"
+        },
+        {
+          "code": "HCMUT-M03",
+          "type": "electric_motorcycle",
+          "batteryPercent": 56,
+          "status": "available"
+        },
+        {
+          "code": "HCMUT-B04",
+          "type": "electric_bicycle",
+          "batteryPercent": 92,
+          "status": "available"
+        }
+      ],
+      "chargingPoints": [
+        {
+          "code": "C01",
+          "status": "available"
+        },
+        {
+          "code": "C02",
+          "status": "available"
+        },
+        {
+          "code": "C03",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "code": "HCMUS",
+      "name": "Hub Đại học Khoa học Tự nhiên",
+      "location": "Cơ sở 2, phường Đông Hòa",
+      "parkingCapacity": 14,
+      "vehicles": [
+        {
+          "code": "HCMUS-B01",
+          "type": "electric_bicycle",
+          "batteryPercent": 88,
+          "status": "available"
+        },
+        {
+          "code": "HCMUS-B02",
+          "type": "electric_bicycle",
+          "batteryPercent": 73,
+          "status": "available"
+        },
+        {
+          "code": "HCMUS-M03",
+          "type": "electric_motorcycle",
+          "batteryPercent": 56,
+          "status": "available"
+        },
+        {
+          "code": "HCMUS-B04",
+          "type": "electric_bicycle",
+          "batteryPercent": 92,
+          "status": "available"
+        }
+      ],
+      "chargingPoints": [
+        {
+          "code": "C01",
+          "status": "available"
+        },
+        {
+          "code": "C02",
+          "status": "available"
+        },
+        {
+          "code": "C03",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "code": "USSH",
+      "name": "Hub Đại học Khoa học Xã hội và Nhân văn",
+      "location": "Cơ sở Thủ Đức, Khu đô thị ĐHQG-HCM",
+      "parkingCapacity": 14,
+      "vehicles": [
+        {
+          "code": "USSH-B01",
+          "type": "electric_bicycle",
+          "batteryPercent": 88,
+          "status": "available"
+        },
+        {
+          "code": "USSH-B02",
+          "type": "electric_bicycle",
+          "batteryPercent": 73,
+          "status": "available"
+        },
+        {
+          "code": "USSH-M03",
+          "type": "electric_motorcycle",
+          "batteryPercent": 56,
+          "status": "available"
+        },
+        {
+          "code": "USSH-B04",
+          "type": "electric_bicycle",
+          "batteryPercent": 92,
+          "status": "available"
+        }
+      ],
+      "chargingPoints": [
+        {
+          "code": "C01",
+          "status": "available"
+        },
+        {
+          "code": "C02",
+          "status": "available"
+        },
+        {
+          "code": "C03",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "code": "IU",
+      "name": "Hub Đại học Quốc tế",
+      "location": "Cơ sở Thủ Đức, Khu đô thị ĐHQG-HCM",
+      "parkingCapacity": 12,
+      "vehicles": [
+        {
+          "code": "IU-B01",
+          "type": "electric_bicycle",
+          "batteryPercent": 88,
+          "status": "available"
+        },
+        {
+          "code": "IU-B02",
+          "type": "electric_bicycle",
+          "batteryPercent": 73,
+          "status": "available"
+        },
+        {
+          "code": "IU-M03",
+          "type": "electric_motorcycle",
+          "batteryPercent": 56,
+          "status": "available"
+        }
+      ],
+      "chargingPoints": [
+        {
+          "code": "C01",
+          "status": "available"
+        },
+        {
+          "code": "C02",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "code": "UEL",
+      "name": "Hub Đại học Kinh tế - Luật",
+      "location": "669 Quốc lộ 1 (đường Đỗ Mười)",
+      "parkingCapacity": 14,
+      "vehicles": [
+        {
+          "code": "UEL-B01",
+          "type": "electric_bicycle",
+          "batteryPercent": 88,
+          "status": "available"
+        },
+        {
+          "code": "UEL-B02",
+          "type": "electric_bicycle",
+          "batteryPercent": 73,
+          "status": "available"
+        },
+        {
+          "code": "UEL-M03",
+          "type": "electric_motorcycle",
+          "batteryPercent": 56,
+          "status": "available"
+        },
+        {
+          "code": "UEL-B04",
+          "type": "electric_bicycle",
+          "batteryPercent": 92,
+          "status": "available"
+        }
+      ],
+      "chargingPoints": [
+        {
+          "code": "C01",
+          "status": "available"
+        },
+        {
+          "code": "C02",
+          "status": "available"
+        },
+        {
+          "code": "C03",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "code": "UIT",
+      "name": "Hub Đại học Công nghệ Thông tin",
+      "location": "Trụ sở tại Khu đô thị ĐHQG-HCM",
+      "parkingCapacity": 12,
+      "vehicles": [
+        {
+          "code": "UIT-B01",
+          "type": "electric_bicycle",
+          "batteryPercent": 88,
+          "status": "available"
+        },
+        {
+          "code": "UIT-B02",
+          "type": "electric_bicycle",
+          "batteryPercent": 73,
+          "status": "available"
+        },
+        {
+          "code": "UIT-M03",
+          "type": "electric_motorcycle",
+          "batteryPercent": 56,
+          "status": "available"
+        }
+      ],
+      "chargingPoints": [
+        {
+          "code": "C01",
+          "status": "available"
+        },
+        {
+          "code": "C02",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "code": "UHS",
+      "name": "Hub Đại học Khoa học Sức khỏe",
+      "location": "Tòa YA1, đường Hải Thượng Lãn Ông",
+      "parkingCapacity": 10,
+      "vehicles": [
+        {
+          "code": "UHS-B01",
+          "type": "electric_bicycle",
+          "batteryPercent": 88,
+          "status": "available"
+        },
+        {
+          "code": "UHS-B02",
+          "type": "electric_bicycle",
+          "batteryPercent": 73,
+          "status": "available"
+        },
+        {
+          "code": "UHS-M03",
+          "type": "electric_motorcycle",
+          "batteryPercent": 56,
+          "status": "available"
+        }
+      ],
+      "chargingPoints": [
+        {
+          "code": "C01",
+          "status": "available"
+        },
+        {
+          "code": "C02",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "code": "IER",
+      "name": "Hub Viện Môi trường và Tài nguyên",
+      "location": "Đường Nguyễn Du, Khu đô thị ĐHQG-HCM",
+      "parkingCapacity": 8,
+      "vehicles": [
+        {
+          "code": "IER-B01",
+          "type": "electric_bicycle",
+          "batteryPercent": 88,
+          "status": "available"
+        },
+        {
+          "code": "IER-B02",
+          "type": "electric_bicycle",
+          "batteryPercent": 73,
+          "status": "available"
+        }
+      ],
+      "chargingPoints": [
+        {
+          "code": "C01",
+          "status": "available"
+        },
+        {
+          "code": "C02",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "code": "PTNK",
+      "name": "Hub Trường Phổ thông Năng khiếu",
+      "location": "Cơ sở Đông Hòa, Khu đô thị ĐHQG-HCM",
+      "parkingCapacity": 8,
+      "vehicles": [
+        {
+          "code": "PTNK-B01",
+          "type": "electric_bicycle",
+          "batteryPercent": 88,
+          "status": "available"
+        },
+        {
+          "code": "PTNK-B02",
+          "type": "electric_bicycle",
+          "batteryPercent": 73,
+          "status": "available"
+        }
+      ],
+      "chargingPoints": [
+        {
+          "code": "C01",
+          "status": "available"
+        },
+        {
+          "code": "C02",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "code": "GDQP",
+      "name": "Hub Trung tâm Giáo dục Quốc phòng và An ninh",
+      "location": "Khu đô thị ĐHQG-HCM",
+      "parkingCapacity": 10,
+      "vehicles": [
+        {
+          "code": "GDQP-B01",
+          "type": "electric_bicycle",
+          "batteryPercent": 88,
+          "status": "available"
+        },
+        {
+          "code": "GDQP-B02",
+          "type": "electric_bicycle",
+          "batteryPercent": 73,
+          "status": "available"
+        },
+        {
+          "code": "GDQP-M03",
+          "type": "electric_motorcycle",
+          "batteryPercent": 56,
+          "status": "available"
+        }
+      ],
+      "chargingPoints": [
+        {
+          "code": "C01",
+          "status": "available"
+        },
+        {
+          "code": "C02",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "code": "KTX-A",
+      "name": "Hub Ký túc xá khu A",
+      "location": "Khu lưu trú và nhà ăn Ký túc xá A",
+      "parkingCapacity": 16,
+      "vehicles": [
+        {
+          "code": "KTX-A-B01",
+          "type": "electric_bicycle",
+          "batteryPercent": 88,
+          "status": "available"
+        },
+        {
+          "code": "KTX-A-B02",
+          "type": "electric_bicycle",
+          "batteryPercent": 73,
+          "status": "available"
+        },
+        {
+          "code": "KTX-A-M03",
+          "type": "electric_motorcycle",
+          "batteryPercent": 56,
+          "status": "available"
+        },
+        {
+          "code": "KTX-A-B04",
+          "type": "electric_bicycle",
+          "batteryPercent": 92,
+          "status": "available"
+        }
+      ],
+      "chargingPoints": [
+        {
+          "code": "C01",
+          "status": "available"
+        },
+        {
+          "code": "C02",
+          "status": "available"
+        },
+        {
+          "code": "C03",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "code": "KTX-B",
+      "name": "Hub Ký túc xá khu B",
+      "location": "Khu lưu trú và nhà ăn Ký túc xá B",
+      "parkingCapacity": 20,
+      "vehicles": [
+        {
+          "code": "KTX-B-B01",
+          "type": "electric_bicycle",
+          "batteryPercent": 88,
+          "status": "available"
+        },
+        {
+          "code": "KTX-B-B02",
+          "type": "electric_bicycle",
+          "batteryPercent": 73,
+          "status": "available"
+        },
+        {
+          "code": "KTX-B-M03",
+          "type": "electric_motorcycle",
+          "batteryPercent": 56,
+          "status": "available"
+        },
+        {
+          "code": "KTX-B-B04",
+          "type": "electric_bicycle",
+          "batteryPercent": 92,
+          "status": "available"
+        },
+        {
+          "code": "KTX-B-B05",
+          "type": "electric_bicycle",
+          "batteryPercent": 64,
+          "status": "available"
+        }
+      ],
+      "chargingPoints": [
+        {
+          "code": "C01",
+          "status": "available"
+        },
+        {
+          "code": "C02",
+          "status": "available"
+        },
+        {
+          "code": "C03",
+          "status": "available"
+        },
+        {
+          "code": "C04",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "code": "LIB",
+      "name": "Hub Thư viện Trung tâm",
+      "location": "Thư viện Trung tâm ĐHQG-HCM, cơ sở chính",
+      "parkingCapacity": 12,
+      "vehicles": [
+        {
+          "code": "LIB-B01",
+          "type": "electric_bicycle",
+          "batteryPercent": 88,
+          "status": "available"
+        },
+        {
+          "code": "LIB-B02",
+          "type": "electric_bicycle",
+          "batteryPercent": 73,
+          "status": "available"
+        },
+        {
+          "code": "LIB-M03",
+          "type": "electric_motorcycle",
+          "batteryPercent": 56,
+          "status": "available"
+        }
+      ],
+      "chargingPoints": [
+        {
+          "code": "C01",
+          "status": "available"
+        },
+        {
+          "code": "C02",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "code": "NVHSV",
+      "name": "Hub Nhà Văn hóa Sinh viên",
+      "location": "Khu Trung tâm dịch vụ công cộng 1",
+      "parkingCapacity": 14,
+      "vehicles": [
+        {
+          "code": "NVHSV-B01",
+          "type": "electric_bicycle",
+          "batteryPercent": 88,
+          "status": "available"
+        },
+        {
+          "code": "NVHSV-B02",
+          "type": "electric_bicycle",
+          "batteryPercent": 73,
+          "status": "available"
+        },
+        {
+          "code": "NVHSV-M03",
+          "type": "electric_motorcycle",
+          "batteryPercent": 56,
+          "status": "available"
+        },
+        {
+          "code": "NVHSV-B04",
+          "type": "electric_bicycle",
+          "batteryPercent": 92,
+          "status": "available"
+        }
+      ],
+      "chargingPoints": [
+        {
+          "code": "C01",
+          "status": "available"
+        },
+        {
+          "code": "C02",
+          "status": "available"
+        },
+        {
+          "code": "C03",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "code": "TDTT",
+      "name": "Hub Trung tâm Thể dục thể thao",
+      "location": "Khu thể thao ĐHQG-HCM",
+      "parkingCapacity": 12,
+      "vehicles": [
+        {
+          "code": "TDTT-B01",
+          "type": "electric_bicycle",
+          "batteryPercent": 88,
+          "status": "available"
+        },
+        {
+          "code": "TDTT-B02",
+          "type": "electric_bicycle",
+          "batteryPercent": 73,
+          "status": "available"
+        },
+        {
+          "code": "TDTT-M03",
+          "type": "electric_motorcycle",
+          "batteryPercent": 56,
+          "status": "available"
+        }
+      ],
+      "chargingPoints": [
+        {
+          "code": "C01",
+          "status": "available"
+        },
+        {
+          "code": "C02",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "code": "ADMIN",
+      "name": "Hub Nhà Điều hành ĐHQG-HCM",
+      "location": "Khu hành chính, Khu đô thị ĐHQG-HCM",
+      "parkingCapacity": 8,
+      "vehicles": [
+        {
+          "code": "ADMIN-B01",
+          "type": "electric_bicycle",
+          "batteryPercent": 88,
+          "status": "available"
+        },
+        {
+          "code": "ADMIN-B02",
+          "type": "electric_bicycle",
+          "batteryPercent": 73,
+          "status": "available"
+        }
+      ],
+      "chargingPoints": [
+        {
+          "code": "C01",
+          "status": "available"
+        },
+        {
+          "code": "C02",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "code": "YTA",
+      "name": "Hub Trạm Y tế khu A",
+      "location": "Ký túc xá khu A, Khu đô thị ĐHQG-HCM",
+      "parkingCapacity": 8,
+      "vehicles": [
+        {
+          "code": "YTA-B01",
+          "type": "electric_bicycle",
+          "batteryPercent": 88,
+          "status": "available"
+        },
+        {
+          "code": "YTA-B02",
+          "type": "electric_bicycle",
+          "batteryPercent": 73,
+          "status": "available"
+        }
+      ],
+      "chargingPoints": [
+        {
+          "code": "C01",
+          "status": "available"
+        },
+        {
+          "code": "C02",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "code": "BUS-A",
+      "name": "Hub Bến xe buýt khu A",
+      "location": "Bến xe buýt ở đầu tuyến nội khu 170",
+      "parkingCapacity": 12,
+      "vehicles": [
+        {
+          "code": "BUS-A-B01",
+          "type": "electric_bicycle",
+          "batteryPercent": 88,
+          "status": "available"
+        },
+        {
+          "code": "BUS-A-B02",
+          "type": "electric_bicycle",
+          "batteryPercent": 73,
+          "status": "available"
+        },
+        {
+          "code": "BUS-A-M03",
+          "type": "electric_motorcycle",
+          "batteryPercent": 56,
+          "status": "available"
+        }
+      ],
+      "chargingPoints": [
+        {
+          "code": "C01",
+          "status": "available"
+        },
+        {
+          "code": "C02",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "code": "BUS-B",
+      "name": "Hub Bến xe buýt khu B",
+      "location": "Bến xe buýt ở đầu tuyến nội khu 170",
+      "parkingCapacity": 12,
+      "vehicles": [
+        {
+          "code": "BUS-B-B01",
+          "type": "electric_bicycle",
+          "batteryPercent": 88,
+          "status": "available"
+        },
+        {
+          "code": "BUS-B-B02",
+          "type": "electric_bicycle",
+          "batteryPercent": 73,
+          "status": "available"
+        },
+        {
+          "code": "BUS-B-M03",
+          "type": "electric_motorcycle",
+          "batteryPercent": 56,
+          "status": "available"
+        }
+      ],
+      "chargingPoints": [
+        {
+          "code": "C01",
+          "status": "available"
+        },
+        {
+          "code": "C02",
+          "status": "available"
+        }
+      ]
+    }
+  ]
+}

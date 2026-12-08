@@ -1,3 +1,4 @@
+import { t } from "../i18n/language";
 import type { HubSummary } from "@emobility/contracts";
 import type { useSimulation } from "../hooks/useSimulation";
 import { SimulationPanel } from "../components/SimulationPanel";
@@ -22,32 +23,38 @@ export function SimulationPage(props: Props) {
     <>
       <section className="hero">
         <div>
-          <h1>Điều gì xảy ra nếu…?</h1>
+          <p className="eyebrow">WHAT-IF SIMULATION</p>
+          <h1>{t("Điều gì xảy ra nếu…?")}</h1>
           <p>
-            So sánh nhu cầu tăng, chỗ đỗ đầy và cổng sạc hỏng trên cùng dữ liệu
-            ban đầu.
+            {t(
+              "So sánh nhu cầu tăng, chỗ đỗ đầy và cổng sạc hỏng trên cùng dữ liệu ban đầu.",
+            )}
           </p>
         </div>
       </section>
       <label className="simulation-mode-picker">
-        Chọn mô hình mô phỏng
+        {t("Chọn mô hình mô phỏng")}
         <select
           value={simulation.view}
           onChange={(event) => simulation.select(event.target.value)}
         >
-          <option value="scenarios">Mô phỏng tình huống và lịch sử</option>
-          <option value="legacy">Mô phỏng tăng nhu cầu (bản cơ bản)</option>
+          <option value="scenarios">
+            {t("Mô phỏng tình huống và lịch sử")}
+          </option>
+          <option value="legacy">
+            {t("Mô phỏng tăng nhu cầu (bản cơ bản)")}
+          </option>
         </select>
       </label>
       {props.error && (
         <div className="notice error" role="alert">
-          <p>{props.error}</p>
+          <p>{t(props.error)}</p>
           <button className="secondary" onClick={props.onRefresh}>
-            Tải lại danh sách Hub
+            {t("Tải lại danh sách Hub")}
           </button>
         </div>
       )}
-      {props.loading && <p role="status">Đang tải danh sách Hub…</p>}
+      {props.loading && <p role="status">{t("Đang tải danh sách Hub…")}</p>}
       {simulation.view === "scenarios" ? (
         <ScenarioPanel model={props.scenarios} hubs={props.hubs} />
       ) : (
@@ -69,7 +76,7 @@ export function SimulationPage(props: Props) {
             onClick={guide.close}
             autoFocus
           >
-            Đóng hướng dẫn ×
+            {t("Đóng hướng dẫn ×")}
           </button>
         </div>
         <SimulationGuide />

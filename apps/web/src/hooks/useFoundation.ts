@@ -6,7 +6,7 @@ import type {
   NetworkOverview,
 } from "@emobility/contracts";
 import { api, RequestError } from "../api/client";
-import { dashboardStats } from "../models/dashboard";
+import { dashboardStats, hubsNeedingAttention } from "../models/dashboard";
 import { roleLabel } from "../utils/format";
 export function useFoundation() {
   const [config, setConfig] = useState<PublicConfig | null>(null);
@@ -182,11 +182,18 @@ export function useFoundation() {
     setPassword,
     login,
     logout,
+    resetSession: reset,
+    updateDisplayName: (name: string) =>
+      setUser((current) =>
+        current && current.id === user?.id ? { ...current, name } : current,
+      ),
     sessionExpired,
     accessRevoked,
     refresh,
     retry: () => initialize(),
     stats: dashboardStats(hubs, overview),
+    hubsNeedingAttention:
+      user?.role === "operator" ? hubsNeedingAttention(hubs) : [],
     role: user ? roleLabel(user.role) : "",
     heading:
       user?.role === "operator"

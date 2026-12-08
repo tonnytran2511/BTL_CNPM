@@ -1,3 +1,4 @@
+import { t } from "../i18n/language";
 import { useId } from "react";
 import type { ReactNode } from "react";
 import { useListScroll } from "../hooks/useListScroll";
@@ -19,7 +20,7 @@ export function ScrollableHistory({
       <div
         className="mobility-scroll-controls"
         role="group"
-        aria-label={`Cuộn ${label}`}
+        aria-label={`${t("Cuộn ")}${label}`}
       >
         <button
           type="button"
@@ -28,7 +29,7 @@ export function ScrollableHistory({
           disabled={!scroll.canUp}
           onClick={scroll.up}
         >
-          ↑ Lên
+          {t("↑ Lên")}
         </button>
         <button
           type="button"
@@ -37,7 +38,7 @@ export function ScrollableHistory({
           disabled={!scroll.canDown}
           onClick={scroll.down}
         >
-          ↓ Xuống
+          {t("↓ Xuống")}
         </button>
       </div>
       <div

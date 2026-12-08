@@ -1,3 +1,4 @@
+import { t } from "../i18n/language";
 import type { HubDetail } from "@emobility/contracts";
 import { formatNumber, statusLabel } from "../utils/format";
 interface Props {
@@ -15,31 +16,32 @@ export function HubDetailPanel({
   onRetry,
 }: Props) {
   return (
-    <section className="detail-panel" aria-label="Chi tiết Hub">
+    <section className="detail-panel" aria-label={t("Chi tiết Hub")}>
       <div className="section-heading">
         <div>
-          <h2>{detail?.name ?? "Chi tiết Hub"}</h2>
+          <p className="eyebrow">{t("THÔNG TIN TÀI NGUYÊN")}</p>
+          <h2>{detail ? t(detail.name) : t("Chi tiết Hub")}</h2>
         </div>
         <button className="secondary" onClick={onClose}>
-          Đóng
+          {t("Đóng")}
         </button>
       </div>
-      {loading && <p role="status">Đang tải tài nguyên…</p>}
+      {loading && <p role="status">{t("Đang tải tài nguyên…")}</p>}
       {error && (
         <p className="notice error" role="alert">
-          {error}
-          {detail && " Dữ liệu hiển thị là lần tải thành công gần nhất."}
+          {t(error)}
+          {detail && t(" Dữ liệu hiển thị là lần tải thành công gần nhất.")}
           <button className="secondary" onClick={onRetry} disabled={loading}>
-            Thử lại
+            {t("Thử lại")}
           </button>
         </p>
       )}
       {detail && (
         <div className="detail-columns">
           <div>
-            <h3>Phương tiện</h3>
+            <h3>{t("Phương tiện")}</h3>
             {detail.vehicleList.length === 0 ? (
-              <p>Hub chưa có phương tiện.</p>
+              <p>{t("Hub chưa có phương tiện.")}</p>
             ) : (
               <ul className="resource-list">
                 {detail.vehicleList.map((vehicle) => (
@@ -48,19 +50,23 @@ export function HubDetailPanel({
                       <strong>{vehicle.code}</strong>
                       <small>
                         {statusLabel(vehicle.type)} ·{" "}
-                        {statusLabel(vehicle.status)}
+                        {vehicle.hasOpenIncident
+                          ? t("Có sự cố chưa xử lý")
+                          : statusLabel(vehicle.status)}
                       </small>
                     </div>
-                    <span>{formatNumber(vehicle.batteryPercent)}% pin</span>
+                    <span>
+                      {formatNumber(vehicle.batteryPercent)}%{t(" pin")}
+                    </span>
                   </li>
                 ))}
               </ul>
             )}
           </div>
           <div>
-            <h3>Cổng sạc</h3>
+            <h3>{t("Cổng sạc")}</h3>
             {detail.chargingPoints.length === 0 ? (
-              <p>Hub chưa có cổng sạc.</p>
+              <p>{t("Hub chưa có cổng sạc.")}</p>
             ) : (
               <ul className="resource-list">
                 {detail.chargingPoints.map((point) => (
@@ -74,8 +80,10 @@ export function HubDetailPanel({
               </ul>
             )}
             <p className="muted">
-              Chỗ đang đỗ: {formatNumber(detail.parking.occupied)} · Chỗ đang
-              giữ: {formatNumber(detail.parking.held)}
+              {t("Chỗ đang đỗ: ")}
+              {formatNumber(detail.parking.occupied)}
+              {t(" · Chỗ đang giữ: ")}
+              {formatNumber(detail.parking.held)}
             </p>
           </div>
         </div>

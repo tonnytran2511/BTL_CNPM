@@ -1,3 +1,4 @@
+import { t } from "../i18n/language";
 import type {
   ElectricVehicleType,
   ParkingBooking,
@@ -6,18 +7,44 @@ import type {
 export type MobilityStep =
   "vehicle" | "register" | "choose" | "parking" | "charging";
 export const vehicleTypes: { value: ElectricVehicleType; label: string }[] = [
-  { value: "electric_bicycle", label: "Xe đạp điện" },
-  { value: "electric_motorcycle", label: "Xe máy điện" },
+  {
+    value: "electric_bicycle",
+    get label() {
+      return t("Xe đạp điện");
+    },
+  },
+  {
+    value: "electric_motorcycle",
+    get label() {
+      return t("Xe máy điện");
+    },
+  },
 ];
 export const parkingLabels: Record<ParkingBooking["status"], string> = {
-  reserved: "Đã đặt",
-  checked_in: "Đang đỗ",
-  completed: "Đã rời Hub",
-  cancelled: "Đã hủy",
+  get reserved() {
+    return t("Đã đặt");
+  },
+  get checked_in() {
+    return t("Đang đỗ");
+  },
+  get completed() {
+    return t("Đã rời Hub");
+  },
+  get cancelled() {
+    return t("Đã hủy");
+  },
 };
 export const chargingLabels: Record<ChargingQueueEntry["status"], string> = {
-  queued: "Đang chờ",
-  allocated: "Đã phân bổ",
-  fulfilled: "Đã hoàn tất",
-  cancelled: "Đã hủy",
+  get queued() {
+    return t("Đang chờ");
+  },
+  get allocated() {
+    return t("Đã phân bổ");
+  },
+  get fulfilled() {
+    return t("Đã hoàn tất");
+  },
+  get cancelled() {
+    return t("Đã hủy");
+  },
 };

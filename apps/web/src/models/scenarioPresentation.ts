@@ -1,3 +1,4 @@
+import { locale, t } from "../i18n/language";
 import type {
   ScenarioKind,
   ScenarioRun,
@@ -10,16 +11,38 @@ export interface ScenarioMetricLabel {
 export const resourceLabels: Record<
   SimulationRecommendation["resource"],
   string
-> = { vehicle: "xe", parking_space: "chỗ đỗ", charging_point: "cổng sạc" };
+> = {
+  get vehicle() {
+    return t("xe");
+  },
+  get parking_space() {
+    return t("chỗ đỗ");
+  },
+  get charging_point() {
+    return t("cổng sạc");
+  },
+};
 export const demandLabels: Record<ScenarioKind, string> = {
-  demand_surge: "Số lượt thuê trung bình",
-  parking_full: "Số xe đến đỗ trung bình",
-  charging_failure: "Số yêu cầu sạc trung bình",
+  get demand_surge() {
+    return t("Số lượt thuê trung bình");
+  },
+  get parking_full() {
+    return t("Số xe đến đỗ trung bình");
+  },
+  get charging_failure() {
+    return t("Số yêu cầu sạc trung bình");
+  },
 };
 export const availableResourceLabels: Record<ScenarioKind, string> = {
-  demand_surge: "Xe sẵn sàng",
-  parking_full: "Chỗ đỗ còn có thể nhận xe",
-  charging_failure: "Cổng sạc còn trống",
+  get demand_surge() {
+    return t("Xe sẵn sàng");
+  },
+  get parking_full() {
+    return t("Chỗ đỗ còn có thể nhận xe");
+  },
+  get charging_failure() {
+    return t("Cổng sạc còn trống");
+  },
 };
 export function scenarioMetrics(kind: ScenarioKind): ScenarioMetricLabel[] {
   const shared: ScenarioMetricLabel[] = [
@@ -27,42 +50,45 @@ export function scenarioMetrics(kind: ScenarioKind): ScenarioMetricLabel[] {
       key: "demand",
       label:
         kind === "charging_failure"
-          ? "Tổng yêu cầu sạc (gồm yêu cầu đã có)"
+          ? t("Tổng yêu cầu sạc (gồm yêu cầu đã có)")
           : kind === "parking_full"
-            ? "Tổng số xe đến đỗ"
-            : "Tổng lượt yêu cầu thuê xe",
+            ? t("Tổng số xe đến đỗ")
+            : t("Tổng lượt yêu cầu thuê xe"),
     },
     {
       key: "served",
       label:
         kind === "charging_failure"
-          ? "Yêu cầu đã bắt đầu sạc"
+          ? t("Yêu cầu đã bắt đầu sạc")
           : kind === "parking_full"
-            ? "Xe được nhận vào đỗ"
-            : "Lượt thuê được phục vụ",
+            ? t("Xe được nhận vào đỗ")
+            : t("Lượt thuê được phục vụ"),
     },
     {
       key: "initialResources",
-      label: `${availableResourceLabels[kind]} lúc bắt đầu`,
+      label: `${availableResourceLabels[kind]}${t(" lúc bắt đầu")}`,
     },
     {
       key: "remainingResources",
-      label: `${availableResourceLabels[kind]} khi kết thúc`,
+      label: `${availableResourceLabels[kind]}${t(" khi kết thúc")}`,
     },
   ];
   if (kind === "charging_failure")
     return [
       ...shared,
-      { key: "queued", label: "Yêu cầu còn chờ khi kết thúc" },
-      { key: "completed", label: "Lượt sạc đã hoàn thành" },
-      { key: "chargingUtilizationPercent", label: "Mức sử dụng cổng sạc (%)" },
+      { key: "queued", label: t("Yêu cầu còn chờ khi kết thúc") },
+      { key: "completed", label: t("Lượt sạc đã hoàn thành") },
+      {
+        key: "chargingUtilizationPercent",
+        label: t("Mức sử dụng cổng sạc (%)"),
+      },
       {
         key: "meanWaitMinutes",
-        label: "Chờ trung bình trước khi bắt đầu sạc (phút)",
+        label: t("Chờ trung bình trước khi bắt đầu sạc (phút)"),
       },
       {
         key: "waitingAtEndMinutes",
-        label: "Thời gian đã chờ của các yêu cầu còn lại (phút)",
+        label: t("Thời gian đã chờ của các yêu cầu còn lại (phút)"),
       },
     ];
   return [
@@ -71,16 +97,23 @@ export function scenarioMetrics(kind: ScenarioKind): ScenarioMetricLabel[] {
       key: "unserved",
       label:
         kind === "parking_full"
-          ? "Xe không tìm được chỗ đỗ"
-          : "Lượt thuê không có xe phục vụ",
+          ? t("Xe không tìm được chỗ đỗ")
+          : t("Lượt thuê không có xe phục vụ"),
     },
     ...(kind === "parking_full"
       ? [
           {
             key: "peakParking" as const,
-            label: "Số chỗ đỗ được sử dụng nhiều nhất",
+            label: t("Số chỗ đỗ được sử dụng nhiều nhất"),
           },
         ]
       : []),
   ];
+}
+
+export function scenarioReason(reason: string) {
+  const translated = t(reason);
+  return locale() === "vi-VN"
+    ? translated.replace(/snapshot/gi, "dữ liệu tại thời điểm mô phỏng")
+    : translated;
 }
