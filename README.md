@@ -105,7 +105,7 @@ Nhóm trưởng dùng `docs/leader-review.md` để review/bàn giao; baseline n
 
 Đặc tả 15 use case: `docs/use-cases.md`; UML source: `docs/diagrams/`; kế hoạch 36 testcase tích hợp và traceability: `docs/integration-test-plan.md`. Kết quả chạy thực tế được ghi riêng tại `docs/testing.md`.
 
-Chạy production cần hosting, HTTPS/cookie Secure, cấu hình DB và chiến lược vận hành riêng; compose/local hiện phục vụ phát triển. Hướng dẫn này không khẳng định hệ thống đã được triển khai production.
+Bản demo dùng chung: [Smart E-Mobility Hub — nhóm 4](https://cnpm-cc01-nhom-4.onrender.com). Render Free chạy web/API cùng origin, PostgreSQL riêng trên Neon Free. Đã kiểm tra đăng nhập hai vai trò, thuê/trả, T28, mô phỏng/history và đặt/hủy qua trình duyệt; [bằng chứng cloud](docs/test-runs/2026-12-08-deployment-prep/cloud-validation.json). [Hướng dẫn deployment](docs/guides/DEPLOYMENT.md) ghi cấu hình và giới hạn gói miễn phí. Tài khoản được cấp riêng cho nhóm, không lưu mật khẩu trong source. Compose/local tiếp tục phục vụ phát triển.
 
 ## Simulation T13
 

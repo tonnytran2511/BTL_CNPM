@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-12-08T07:12:48.946Z",
+  "sourceBase": "c07d689b27656d50132458bbb165df47b3af0b2c",
+  "candidateIncludesWorkingChanges": true,
+  "environment": {
+    "node": "v25.9.0",
+    "platform": "darwin",
+    "architecture": "x64"
+  },
+  "checks": [
+    {
+      "command": "npm run build",
+      "result": "pass"
+    },
+    {
+      "command": "npm test",
+      "result": "pass",
+      "apiTests": 144,
+      "webTests": 63,
+      "failures": 0
+    },
+    {
+      "command": "npm run format:check",
+      "result": "pass"
+    },
+    {
+      "command": "git diff --check",
+      "result": "pass"
+    },
+    {
+      "check": "Render published JSON Schema 2020-12",
+      "result": "pass"
+    }
+  ],
+  "sameOriginCoverage": [
+    "HTML root and SPA fallback",
+    "JavaScript asset and missing asset",
+    "API health backed by PostgreSQL",
+    "Protected API and uppercase API stay protected",
+    "Unknown API returns JSON 404",
+    "PORT override and external bind",
+    "Secure/HttpOnly/SameSite Strict session cookie",
+    "Proxy login rate limits per client"
+  ],
+  "cloud": {
+    "status": "not_deployed",
+    "url": null,
+    "databaseCreated": false
+  },
+  "acceptance": {
+    "studentReview": false,
+    "publicBrowserFlow": false,
+    "lmsSubmission": false
+  }
+}

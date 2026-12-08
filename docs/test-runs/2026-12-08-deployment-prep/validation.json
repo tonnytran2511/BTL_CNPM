@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-12-08T06:38:09.127Z",
+  "sourceBase": "a1889422f18a525b9a952c51a24e5755991189e3",
+  "candidateIncludesWorkingChanges": true,
+  "environment": {
+    "node": "v25.9.0",
+    "platform": "darwin",
+    "architecture": "x64"
+  },
+  "checks": [
+    {
+      "command": "npm ci --no-audit --no-fund",
+      "result": "pass"
+    },
+    {
+      "command": "VITE_API_TIMEOUT_MS=15000 npm run build",
+      "result": "pass",
+      "note": "No .env and no API_PORT/WEB_ORIGIN required for this web production build"
+    },
+    {
+      "command": "npm test",
+      "result": "pass",
+      "apiTests": 144,
+      "webTests": 63,
+      "failed": 0
+    },
+    {
+      "command": "npm run format:check",
+      "result": "pass"
+    },
+    {
+      "command": "git diff --check",
+      "result": "pass"
+    },
+    {
+      "check": "vercel.json schema structure",
+      "result": "pass",
+      "note": "Published schema declares draft-04 but contains newer numeric exclusiveMinimum/conditional keywords; validated those with Ajv draft-07 semantics. Does not verify a cloud build."
+    }
+  ],
+  "cloud": {
+    "status": "not_deployed",
+    "url": null,
+    "deploymentId": null,
+    "databaseProvisioned": false,
+    "blocker": "Hosting connection requires user to authorize team access; local Vercel CLI login is expired."
+  },
+  "acceptance": {
+    "studentReview": false,
+    "publicBrowserFlow": false,
+    "lmsSubmission": false
+  }
+}
