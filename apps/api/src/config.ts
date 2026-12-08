@@ -34,7 +34,10 @@ if (!isIP(apiHost) && apiHost !== "localhost")
 const secure = required("COOKIE_SECURE");
 if (!["true", "false"].includes(secure))
   throw new Error("COOKIE_SECURE must be true or false");
-const origin = required("WEB_ORIGIN");
+const origin =
+  process.env.WEB_ORIGIN ??
+  process.env.RENDER_EXTERNAL_URL ??
+  required("WEB_ORIGIN");
 if (new URL(origin).origin !== origin)
   throw new Error("WEB_ORIGIN must be an origin without a path");
 export const config = Object.freeze({
@@ -43,6 +46,7 @@ export const config = Object.freeze({
   apiHost,
   trustProxyHops: optionalInteger("TRUST_PROXY_HOPS", 0, 0),
   databasePoolMax: optionalInteger("DATABASE_POOL_MAX", 10, 1),
+  webDistDirectory: process.env.WEB_DIST_DIR?.trim() || undefined,
   webOrigin: origin,
   appName: required("APP_NAME"),
   pollIntervalMs: positiveInteger("POLL_INTERVAL_MS"),

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash, randomBytes } from "node:crypto";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, rm, mkdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { createServer } from "node:net";
@@ -588,11 +588,18 @@ test(
         },
       );
       await t.test(
-        "cloud PORT, proxy rate limit and Secure cookie config enforced on an isolated API instance",
+        "same-origin web hosting, cloud PORT, proxy rate limit and Secure cookie config enforced on an isolated API instance",
         async () => {
           const isolatedPort = await freePort();
           const isolatedBase = `http://127.0.0.1:${isolatedPort}/api`;
           const isolatedOrigin = "https://emobility.example.test";
+          const webDirectory = resolve(directory, "web-fixture");
+          await mkdir(webDirectory);
+          await writeFile(
+            resolve(webDirectory, "index.html"),
+            "<!doctype html><title>Same-origin test web</title>",
+          );
+          await writeFile(resolve(webDirectory, "app.js"), "/* web asset */");
           const limited = spawn(process.execPath, ["apps/api/dist/main.js"], {
             cwd: root,
             env: {
@@ -603,6 +610,7 @@ test(
               TRUST_PROXY_HOPS: "1",
               DATABASE_POOL_MAX: "2",
               WEB_ORIGIN: isolatedOrigin,
+              WEB_DIST_DIR: webDirectory,
               COOKIE_SECURE: "true",
               LOGIN_MAX_ATTEMPTS: "2",
             },
@@ -628,6 +636,28 @@ test(
               await new Promise((resolve) => setTimeout(resolve, 100));
             }
             assert.ok(ready, "Isolated API should start");
+            const webBase = `http://127.0.0.1:${isolatedPort}`;
+            for (const path of ["/", "/nested/web-route"]) {
+              const page = await fetch(webBase + path);
+              assert.equal(page.status, 200);
+              assert.match(page.headers.get("content-type"), /text\/html/);
+              assert.match(await page.text(), /Same-origin test web/);
+            }
+            const asset = await fetch(webBase + "/app.js");
+            assert.match(asset.headers.get("content-type"), /javascript/);
+            assert.equal(await asset.text(), "/* web asset */");
+            for (const [path, status] of [
+              ["/api/hubs", 401],
+              ["/API/hubs", 401],
+              ["/api/not-a-route", 404],
+              ["/missing.js", 404],
+            ]) {
+              const response = await fetch(webBase + path, {
+                headers: { Accept: "text/html" },
+              });
+              assert.equal(response.status, status);
+              assert.match(response.headers.get("content-type"), /json/);
+            }
             const login = (password, ip = "198.51.100.21") =>
               fetch(isolatedBase + "/auth/login", {
                 method: "POST",

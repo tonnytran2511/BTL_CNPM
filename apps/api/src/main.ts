@@ -8,6 +8,7 @@ import { rateLimit } from "express-rate-limit";
 import { AppModule } from "./app.module";
 import { config } from "./config";
 import { ErrorFilter } from "./common/error.filter";
+import { configureWebHosting } from "./hosting/web-hosting";
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
   app.set("trust proxy", config.trustProxyHops);
@@ -62,6 +63,7 @@ async function bootstrap() {
     }),
   );
   app.useGlobalFilters(new ErrorFilter());
+  configureWebHosting(app, config.webDistDirectory);
   app.enableShutdownHooks();
   await app.listen(config.apiPort, config.apiHost);
 }
