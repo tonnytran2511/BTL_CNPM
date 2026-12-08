@@ -2,15 +2,17 @@
 
 ## Trạng thái và đích triển khai
 
-Ngày 08/12/2026: người dùng chọn web đầy đủ chức năng, deploy từ repository GitHub sang hosting miễn phí. Cấu hình kế thừa ứng viên T27/T28 `a188942` và phần chuẩn bị cloud `c07d689`. Chưa có bằng chứng URL cloud hoạt động.
+Ngày 08/12/2026: đã deploy bản đầy đủ từ repository GitHub tại [https://cnpm-cc01-nhom-4.onrender.com](https://cnpm-cc01-nhom-4.onrender.com). Bản ứng dụng `e2d964299f8e3f38d028b676d517530e682ffac7` kế thừa T27/T28 và đã pass 144 API + 63 web tests cùng hai lượt CI trên Node 22. Deployment đầu `dep-dcbsa0mc6qcc73cqaae0` đã live và được kiểm tra qua API công khai, trình duyệt cùng PostgreSQL thật. Bằng chứng tại [cloud-validation.json](../test-runs/2026-12-08-deployment-prep/cloud-validation.json). Source vẫn nằm trong PR #27 dạng draft, chưa merge main; triển khai không thay nghiệm thu của thành viên.
 
 Đích: Render Free chạy NestJS và bundle Vite cùng một origin; PostgreSQL riêng trên Neon Free. Tạo workspace/dự án CNPM độc lập, không dùng tài nguyên của dự án khác. Không chọn gói trả phí, gắn thẻ hoặc dùng trial có điều kiện thu phí. GitHub lưu source, kiểm thử CI và kích hoạt deploy; GitHub Pages không chạy NestJS/PostgreSQL.
 
 ## Cấu hình Render
 
-`render.yaml` khai báo rõ `plan: free`, Node 22, region Singapore, build ở repository root và health check `/api/health`. Chọn nhánh chứa ứng viên đã kiểm tra; không mặc định lấy main cũ. Auto-deploy chỉ khi CI checks pass. Xác minh nhánh/commit tại mỗi deployment.
+`render.yaml` khai báo rõ `plan: free`, Node 22, region Singapore, build ở repository root và health check `/api/health`. Chọn nhánh chứa ứng viên đã kiểm tra; không mặc định lấy main cũ. Blueprint đề xuất auto-deploy sau CI checks pass. Bản triển khai ban đầu dùng CLI, tắt auto-deploy và chọn commit đã pass CI; không tự đưa mọi lần push lên web. Xác minh nhánh/commit tại mỗi deployment.
 
 Build chạy `npm ci --include=dev --no-audit --no-fund && npm run build`. Start chạy migration có phiên bản rồi khởi động API; free service không có pre-deploy command. Migration dùng transaction/advisory lock và không chạy lại file đã áp dụng. Không seed trong build/start. Sao lưu và review SQL trước khi nâng schema đã có dữ liệu.
+
+Bản CLI dùng secret file `database.env` trên Render để tránh đưa URL DB vào đối số lệnh. Start command thực tế: `node --env-file=/etc/secrets/database.env scripts/migrate.mjs && node --env-file=/etc/secrets/database.env apps/api/dist/main.js`. File chỉ chứa `DATABASE_URL` pooled, hiện dùng role chủ database để chạy migration lúc khởi động; không lưu biến seed trên runtime. Các biến công khai giữ như bảng dưới. Khi triển khai bằng Blueprint, có thể đặt `DATABASE_URL` dưới dạng environment secret như khai báo sẵn.
 
 | Biến                                    | Cách thiết lập                                                                                |
 | --------------------------------------- | --------------------------------------------------------------------------------------------- |
