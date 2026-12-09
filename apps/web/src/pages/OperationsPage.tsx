@@ -1,3 +1,4 @@
+import { t } from "../i18n/language";
 import type {
   Incident,
   OperationLogEntry,
@@ -15,28 +16,29 @@ export function OperationsPage({ model }: { model: OperationsModel }) {
     <section className="operations-page">
       <div className="hero">
         <div>
-          <h1>Sự cố và điều chuyển</h1>
-          <p>Theo dõi lệnh, xử lý sự cố và tra cứu lịch sử vận hành.</p>
+          <p className="eyebrow">OPERATOR / OPERATIONS</p>
+          <h1>{t("Sự cố và điều chuyển")}</h1>
+          <p>{t("Theo dõi lệnh, xử lý sự cố và tra cứu lịch sử vận hành.")}</p>
         </div>
         <button
           className="secondary"
           onClick={model.refresh}
           disabled={model.loading || model.busy}
         >
-          {model.loading ? "Đang cập nhật…" : "Làm mới"}
+          {model.loading ? t("Đang cập nhật…") : t("Làm mới ↻")}
         </button>
       </div>
       {model.error && (
         <p className="notice error" role="alert">
-          {model.error}
+          {t(model.error)}
         </p>
       )}
 
       <div className="operations-create-grid">
         <form className="operation-form" onSubmit={model.createIncident}>
-          <h2>Ghi nhận sự cố</h2>
+          <h2>{t("Ghi nhận sự cố")}</h2>
           <label>
-            Loại tài nguyên
+            {t("Loại tài nguyên")}
             <select
               value={model.incidentForm.resourceType}
               onChange={(event) => {
@@ -46,12 +48,12 @@ export function OperationsPage({ model }: { model: OperationsModel }) {
               }}
             >
               <option value="vehicle">Xe</option>
-              <option value="charging_point">Cổng sạc</option>
+              <option value="charging_point">{t("Cổng sạc")}</option>
               <option value="hub">Hub</option>
             </select>
           </label>
           <label>
-            Tài nguyên
+            {t("Tài nguyên")}
             <select
               required
               value={model.incidentForm.resourceId}
@@ -59,7 +61,7 @@ export function OperationsPage({ model }: { model: OperationsModel }) {
                 model.changeIncident("resourceId", event.currentTarget.value)
               }
             >
-              <option value="">Chọn tài nguyên</option>
+              <option value="">{t("Chọn tài nguyên")}</option>
               {model.incidentResources.map((item) => (
                 <option key={item.id} value={item.id}>
                   {item.label}
@@ -68,7 +70,7 @@ export function OperationsPage({ model }: { model: OperationsModel }) {
             </select>
           </label>
           <label>
-            Mô tả
+            {t("Mô tả")}
             <textarea
               required
               maxLength={2000}
@@ -82,14 +84,14 @@ export function OperationsPage({ model }: { model: OperationsModel }) {
             className="primary"
             disabled={model.busy || !model.incidentResources.length}
           >
-            Ghi nhận
+            {t("Ghi nhận")}
           </button>
         </form>
 
         <form className="operation-form" onSubmit={model.createRedistribution}>
-          <h2>Tạo lệnh điều chuyển</h2>
+          <h2>{t("Tạo lệnh điều chuyển")}</h2>
           <label>
-            Hub nguồn
+            {t("Hub nguồn")}
             <select
               required
               value={model.redistributionForm.sourceHubId}
@@ -100,16 +102,16 @@ export function OperationsPage({ model }: { model: OperationsModel }) {
                 )
               }
             >
-              <option value="">Chọn Hub nguồn</option>
+              <option value="">{t("Chọn Hub nguồn")}</option>
               {model.sourceHubs.map((hub) => (
                 <option key={hub.id} value={hub.id}>
-                  {hub.name}
+                  {t(hub.name)}
                 </option>
               ))}
             </select>
           </label>
           <label>
-            Hub đích
+            {t("Hub đích")}
             <select
               required
               value={model.redistributionForm.targetHubId}
@@ -120,19 +122,19 @@ export function OperationsPage({ model }: { model: OperationsModel }) {
                 )
               }
             >
-              <option value="">Chọn Hub đích</option>
+              <option value="">{t("Chọn Hub đích")}</option>
               {model.targetHubs.map((hub) => (
                 <option key={hub.id} value={hub.id}>
-                  {hub.name}
+                  {t(hub.name)}
                 </option>
               ))}
             </select>
           </label>
           <div className="operation-vehicle-picker">
             <span className="operation-vehicle-title">
-              Xe sẵn sàng tại nguồn
+              {t("Xe available tại nguồn")}
             </span>
-            <fieldset aria-label="Xe sẵn sàng tại nguồn">
+            <fieldset aria-label={t("Xe available tại nguồn")}>
               {model.availableVehicles.length ? (
                 model.availableVehicles.map((vehicle) => (
                   <label className="operation-checkbox" key={vehicle.id}>
@@ -147,7 +149,7 @@ export function OperationsPage({ model }: { model: OperationsModel }) {
                   </label>
                 ))
               ) : (
-                <p className="muted">Chọn Hub nguồn có xe khả dụng.</p>
+                <p className="muted">{t("Chọn Hub nguồn có xe khả dụng.")}</p>
               )}
             </fieldset>
           </div>
@@ -159,7 +161,7 @@ export function OperationsPage({ model }: { model: OperationsModel }) {
               !model.redistributionForm.targetHubId
             }
           >
-            Tạo lệnh
+            {t("Tạo lệnh")}
           </button>
         </form>
       </div>
@@ -167,11 +169,11 @@ export function OperationsPage({ model }: { model: OperationsModel }) {
       <section className="operations-section">
         <div className="section-heading">
           <div>
-            <h2>Lệnh điều chuyển</h2>
+            <h2>{t("Lệnh điều chuyển")}</h2>
           </div>
         </div>
         {model.redistributions.length === 0 && !model.loading && (
-          <p className="empty">Chưa có lệnh điều chuyển.</p>
+          <p className="empty">{t("Chưa có lệnh điều chuyển.")}</p>
         )}
         <div className="operation-list">
           {model.redistributions.map((order) => (
@@ -183,11 +185,11 @@ export function OperationsPage({ model }: { model: OperationsModel }) {
       <section className="operations-section">
         <div className="section-heading">
           <div>
-            <h2>Sự cố</h2>
+            <h2>{t("Sự cố")}</h2>
           </div>
         </div>
         {model.incidents.length === 0 && !model.loading && (
-          <p className="empty">Chưa có sự cố.</p>
+          <p className="empty">{t("Chưa có sự cố.")}</p>
         )}
         <div className="operation-list">
           {model.incidents.map((incident) => (
@@ -199,11 +201,11 @@ export function OperationsPage({ model }: { model: OperationsModel }) {
       <section className="operations-section">
         <div className="section-heading">
           <div>
-            <h2>Lịch sử vận hành</h2>
+            <h2>{t("Lịch sử vận hành")}</h2>
           </div>
         </div>
         {model.log.length === 0 && !model.loading && (
-          <p className="empty">Chưa có sự kiện vận hành.</p>
+          <p className="empty">{t("Chưa có sự kiện vận hành.")}</p>
         )}
         <ol className="operation-log">
           {model.log.map((entry) => (
@@ -225,18 +227,23 @@ function RedistributionCard({
   return (
     <article className="operation-card">
       <div>
-        <h3>Lệnh {order.id}</h3>
+        <h3>
+          {t("Lệnh ")}
+          {order.id}
+        </h3>
         <p>
-          {model.hubNames[order.sourceHubId] ?? order.sourceHubId} →{" "}
-          {model.hubNames[order.targetHubId] ?? order.targetHubId}
+          {t(model.hubNames[order.sourceHubId] ?? order.sourceHubId)} →{" "}
+          {t(model.hubNames[order.targetHubId] ?? order.targetHubId)}
         </p>
         <p>
-          {order.vehicleIds.length} xe · Tạo bởi{" "}
+          {order.vehicleIds.length}
+          {t(" xe · Tạo bởi")}{" "}
           {model.actorNames[order.createdBy] ?? order.createdBy} ·{" "}
           {operationTime(order.createdAt)}
         </p>
         <p>
-          Trạng thái: <strong>{operationStatus(order.status)}</strong>
+          {t("Trạng thái: ")}
+          <strong>{operationStatus(order.status)}</strong>
         </p>
       </div>
       <div className="operation-actions">
@@ -247,14 +254,14 @@ function RedistributionCard({
               disabled={model.busy}
               onClick={() => void model.startRedistribution(order.id)}
             >
-              Bắt đầu
+              {t("Bắt đầu")}
             </button>
             <button
               className="secondary"
               disabled={model.busy}
               onClick={() => void model.cancelRedistribution(order.id)}
             >
-              Hủy lệnh
+              {t("Hủy lệnh")}
             </button>
           </>
         )}
@@ -264,7 +271,7 @@ function RedistributionCard({
             disabled={model.busy}
             onClick={() => void model.completeRedistribution(order.id)}
           >
-            Hoàn tất điều chuyển
+            {t("Hoàn tất điều chuyển")}
           </button>
         )}
       </div>
@@ -287,12 +294,16 @@ function IncidentCard({
         </h3>
         <p>{incident.description}</p>
         <p>
-          {operationStatus(incident.status)} · Báo bởi{" "}
+          {operationStatus(incident.status)}
+          {t(" · Báo bởi")}{" "}
           {model.actorNames[incident.reportedBy] ?? incident.reportedBy} ·{" "}
           {operationTime(incident.createdAt)}
         </p>
         {incident.resolvedAt && (
-          <p>Đã xử lý lúc {operationTime(incident.resolvedAt)}</p>
+          <p>
+            {t("Đã xử lý lúc ")}
+            {operationTime(incident.resolvedAt)}
+          </p>
         )}
       </div>
       {incident.status === "open" && (
@@ -301,7 +312,7 @@ function IncidentCard({
           disabled={model.busy}
           onClick={() => void model.resolveIncident(incident.id)}
         >
-          Đánh dấu đã xử lý
+          {t("Đánh dấu đã xử lý")}
         </button>
       )}
     </article>
@@ -314,7 +325,7 @@ function LogEntry({ entry }: { entry: OperationLogEntry }) {
       <time dateTime={entry.occurredAt}>{operationTime(entry.occurredAt)}</time>
       <strong>
         {operationActionLabel(entry.action)} ·{" "}
-        {entry.commandType === "incident" ? "Sự cố" : "Lệnh điều chuyển"}
+        {entry.commandType === "incident" ? t("Sự cố") : t("Lệnh điều chuyển")}
       </strong>
       <span>
         {entry.fromStatus ? `${operationStatus(entry.fromStatus)} → ` : ""}

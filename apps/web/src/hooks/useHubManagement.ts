@@ -1,3 +1,4 @@
+import { t } from "../i18n/language";
 import {
   useCallback,
   useEffect,
@@ -446,7 +447,9 @@ export function useHubManagement(
       session &&
       hub &&
       window.confirm(
-        `Xóa Hub ${hub.name}? Chỉ xóa được Hub chưa có dữ liệu liên quan.`,
+        t(
+          `Xóa Hub ${t(hub.name)}? Chỉ xóa được Hub chưa có dữ liệu liên quan.`,
+        ),
       )
     )
       void mutate(session, () => api.deleteHub(hubId));

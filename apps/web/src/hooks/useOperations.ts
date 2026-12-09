@@ -1,3 +1,4 @@
+import { t } from "../i18n/language";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { User } from "@emobility/contracts";
@@ -267,19 +268,19 @@ export function useOperations(
     incidentForm.resourceType === "hub"
       ? hubs.map((hub) => ({
           id: hub.id,
-          label: `${hub.name} · ${hub.location}`,
+          label: `${t(hub.name)} · ${hub.location}`,
         }))
       : incidentForm.resourceType === "vehicle"
         ? hubs.flatMap((hub) =>
             hub.vehicleList.map((vehicle) => ({
               id: vehicle.id,
-              label: `${vehicle.code} · ${hub.name}`,
+              label: `${vehicle.code} · ${t(hub.name)}`,
             })),
           )
         : hubs.flatMap((hub) =>
             hub.chargingPoints.map((point) => ({
               id: point.id,
-              label: `${point.code} · ${hub.name}`,
+              label: `${point.code} · ${t(hub.name)}`,
             })),
           );
 

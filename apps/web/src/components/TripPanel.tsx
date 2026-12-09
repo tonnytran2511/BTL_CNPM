@@ -1,3 +1,4 @@
+import { t } from "../i18n/language";
 import type { HubSuggestion, HubSummary, TripView } from "@emobility/contracts";
 import { formatDateTime, formatNumber, statusLabel } from "../utils/format";
 import "./TripPanel.css";
@@ -22,31 +23,33 @@ export function TripPanel(props: Props) {
   const activeHubs = props.hubs.filter((hub) => hub.status === "active");
   const empty = props.loaded && !props.active.length && !props.history.length;
   return (
-    <section className="trips" aria-label="Chuyến thuê của tôi">
+    <section className="trips" aria-label={t("Chuyến thuê của tôi")}>
       <div className="section-heading">
         <div>
-          <h2>Chuyến thuê của tôi</h2>
+          <p className="eyebrow">{t("CHUYẾN THUÊ")}</p>
+          <h2>{t("Chuyến thuê của tôi")}</h2>
         </div>
         <span className="muted">
           {props.loaded
             ? props.active.length
-              ? `Đang thuê ${formatNumber(props.active.length)} xe`
-              : "Không có chuyến đang chạy"
+              ? `${t("Đang thuê ")}${formatNumber(props.active.length)} xe`
+              : t("Không có chuyến đang chạy")
             : ""}
         </span>
       </div>
       {props.error && (
         <p className="notice error" role="alert">
-          {props.error}
+          {t(props.error)}
         </p>
       )}
       {props.loading && !props.loaded && (
-        <p role="status">Đang tải chuyến thuê…</p>
+        <p role="status">{t("Đang tải chuyến thuê…")}</p>
       )}
       {empty && !props.error && (
         <p className="empty">
-          Chưa có chuyến thuê nào. Đặt xe rồi bấm “Nhận xe” ở phần “Đặt xe của
-          tôi”.
+          {t(
+            "Chưa có chuyến thuê nào. Đặt xe rồi bấm “Nhận xe” ở phần “Đặt xe của tôi”.",
+          )}
         </p>
       )}
       {props.active.map((current) => (
@@ -56,15 +59,20 @@ export function TripPanel(props: Props) {
             <small>{statusLabel(current.vehicle.type)}</small>
           </div>
           <div>
-            <span>Nhận tại {current.sourceHub.name}</span>
+            <span>
+              {t("Nhận tại ")}
+              {t(current.sourceHub.name)}
+            </span>
             <small>
-              Từ {formatDateTime(current.startedAt)} · Pin lúc nhận{" "}
-              {formatNumber(current.startBatteryPercent)}%
+              {t("Từ ")}
+              {formatDateTime(current.startedAt)}
+              {t(" · Pin lúc nhận")} {formatNumber(current.startBatteryPercent)}
+              %
             </small>
           </div>
           <div className="trip-return">
             <label>
-              Trả xe tại Hub
+              {t("Trả xe tại Hub")}
               <select
                 value={props.targets[current.id] ?? ""}
                 disabled={props.busyId !== null}
@@ -72,10 +80,13 @@ export function TripPanel(props: Props) {
                   props.onTarget(current.id, event.target.value)
                 }
               >
-                <option value="">Chọn Hub trả xe</option>
+                <option value="">{t("Chọn Hub trả xe")}</option>
                 {activeHubs.map((hub) => (
                   <option key={hub.id} value={hub.id}>
-                    {hub.name} (còn {formatNumber(hub.parking.available)} chỗ)
+                    {t(hub.name)}
+                    {t(" (còn ")}
+                    {formatNumber(hub.parking.available)}
+                    {t(" chỗ)")}
                   </option>
                 ))}
               </select>
@@ -88,17 +99,17 @@ export function TripPanel(props: Props) {
                 props.onReturn(current.id, props.targets[current.id])
               }
             >
-              {props.busyId === current.id ? "Đang trả xe…" : "Trả xe"}
+              {props.busyId === current.id ? t("Đang trả xe…") : t("Trả xe")}
             </button>
           </div>
         </div>
       ))}
       {props.returnError && (
         <div className="notice error" role="alert">
-          <p>{props.returnError}</p>
+          <p>{t(props.returnError)}</p>
           {props.suggestions.length > 0 && (
             <>
-              <p>Hub khác còn chỗ:</p>
+              <p>{t("Hub khác còn chỗ:")}</p>
               <ul className="trip-suggestions">
                 {props.suggestions.map((hub) => (
                   <li key={hub.id}>
@@ -113,7 +124,10 @@ export function TripPanel(props: Props) {
                         props.onTarget(props.suggestionTripId, hub.id)
                       }
                     >
-                      {hub.name} · còn {formatNumber(hub.freeSpaces)} chỗ
+                      {t(hub.name)}
+                      {t(" · còn ")}
+                      {formatNumber(hub.freeSpaces)}
+                      {t(" chỗ")}
                     </button>
                   </li>
                 ))}
@@ -124,7 +138,7 @@ export function TripPanel(props: Props) {
       )}
       {props.history.length > 0 && (
         <>
-          <h3 className="trip-history-title">Lịch sử chuyến</h3>
+          <h3 className="trip-history-title">{t("Lịch sử chuyến")}</h3>
           <ul className="trip-list">
             {props.history.map((trip) => (
               <li key={trip.id} className="trip-item">
@@ -134,7 +148,7 @@ export function TripPanel(props: Props) {
                 </div>
                 <div>
                   <span>
-                    {trip.sourceHub.name} → {trip.targetHub?.name ?? "—"}
+                    {t(trip.sourceHub.name)} → {t(trip.targetHub?.name ?? "—")}
                   </span>
                   <small>
                     {formatDateTime(trip.startedAt)}

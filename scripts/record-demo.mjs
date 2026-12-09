@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { once } from "node:events";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -16,6 +16,12 @@ const runner = spawn(process.execPath, ["scripts/demo-t14.mjs"], {
 let browser;
 const evidence = {
   status: "running",
+  sourceCommit: execFileSync("git", ["rev-parse", "HEAD"], {
+    encoding: "utf8",
+  }).trim(),
+  candidateIncludesWorkingChanges: Boolean(
+    execFileSync("git", ["status", "--porcelain"], { encoding: "utf8" }).trim(),
+  ),
   recordedAt: new Date().toISOString(),
   timingScale,
   scenes: [],
@@ -99,6 +105,10 @@ try {
       await video.saveAs(resolve(output, `${name}.webm`));
     }
     evidence.scenes.push({ name, targetSeconds: seconds, pageErrors: errors });
+    await writeFile(
+      resolve(output, "verification.json"),
+      JSON.stringify(evidence, null, 2) + "\n",
+    );
     console.log(`Verified and recorded ${name}`);
   }
   let vehicle, source, target, privateCode;
@@ -113,7 +123,40 @@ try {
         h.id !== source.id && h.status === "active" && h.parking.available > 0,
     );
     assert.ok(source && target);
-    const search = page.getByRole("region", { name: "Tìm xe", exact: true });
+    await page.getByRole("button", { name: "English", exact: true }).click();
+    await page
+      .getByRole("heading", { name: "Mobility Hubs", exact: true })
+      .waitFor();
+    await page.getByLabel("Search hubs", { exact: true }).waitFor();
+    await page.reload();
+    await page
+      .getByRole("heading", { name: "Mobility Hubs", exact: true })
+      .waitFor();
+    assert.equal(
+      await page.evaluate(() => localStorage.getItem("emobility.language")),
+      "en",
+    );
+    await page.getByRole("button", { name: "Tiếng Việt", exact: true }).click();
+    const directory = page.getByRole("region", {
+      name: "Các Mobility Hub",
+      exact: true,
+    });
+    assert.equal(await page.locator("#hub-rental-results").count(), 0);
+    await directory
+      .getByLabel("Tìm kiếm Hub", { exact: true })
+      .fill(source.name);
+    await directory
+      .getByRole("button", { name: source.name, exact: true })
+      .click();
+    const search = directory.getByRole("region", {
+      name: `Xe có thể đặt tại ${source.name}`,
+      exact: true,
+    });
+    evidence.language = {
+      english: true,
+      persistedAfterReload: true,
+      vietnamese: true,
+    };
     await search.scrollIntoViewIfNeeded();
     await wait(2000);
     await search
@@ -158,6 +201,15 @@ try {
       .getByRole("button", { name: "Đăng ký xe", exact: true })
       .click();
     await region.getByRole("button", { name: /Đặt chỗ đỗ/ }).click();
+    await region
+      .getByRole("heading", { name: "Chọn Hub trước khi đặt chỗ", exact: true })
+      .waitFor();
+    await region
+      .getByRole("button")
+      .filter({
+        has: page.getByText(source.name, { exact: true }),
+      })
+      .click();
     const ownVehicle = region.locator('select[name="vehicle"]');
     const vehicleId = await ownVehicle
       .locator("option")
@@ -168,7 +220,10 @@ try {
     const form = region.locator("form").filter({
       has: page.getByRole("heading", { name: "Thông tin đặt chỗ đỗ" }),
     });
-    await form.locator('select[name="hub"]').selectOption(source.id);
+    assert.equal(
+      await form.locator('input[name="hub"]').inputValue(),
+      source.id,
+    );
     const local = (offset) => {
       const d = new Date(Date.now() + offset);
       return new Date(d.getTime() - d.getTimezoneOffset() * 60000)
@@ -234,18 +289,31 @@ try {
       exact: true,
     });
     await failure.locator("select").selectOption(occupied.id);
-    await failure
+    const currentForm = failure.locator(
+      `form[data-session-id="${occupied.sessionId}"]`,
+    );
+    await currentForm.waitFor();
+    await currentForm
       .getByLabel("Mô tả sự cố", { exact: true })
       .fill("Cổng ngừng cấp điện trong phiên demo trên DB tạm");
-    await failure
+    await currentForm
       .locator('input[name="battery"]')
       .fill(String(vehicle.batteryPercent));
-    await failure
+    const failedResponse = page.waitForResponse(
+      (response) =>
+        response.request().method() === "POST" &&
+        response
+          .url()
+          .endsWith(`/mobility/charging/points/${occupied.id}/fail`),
+    );
+    await currentForm
       .getByRole("button", {
         name: "Báo hỏng cổng và xử lý phiên",
         exact: true,
       })
       .click();
+    const failureResult = await failedResponse;
+    assert.ok(failureResult.ok(), await failureResult.text());
     await failure
       .getByRole("button", { name: "Xác nhận đã sửa xong", exact: true })
       .click();
@@ -375,6 +443,14 @@ try {
     resolve(output, "verification.json"),
     JSON.stringify(evidence, null, 2) + "\n",
   );
+} catch (error) {
+  evidence.status = "failed";
+  evidence.error = String(error);
+  await writeFile(
+    resolve(output, "verification.json"),
+    JSON.stringify(evidence, null, 2) + "\n",
+  );
+  throw error;
 } finally {
   await browser?.close();
   if (runner.exitCode === null && runner.signalCode === null) {

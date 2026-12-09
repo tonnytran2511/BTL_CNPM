@@ -1,3 +1,4 @@
+import { t } from "../i18n/language";
 import type { HubSummary } from "@emobility/contracts";
 import type { useChargingManager } from "../hooks/useChargingManager";
 import { chargingSessionLabels } from "../models/charging";
@@ -10,81 +11,87 @@ export function ChargingManager({ model: m, hubs }: Props) {
   return (
     <section
       className="mobility-section mobility-region mobility-history"
-      aria-label="Điều phối sạc"
+      aria-label={t("Điều phối sạc")}
     >
       <div className="section-heading">
         <div>
-          <h2>Điều phối sạc</h2>
+          <p className="eyebrow">{t("NGƯỜI VẬN HÀNH")}</p>
+          <h2>{t("Điều phối sạc")}</h2>
         </div>
         <button
           className="secondary"
           disabled={m.busy || m.loading}
           onClick={m.refresh}
         >
-          Làm mới
+          {t("Làm mới")}
         </button>
       </div>
       <p>
-        Ưu tiên theo cấu hình hệ thống. Xe cần đang đỗ tại Hub để được phân bổ.
+        {t(
+          "Ưu tiên theo cấu hình hệ thống. Xe cần đang đỗ tại Hub để được phân bổ.",
+        )}
       </p>
-      {m.loading && <p role="status">Đang tải dữ liệu sạc…</p>}
+      {m.loading && <p role="status">{t("Đang tải dữ liệu sạc…")}</p>}
       {m.error && (
         <p className="notice error" role="alert">
-          {m.error}
+          {t(m.error)}
         </p>
       )}
       {m.message && (
         <p className="notice" role="status">
-          {m.message}
+          {t(m.message)}
         </p>
       )}
-      <h3>Yêu cầu sạc xe thuê</h3>
+      <h3>{t("Yêu cầu sạc xe thuê")}</h3>
       <p className="muted">
-        Yêu cầu đang chờ chưa giữ xe. Khi được phân bổ cổng, xe tạm ngừng nhận
-        đặt thuê và điều chuyển.
+        {t(
+          "Yêu cầu đang chờ chưa giữ xe. Khi được phân bổ cổng, xe tạm ngừng nhận đặt thuê và điều chuyển.",
+        )}
       </p>
       <form onSubmit={m.createRental}>
         <fieldset
           disabled={m.busy || m.loading || !m.data.rentalCandidates.length}
         >
           <label>
-            Xe thuê cần sạc
+            {t("Xe thuê cần sạc")}
             <select name="vehicle" required>
-              <option value="">Chọn xe thuê</option>
+              <option value="">{t("Chọn xe thuê")}</option>
               {m.data.rentalCandidates.map((v) => (
                 <option key={v.id} value={v.id}>
-                  {v.code} · {v.hubName} · pin {v.batteryPercent}%
+                  {v.code} · {t(v.hubName)} · pin {v.batteryPercent}%
                 </option>
               ))}
             </select>
           </label>
           <label>
-            Pin mục tiêu (%)
+            {t("Pin mục tiêu (%)")}
             <input name="target" type="number" min="1" max="100" required />
           </label>
           <label>
-            Cần xe lúc (tùy chọn)
+            {t("Cần xe lúc (tùy chọn)")}
             <input name="deadline" type="datetime-local" />
           </label>
-          <button className="primary">Gửi yêu cầu sạc xe thuê</button>
+          <button className="primary">{t("Gửi yêu cầu sạc xe thuê")}</button>
         </fieldset>
       </form>
       {!m.data.rentalCandidates.length && (
-        <p className="empty">Chưa có xe thuê đủ điều kiện gửi yêu cầu mới.</p>
+        <p className="empty">
+          {t("Chưa có xe thuê đủ điều kiện gửi yêu cầu mới.")}
+        </p>
       )}
       {!!m.data.rentalPending.length && (
         <div>
-          <h4>Yêu cầu xe thuê còn chờ</h4>
+          <h4>{t("Yêu cầu xe thuê còn chờ")}</h4>
           <ul>
             {m.data.rentalPending.map((q) => (
               <li key={q.id}>
-                {q.vehicleCode} · {q.hubName}{" "}
+                {q.vehicleCode} · {t(q.hubName)}{" "}
                 <button
                   className="secondary"
                   disabled={m.busy}
                   onClick={() => m.cancelQueued(q.id)}
                 >
-                  Hủy yêu cầu
+                  {t("Hủy yêu cầu")}
                 </button>
               </li>
             ))}
@@ -94,56 +101,65 @@ export function ChargingManager({ model: m, hubs }: Props) {
       <form onSubmit={m.schedule}>
         <fieldset disabled={m.busy || m.loading}>
           <label>
-            Hub cần phân bổ
+            {t("Hub cần phân bổ")}
             <select name="hub" required>
-              <option value="">Chọn Hub</option>
+              <option value="">{t("Chọn Hub")}</option>
               {hubs
                 .filter((h) => h.status === "active")
                 .map((h) => (
                   <option key={h.id} value={h.id}>
-                    {h.name}
+                    {t(h.name)}
                   </option>
                 ))}
             </select>
           </label>
-          <button className="primary">Phân bổ cổng theo ưu tiên</button>
+          <button className="primary">{t("Phân bổ cổng theo ưu tiên")}</button>
         </fieldset>
       </form>
-      <h3>Hàng chờ đủ điều kiện</h3>
+      <h3>{t("Hàng chờ đủ điều kiện")}</h3>
       {!m.data.queue.length && (
-        <p className="empty">Chưa có xe đủ điều kiện đang chờ.</p>
+        <p className="empty">{t("Chưa có xe đủ điều kiện đang chờ.")}</p>
       )}
       <ol>
         {m.data.queue.map((q) => (
           <li key={q.id}>
             <strong>{q.vehicleCode}</strong> ·{" "}
-            {q.vehicleKind === "rental" ? "Xe thuê" : "Xe cá nhân"} ·{" "}
-            {q.hubName} · pin {q.batteryPercent}% → {q.targetBatteryPercent}%
-            {q.requiredBy ? ` · Cần xe ${formatDateTime(q.requiredBy)}` : ""}
+            {q.vehicleKind === "rental" ? t("Xe thuê") : t("Xe cá nhân")} ·{" "}
+            {t(q.hubName)} · pin {q.batteryPercent}% → {q.targetBatteryPercent}%
+            {q.requiredBy
+              ? `${t(" · Cần xe ")}${formatDateTime(q.requiredBy)}`
+              : ""}
           </li>
         ))}
       </ol>
-      <h3>Phiên sạc</h3>
+      <h3>{t("Phiên sạc")}</h3>
       <p className="muted">
-        Pin thực tế do người vận hành nhập từ dữ liệu mô phỏng/quan sát; hệ
-        thống chưa tự giả lập quá trình tăng pin. Phiên đang hoạt động hiển thị
-        trước.
+        {t(
+          "Pin thực tế do người vận hành nhập từ dữ liệu mô phỏng/quan sát; hệ thống chưa tự giả lập quá trình tăng pin. Phiên đang hoạt động hiển thị trước.",
+        )}
       </p>
-      {!m.data.sessions.length && <p className="empty">Chưa có phiên sạc.</p>}
+      {!m.data.sessions.length && (
+        <p className="empty">{t("Chưa có phiên sạc.")}</p>
+      )}
       <div className="mobility-list">
         {m.data.sessions.map((s) => (
           <article key={s.id}>
             <strong>
               {s.vehicleCode} ·{" "}
-              {s.vehicleKind === "rental" ? "Xe thuê" : "Xe cá nhân"} ·{" "}
-              {s.hubName} · {s.pointCode}
+              {s.vehicleKind === "rental" ? t("Xe thuê") : t("Xe cá nhân")} ·{" "}
+              {t(s.hubName)} · {s.pointCode}
             </strong>
             <p>
-              {chargingSessionLabels[s.status]} · Pin hiện tại{" "}
-              {s.batteryPercent ?? "chưa rõ"}% · Mục tiêu{" "}
-              {s.targetBatteryPercent}%
+              {chargingSessionLabels[s.status]}
+              {t(" · Pin hiện tại")} {s.batteryPercent ?? t("chưa rõ")}
+              {t("% · Mục tiêu")} {s.targetBatteryPercent}%
             </p>
-            {s.startedAt && <p>Bắt đầu {formatDateTime(s.startedAt)}</p>}
+            {s.startedAt && (
+              <p>
+                {t("Bắt đầu ")}
+                {formatDateTime(s.startedAt)}
+              </p>
+            )}
             {s.status === "scheduled" && (
               <div className="mobility-actions">
                 <button
@@ -151,14 +167,14 @@ export function ChargingManager({ model: m, hubs }: Props) {
                   disabled={m.busy}
                   onClick={() => m.action(s.id, "start")}
                 >
-                  Bắt đầu sạc
+                  {t("Bắt đầu sạc")}
                 </button>
                 <button
                   className="secondary"
                   disabled={m.busy}
                   onClick={() => m.action(s.id, "cancel")}
                 >
-                  Hủy phiên
+                  {t("Hủy phiên")}
                 </button>
               </div>
             )}
@@ -166,7 +182,7 @@ export function ChargingManager({ model: m, hubs }: Props) {
               <form onSubmit={(e) => m.submitSession(e, s.id)}>
                 <fieldset disabled={m.busy}>
                   <label>
-                    Pin thực tế (%)
+                    {t("Pin thực tế (%)")}
                     <input
                       name="battery"
                       type="number"
@@ -177,10 +193,10 @@ export function ChargingManager({ model: m, hubs }: Props) {
                   </label>
                   <div className="mobility-actions">
                     <button className="primary" name="action" value="complete">
-                      Hoàn tất sạc
+                      {t("Hoàn tất sạc")}
                     </button>
                     <button className="secondary" name="action" value="cancel">
-                      Hủy phiên
+                      {t("Hủy phiên")}
                     </button>
                   </div>
                 </fieldset>

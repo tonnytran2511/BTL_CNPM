@@ -29,6 +29,7 @@ export function useMobility(
   const [loading, setLoading] = useState(false);
   const [busy, setBusy] = useState(false);
   const [step, setStep] = useState<MobilityStep>("vehicle");
+  const [parkingHubId, setParkingHubId] = useState("");
   const inFlight = useRef(false);
   const generation = useRef(0);
   const loadVersion = useRef(0);
@@ -66,6 +67,7 @@ export function useMobility(
     setMessage("");
     setBusy(false);
     setStep("vehicle");
+    setParkingHubId("");
     if (!user) return;
     const controller = new AbortController();
     setLoading(true);
@@ -239,8 +241,16 @@ export function useMobility(
     setMessage("");
     setStep(next);
   };
+  const selectParkingHub = (id: string) => {
+    if (inFlight.current) return;
+    setParkingHubId(id);
+    setError("");
+    setMessage("");
+  };
   return {
     step,
+    parkingHubId,
+    selectParkingHub,
     selectStep,
     vehicles,
     bookings,

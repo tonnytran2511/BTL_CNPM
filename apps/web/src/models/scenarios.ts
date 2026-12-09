@@ -1,3 +1,4 @@
+import { t } from "../i18n/language";
 import type {
   ScenarioKind,
   ScenarioSimulationRequest,
@@ -28,9 +29,15 @@ export const initialScenarioForm: ScenarioForm = {
   chargingServiceMinutes: "15",
 };
 export const scenarioLabels: Record<ScenarioKind, string> = {
-  demand_surge: "Tăng nhu cầu lấy xe",
-  parking_full: "Chỗ đỗ bị chiếm thêm",
-  charging_failure: "Cổng sạc bị hỏng",
+  get demand_surge() {
+    return t("Tăng nhu cầu lấy xe");
+  },
+  get parking_full() {
+    return t("Chỗ đỗ bị chiếm thêm");
+  },
+  get charging_failure() {
+    return t("Cổng sạc bị hỏng");
+  },
 };
 export function scenarioRequest(form: ScenarioForm): ScenarioSimulationRequest {
   return {

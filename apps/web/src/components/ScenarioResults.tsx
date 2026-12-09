@@ -1,3 +1,5 @@
+import { scenarioReason } from "../models/scenarioPresentation";
+import { t } from "../i18n/language";
 import type { SavedSimulation } from "@emobility/contracts";
 import { scenarioLabels } from "../models/scenarios";
 import {
@@ -9,7 +11,7 @@ import { formatDateTime, formatNumber } from "../utils/format";
 
 const number = (value: number | null) =>
   value === null
-    ? "Chưa có dữ liệu"
+    ? t("Chưa có dữ liệu")
     : formatNumber(Math.round(value * 100) / 100);
 export function ScenarioResults({
   saved,
@@ -27,55 +29,68 @@ export function ScenarioResults({
     >
       <div className="simulation-results-heading">
         <h3 id="scenario-result-title">
-          {scenarioLabels[r.parameters.kind]} — {r.hub.name}
+          {scenarioLabels[r.parameters.kind]} — {t(r.hub.name)}
         </h3>
         <button type="button" className="secondary" onClick={onDownload}>
-          Tải báo cáo (.txt)
+          {t("Tải báo cáo (.txt)")}
         </button>
       </div>
-      <p>Đã lưu: {formatDateTime(saved.createdAt)}</p>
       <p>
-        Dữ liệu ban đầu lúc (UTC): {r.snapshotCapturedAt} · Mã ngẫu nhiên:{" "}
-        {r.parameters.seed}
+        {t("Đã lưu: ")}
+        {formatDateTime(saved.createdAt)}
       </p>
       <p>
-        Thời gian mô phỏng {r.parameters.horizonMinutes} phút · Cập nhật mỗi{" "}
-        {r.parameters.stepMinutes} phút · Nhu cầu mỗi khoảng cập nhật{" "}
+        {t("Dữ liệu ban đầu lúc (UTC): ")}
+        {r.snapshotCapturedAt}
+        {t(" · Mã ngẫu nhiên:")} {r.parameters.seed}
+      </p>
+      <p>
+        {t("Thời gian mô phỏng ")}
+        {r.parameters.horizonMinutes}
+        {t(" phút · Cập nhật mỗi")} {r.parameters.stepMinutes}
+        {t(" phút · Nhu cầu mỗi khoảng cập nhật")}{" "}
         {r.parameters.baselineArrivalsPerStep} →{" "}
-        {r.parameters.scenarioArrivalsPerStep} yêu cầu.
+        {r.parameters.scenarioArrivalsPerStep}
+        {t(" yêu cầu.")}
       </p>
       {r.parameters.kind === "parking_full" && (
         <p>
-          Kịch bản chiếm thêm {r.parameters.additionalOccupiedSpaces} chỗ trong
-          toàn thời lượng.
+          {t("Kịch bản chiếm thêm ")}
+          {r.parameters.additionalOccupiedSpaces}
+          {t(" chỗ trong toàn thời lượng.")}
         </p>
       )}
       {r.parameters.kind === "charging_failure" && (
         <p>
-          Giả định hỏng {r.parameters.failedChargingPointIds.length} cổng · Thời
-          gian sạc ước tính {r.parameters.chargingServiceMinutes} phút/yêu cầu.
+          {t("Giả định hỏng ")}
+          {r.parameters.failedChargingPointIds.length}
+          {t(" cổng · Thời gian sạc ước tính ")}
+          {r.parameters.chargingServiceMinutes}
+          {t(" phút/yêu cầu.")}
         </p>
       )}
       <p className="notice">
-        Mô phỏng đã kết thúc. Kết quả được tính từ dữ liệu lúc bắt đầu, không
-        phải trạng thái Hub trực tiếp. Chạy mô phỏng không thay đổi xe, chỗ đỗ
-        hoặc phiên sạc thật.
+        {t(
+          "Mô phỏng đã kết thúc. Kết quả được tính từ dữ liệu lúc bắt đầu, không phải trạng thái Hub trực tiếp. Chạy mô phỏng không thay đổi xe, chỗ đỗ hoặc phiên sạc thật.",
+        )}
       </p>
       <div
         className="simulation-table"
         tabIndex={0}
         role="region"
-        aria-label="So sánh chỉ số"
+        aria-label={t("So sánh chỉ số")}
       >
         <table>
           <caption>
-            So sánh ban đầu và khi có thay đổi, từ cùng dữ liệu và mã ngẫu nhiên
+            {t(
+              "So sánh ban đầu và khi có thay đổi, từ cùng dữ liệu và mã ngẫu nhiên",
+            )}
           </caption>
           <thead>
             <tr>
-              <th scope="col">Chỉ số</th>
-              <th scope="col">Ban đầu</th>
-              <th scope="col">Khi có thay đổi</th>
+              <th scope="col">{t("Chỉ số")}</th>
+              <th scope="col">{t("Ban đầu")}</th>
+              <th scope="col">{t("Khi có thay đổi")}</th>
             </tr>
           </thead>
           <tbody>
@@ -90,13 +105,17 @@ export function ScenarioResults({
         </table>
       </div>
       <p>
-        Chênh lệch so với ban đầu (số dương là tăng, số âm là giảm): phục vụ{" "}
-        {number(r.impact.served)}, từ chối {number(r.impact.unserved)}, hàng chờ{" "}
-        {number(r.impact.queued)}, chờ trung bình{" "}
-        {number(r.impact.meanWaitMinutes)}.
+        {t(
+          "Chênh lệch so với ban đầu (số dương là tăng, số âm là giảm): phục vụ",
+        )}{" "}
+        {number(r.impact.served)}
+        {t(", từ chối ")}
+        {number(r.impact.unserved)}
+        {t(", hàng chờ")} {number(r.impact.queued)}
+        {t(", chờ trung bình")} {number(r.impact.meanWaitMinutes)}.
       </p>
       <details>
-        <summary>Diễn biến từng bước</summary>
+        <summary>{t("Diễn biến từng bước")}</summary>
         {(["baseline", "scenario"] as const).map((key) => (
           <div
             key={key}
@@ -105,28 +124,28 @@ export function ScenarioResults({
             role="region"
             aria-label={
               key === "baseline"
-                ? "Diễn biến ban đầu"
-                : "Diễn biến khi có thay đổi"
+                ? t("Diễn biến ban đầu")
+                : t("Diễn biến khi có thay đổi")
             }
           >
             <table>
               <caption>
-                {key === "baseline" ? "Ban đầu" : "Khi có thay đổi"} — khách đến
-                đầu khoảng cập nhật, kết quả ghi cuối khoảng
+                {key === "baseline" ? t("Ban đầu") : t("Khi có thay đổi")}
+                {t(" — khách đến đầu khoảng cập nhật, kết quả ghi cuối khoảng")}
               </caption>
               <thead>
                 <tr>
-                  <th scope="col">Phút</th>
-                  <th scope="col">Đến mới</th>
-                  <th scope="col">Bắt đầu phục vụ</th>
-                  <th scope="col">Từ chối</th>
-                  <th scope="col">Hàng chờ</th>
-                  <th scope="col">Sạc xong</th>
+                  <th scope="col">{t("Phút")}</th>
+                  <th scope="col">{t("Đến mới")}</th>
+                  <th scope="col">{t("Bắt đầu phục vụ")}</th>
+                  <th scope="col">{t("Từ chối")}</th>
+                  <th scope="col">{t("Hàng chờ")}</th>
+                  <th scope="col">{t("Sạc xong")}</th>
                   <th scope="col">
                     {availableResourceLabels[r.parameters.kind]}
                   </th>
-                  <th scope="col">Chỗ đang chiếm/giữ</th>
-                  <th scope="col">Cổng bận trong bước</th>
+                  <th scope="col">{t("Chỗ đang chiếm/giữ")}</th>
+                  <th scope="col">{t("Cổng bận trong bước")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -148,31 +167,28 @@ export function ScenarioResults({
           </div>
         ))}
       </details>
-      <h4>Đề xuất tham khảo</h4>
+      <h4>{t("Đề xuất tham khảo")}</h4>
       <p className="muted">
-        Không tự áp dụng. Khi thực thi qua chức năng vận hành, phải kiểm tra lại
-        quyền, trạng thái xe/chỗ/cổng và sức chứa hiện tại. Chưa tính hành trình
-        hoặc giữ tài nguyên tại Hub khác.
+        {t(
+          "Không tự áp dụng. Khi thực thi qua chức năng vận hành, phải kiểm tra lại quyền, trạng thái xe/chỗ/cổng và sức chứa hiện tại. Chưa tính hành trình hoặc giữ tài nguyên tại Hub khác.",
+        )}
       </p>
       {!r.recommendations.length && (
-        <p>Không có thiếu hụt cuối kỳ để đề xuất trong mô hình này.</p>
+        <p>{t("Không có thiếu hụt cuối kỳ để đề xuất trong mô hình này.")}</p>
       )}
       {r.recommendations.map((item, i) => (
         <div key={i} className="notice">
-          <p>
-            {item.reason.replace(
-              /snapshot/gi,
-              "dữ liệu tại thời điểm mô phỏng",
-            )}
-          </p>
+          <p>{scenarioReason(item.reason)}</p>
           {item.kind !== "review_capacity" && (
             <p>
-              Có thể xem xét: {item.quantity} {resourceLabels[item.resource]}.
+              {t("Có thể xem xét: ")}
+              {item.quantity} {resourceLabels[item.resource]}.
             </p>
           )}
           <small>
-            Dữ liệu lúc (UTC): {item.snapshotCapturedAt}. Cần kiểm tra lại trước
-            thực thi.
+            {t("Dữ liệu lúc (UTC): ")}
+            {item.snapshotCapturedAt}
+            {t(". Cần kiểm tra lại trước thực thi.")}
           </small>
         </div>
       ))}

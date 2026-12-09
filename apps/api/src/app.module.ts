@@ -10,6 +10,7 @@ import { config } from "./config";
 import { MobilityModule } from "./mobility/mobility.module";
 import { SimulationModule } from "./simulation/simulation.module";
 import { HubManagementModule } from "./hub-management/hub-management.module";
+import { CommunityModule } from "./community/community.module";
 @Controller()
 class AppController {
   constructor(@Inject(Database) private readonly db: Database) {}
@@ -25,6 +26,7 @@ class AppController {
   imports: [
     DatabaseModule,
     AuthModule,
+    CommunityModule,
     HubsModule,
     MobilityModule,
     RentalModule,

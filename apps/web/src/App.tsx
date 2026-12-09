@@ -1,3 +1,13 @@
+import { useAccountPage } from "./hooks/useAccountPage";
+import { useSupportPage } from "./hooks/useSupportPage";
+import { AccountPage } from "./pages/AccountPage";
+import { SupportPage } from "./pages/SupportPage";
+import { HubMapPage } from "./pages/HubMapPage";
+import { AboutPage } from "./pages/AboutPage";
+import { ServiceMenu } from "./components/ServiceMenu";
+import { serviceLinks } from "./models/serviceLinks";
+import { t, useLanguage } from "./i18n/language";
+import { LanguageSwitch } from "./components/LanguageSwitch";
 import { useChargingFailures } from "./hooks/useChargingFailures";
 import { ChargingFailurePanel } from "./components/ChargingFailurePanel";
 import { useChargingManager } from "./hooks/useChargingManager";
@@ -12,7 +22,8 @@ import { useRental } from "./hooks/useRental";
 import { TripPanel } from "./components/TripPanel";
 import { ReservationList } from "./components/ReservationList";
 import { LoginForm } from "./components/LoginForm";
-import { HubCard } from "./components/HubCard";
+import { HubDirectory } from "./components/HubDirectory";
+import { HubAttentionPanel } from "./components/HubAttentionPanel";
 import { HubDetailPanel } from "./components/HubDetailPanel";
 import { VehicleSearch } from "./components/VehicleSearch";
 import { formatNumber, formatTime } from "./utils/format";
@@ -22,7 +33,32 @@ import { useHubManagement } from "./hooks/useHubManagement";
 import { HubManagementPage } from "./pages/HubManagementPage";
 import { useOperations } from "./hooks/useOperations";
 import { OperationsPage } from "./pages/OperationsPage";
+function AccountRoute({
+  onSaved,
+  onDeleted,
+  onLogout,
+}: {
+  onSaved: (name: string) => void;
+  onDeleted: () => void;
+  onLogout: () => void;
+}) {
+  const account = useAccountPage(onSaved, onDeleted);
+  return <AccountPage model={account} onLogout={onLogout} />;
+}
+
+function SupportRoute({
+  hubs,
+  signedIn,
+}: {
+  hubs: ReturnType<typeof useFoundation>["hubs"];
+  signedIn: boolean;
+}) {
+  const support = useSupportPage();
+  return <SupportPage model={support} hubs={hubs} signedIn={signedIn} />;
+}
+
 export function App() {
+  const language = useLanguage();
   const model = useFoundation();
   const chargingFailures = useChargingFailures(
     model.user,
@@ -67,25 +103,48 @@ export function App() {
     giveBack,
     busyId,
   } = useRental(model.user?.id, model.updatedAt, model.refresh);
+  const rentalHub = model.hubs.find(
+    (item) => item.id === vehicles.filter.hubId,
+  );
   if (model.booting)
     return (
       <main className="center-state" role="status">
-        Đang kết nối mạng lưới…
+        {t("Đang kết nối mạng lưới…")}
       </main>
     );
   if (!model.config)
     return (
       <main className="center-state">
-        <h1>Chưa thể kết nối</h1>
-        <p role="alert">{model.error}</p>
+        <LanguageSwitch language={language} />
+        <h1>{t("Chưa thể kết nối")}</h1>
+        <p role="alert">{t(model.error)}</p>
         <button className="primary" onClick={model.retry}>
-          Thử lại
+          {t("Thử lại")}
         </button>
       </main>
+    );
+  if (!model.user && (page === "support" || page === "about"))
+    return (
+      <div className="app-shell">
+        <header className="topbar">
+          <a className="brand" href="#/">
+            Smart E-Mobility Hub
+          </a>
+          <LanguageSwitch language={language} />
+        </header>
+        <main id="main" tabIndex={-1}>
+          {page === "support" ? (
+            <SupportRoute hubs={[]} signedIn={false} />
+          ) : (
+            <AboutPage />
+          )}
+        </main>
+      </div>
     );
   if (!model.user)
     return (
       <LoginForm
+        language={language}
         appName={model.config.appName}
         email={model.email}
         password={model.password}
@@ -97,53 +156,110 @@ export function App() {
       />
     );
   return (
-    <div className="app-shell">
+    <div
+      className={page === "home" ? "app-shell app-shell--home" : "app-shell"}
+    >
       <header className="topbar">
         <a className="brand" href="#/">
-          <span>{model.config.appName}</span>
+          <span className="brand-mark" aria-hidden="true">
+            ↗
+          </span>
+          <span>
+            {model.config.appName}
+            <small>{t("ĐHQG–HCM · MOBILITY NETWORK")}</small>
+          </span>
         </a>
         <div className="account">
+          <LanguageSwitch language={language} />
           <span>
-            {model.user.name} <small>· {model.role}</small>
+            <strong>{model.user.name}</strong>
+            <small>{model.role}</small>
           </span>
           <button
             className="secondary"
             disabled={model.busy}
             onClick={model.logout}
           >
-            Đăng xuất
+            {t("Đăng xuất")}
           </button>
         </div>
       </header>
-      <nav className="page-nav" aria-label="Điều hướng chính">
-        <a href="#/" aria-current={page === "overview" ? "page" : undefined}>
-          Tổng quan
+      <nav className="page-nav" aria-label={t("Điều hướng chính")}>
+        <a href="#/" aria-current={page === "home" ? "page" : undefined}>
+          {t("Trang chủ")}
         </a>
+        {page !== "home" &&
+          serviceLinks.map((item) => (
+            <a
+              key={item.page}
+              href={item.href}
+              aria-current={page === item.page ? "page" : undefined}
+            >
+              {t(item.title)}
+            </a>
+          ))}
         {model.user.role === "operator" && (
           <>
             <a
               href="#/simulation"
               aria-current={page === "simulation" ? "page" : undefined}
             >
-              Mô phỏng
+              {t("Mô phỏng")}
             </a>
             <a
               href="#/hubs/manage"
               aria-current={page === "hub-management" ? "page" : undefined}
             >
-              Quản lý Hub
+              {t("Quản lý Hub")}
             </a>
             <a
               href="#/operations"
               aria-current={page === "operations" ? "page" : undefined}
             >
-              Vận hành
+              {t("Vận hành")}
             </a>
           </>
         )}
       </nav>
       <main id="main" tabIndex={-1}>
-        {page === "hub-management" ? (
+        {page === "register" || page === "parking" ? (
+          <MobilityPanel
+            key={page}
+            model={mobility}
+            hubs={model.hubs}
+            mode={page}
+          />
+        ) : page === "account" ? (
+          <AccountRoute
+            key={model.user.id}
+            onSaved={model.updateDisplayName}
+            onDeleted={model.resetSession}
+            onLogout={model.logout}
+          />
+        ) : page === "support" ? (
+          <SupportRoute hubs={model.hubs} signedIn />
+        ) : page === "about" ? (
+          <AboutPage />
+        ) : page === "map" ? (
+          <>
+            <HubMapPage
+              hubs={model.hubs}
+              selectedId={hub.selectedId}
+              onSelect={hub.open}
+              loading={!model.updatedAt && !model.error}
+              error={model.error}
+            />
+            {hub.selectedId && (
+              <HubDetailPanel
+                detail={hub.detail}
+                loading={hub.loading}
+                error={hub.error}
+                onClose={hub.close}
+                onRetry={hub.retry}
+              />
+            )}
+          </>
+        ) : page === "hub-management" ? (
           <HubManagementPage model={hubManagement} />
         ) : page === "operations" ? (
           <OperationsPage model={operations} />
@@ -158,36 +274,32 @@ export function App() {
           />
         ) : (
           <>
-            <section className="hero">
-              <div>
-                <h1>{model.heading}</h1>
-                <p>
-                  Theo dõi phương tiện, chỗ đỗ và khả năng sạc tại từng điểm.
-                </p>
-              </div>
+            <ServiceMenu />
+            <section className="section-heading overview-heading">
+              <h2>{t(model.heading)}</h2>
               <div className="refresh-meta">
                 <span>
                   {model.updatedAt
-                    ? `Cập nhật ${formatTime(model.updatedAt)}`
-                    : "Đang tải dữ liệu"}
+                    ? `${t("Cập nhật ")}${formatTime(model.updatedAt)}`
+                    : t("Đang tải dữ liệu")}
                 </span>
                 <button
                   className="secondary"
                   onClick={model.refresh}
                   disabled={model.refreshing}
                 >
-                  {model.refreshing ? "Đang cập nhật…" : "Làm mới"}
+                  {model.refreshing ? t("Đang cập nhật…") : t("Làm mới ↻")}
                 </button>
               </div>
             </section>
             {model.error && (
               <p className="notice error" role="alert">
-                {model.error}
+                {t(model.error)}
                 {model.updatedAt &&
-                  " Dữ liệu hiển thị là lần cập nhật thành công gần nhất."}
+                  t(" Dữ liệu hiển thị là lần cập nhật thành công gần nhất.")}
               </p>
             )}
-            <section className="stat-grid" aria-label="Chỉ số mạng lưới">
+            <section className="stat-grid" aria-label={t("Chỉ số mạng lưới")}>
               {model.stats.map((stat) => (
                 <article className="stat-card" key={stat.label}>
                   <p>{stat.label}</p>
@@ -198,28 +310,34 @@ export function App() {
                 </article>
               ))}
             </section>
-            <section className="hubs-section">
-              <div className="section-heading">
-                <div>
-                  <h2>Các Mobility Hub</h2>
-                </div>
-                <span className="muted">
-                  {formatNumber(model.hubs.length)} Hub · bấm vào tên để xem chi
-                  tiết
-                </span>
-              </div>
-              {!model.updatedAt && !model.error && (
-                <p role="status">Đang tải các Hub…</p>
+            <HubAttentionPanel
+              items={model.hubsNeedingAttention}
+              onOpen={hub.open}
+            />
+            <HubDirectory
+              hubs={model.hubs}
+              loaded={Boolean(model.updatedAt)}
+              loading={!model.updatedAt && !model.error}
+              onOpen={hub.open}
+              rentalHubId={vehicles.filter.hubId}
+              onSelectRental={vehicles.setHubId}
+            >
+              {rentalHub && (
+                <VehicleSearch
+                  hub={rentalHub}
+                  filter={vehicles.filter}
+                  result={vehicles.result}
+                  loading={vehicles.loading}
+                  error={vehicles.error}
+                  onType={vehicles.setType}
+                  onMinBattery={vehicles.setMinBattery}
+                  onReset={vehicles.reset}
+                  onReserve={reserve}
+                  busyId={busyId}
+                  reserveError={reservations.reserveError}
+                />
               )}
-              {model.updatedAt && model.hubs.length === 0 && (
-                <p className="empty">Chưa có Hub để hiển thị.</p>
-              )}
-              <div className="hub-grid">
-                {model.hubs.map((item) => (
-                  <HubCard key={item.id} hub={item} onOpen={hub.open} />
-                ))}
-              </div>
-            </section>
+            </HubDirectory>
             <MobilityPanel model={mobility} hubs={model.hubs} />
             {model.user.role === "operator" && (
               <ChargingManager model={chargingManager} hubs={model.hubs} />
@@ -227,20 +345,6 @@ export function App() {
             {model.user.role === "operator" && (
               <ChargingFailurePanel model={chargingFailures} />
             )}
-            <VehicleSearch
-              hubs={model.hubs}
-              filter={vehicles.filter}
-              result={vehicles.result}
-              loading={vehicles.loading}
-              error={vehicles.error}
-              onHub={vehicles.setHubId}
-              onType={vehicles.setType}
-              onMinBattery={vehicles.setMinBattery}
-              onReset={vehicles.reset}
-              onReserve={reserve}
-              busyId={busyId}
-              reserveError={reservations.reserveError}
-            />
             <ReservationList
               active={reservations.active}
               history={reservations.history}
@@ -282,6 +386,7 @@ export function App() {
         )}
         <footer className="page-footer">
           <span>{model.config.appName}</span>
+          <span>{t("Di chuyển thuận tiện. Kết nối khu đô thị.")}</span>
         </footer>
       </main>
     </div>

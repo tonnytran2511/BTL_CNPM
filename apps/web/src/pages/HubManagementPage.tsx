@@ -1,3 +1,4 @@
+import { t } from "../i18n/language";
 import type { HubDetail } from "@emobility/contracts";
 import type { HubEditForm, HubManagementModel } from "../models/hubManagement";
 
@@ -6,26 +7,27 @@ export function HubManagementPage({ model }: { model: HubManagementModel }) {
     <section className="hub-admin">
       <div className="hero">
         <div>
-          <h1>Quản lý Hub và tài nguyên</h1>
-          <p>Cấu hình thông tin Hub, số chỗ đỗ và cổng sạc.</p>
+          <p className="eyebrow">OPERATOR / HUBS</p>
+          <h1>{t("Quản lý Hub và tài nguyên")}</h1>
+          <p>{t("Cấu hình thông tin Hub, số chỗ đỗ và cổng sạc.")}</p>
         </div>
         <button
           className="secondary"
           onClick={model.refresh}
           disabled={model.busy}
         >
-          Làm mới
+          {t("Làm mới ↻")}
         </button>
       </div>
       {model.error && (
         <p className="notice error" role="alert">
-          {model.error}
+          {t(model.error)}
         </p>
       )}
       <form className="hub-admin-create" onSubmit={model.submitCreate}>
-        <h2>Tạo Hub</h2>
+        <h2>{t("Tạo Hub")}</h2>
         <label>
-          Mã Hub
+          {t("Mã Hub")}
           <input
             required
             maxLength={32}
@@ -36,7 +38,7 @@ export function HubManagementPage({ model }: { model: HubManagementModel }) {
           />
         </label>
         <label>
-          Tên Hub
+          {t("Tên Hub")}
           <input
             required
             maxLength={120}
@@ -47,7 +49,7 @@ export function HubManagementPage({ model }: { model: HubManagementModel }) {
           />
         </label>
         <label>
-          Vị trí
+          {t("Vị trí")}
           <input
             required
             maxLength={240}
@@ -58,13 +60,15 @@ export function HubManagementPage({ model }: { model: HubManagementModel }) {
           />
         </label>
         <button className="primary" disabled={model.busy}>
-          Tạo Hub
+          {t("Tạo Hub")}
         </button>
       </form>
       {model.hubs.map((hub) => (
         <HubEditor key={hub.id} hub={hub} model={model} />
       ))}
-      {!model.hubs.length && !model.error && <p role="status">Đang tải Hub…</p>}
+      {!model.hubs.length && !model.error && (
+        <p role="status">{t("Đang tải Hub…")}</p>
+      )}
     </section>
   );
 }
@@ -83,10 +87,10 @@ function HubEditor({
     <article className="hub-admin-card">
       <form onSubmit={(event) => model.submitUpdate(hub.id, event)}>
         <div className="hub-admin-title-row">
-          <h2>{hub.name}</h2>
+          <h2>{t(hub.name)}</h2>
           <div className="hub-admin-title-actions">
             <button type="submit" className="text-button" disabled={model.busy}>
-              Lưu thông tin
+              {t("Lưu thông tin")}
             </button>
             <button
               type="button"
@@ -94,12 +98,12 @@ function HubEditor({
               disabled={model.busy}
               onClick={() => model.removeHub(hub.id)}
             >
-              Xóa Hub
+              {t("Xóa Hub")}
             </button>
           </div>
         </div>
         <label>
-          Tên Hub
+          {t("Tên Hub")}
           <input
             required
             value={form.name}
@@ -109,7 +113,7 @@ function HubEditor({
           />
         </label>
         <label>
-          Vị trí
+          {t("Vị trí")}
           <input
             required
             value={form.location}
@@ -123,7 +127,7 @@ function HubEditor({
           />
         </label>
         <label>
-          Trạng thái
+          {t("Trạng thái")}
           <select
             value={form.status}
             onChange={(event) =>
@@ -134,29 +138,31 @@ function HubEditor({
               )
             }
           >
-            <option value="active">Đang hoạt động</option>
-            <option value="inactive">Ngừng hoạt động</option>
+            <option value="active">{t("Đang hoạt động")}</option>
+            <option value="inactive">{t("Ngừng hoạt động")}</option>
           </select>
         </label>
       </form>
       <div className="hub-admin-resource-column">
         <form onSubmit={(event) => model.submitCapacity(hub.id, event)}>
           <div className="hub-admin-resource-heading">
-            <h3>Chỗ đỗ</h3>
+            <h3>{t("Chỗ đỗ")}</h3>
             <p className="hub-admin-resource-value">
-              {hub.parking.occupied} đang có xe · {hub.parking.held} đang được
-              giữ
+              {hub.parking.occupied}
+              {t(" đang có xe · ")}
+              {hub.parking.held}
+              {t(" đang được giữ")}
             </p>
           </div>
           <div className="hub-admin-field">
             <div className="hub-admin-field-title">
-              <label htmlFor={`hub-capacity-${hub.id}`}>Sức chứa</label>
+              <label htmlFor={`hub-capacity-${hub.id}`}>{t("Sức chứa")}</label>
               <button
                 type="submit"
                 className="text-button"
                 disabled={model.busy}
               >
-                Cập nhật sức chứa
+                {t("Cập nhật sức chứa")}
               </button>
             </div>
             <input
@@ -179,14 +185,14 @@ function HubEditor({
           <div className="hub-admin-field">
             <div className="hub-admin-field-title">
               <label htmlFor={`hub-charging-point-${hub.id}`}>
-                Mã cổng sạc
+                {t("Mã cổng sạc")}
               </label>
               <button
                 type="submit"
                 className="text-button"
                 disabled={model.busy}
               >
-                Thêm cổng sạc
+                {t("Thêm cổng sạc")}
               </button>
             </div>
             <input
@@ -206,7 +212,7 @@ function HubEditor({
         </form>
       </div>
       <div className="hub-admin-charging-points">
-        <h3>Cổng sạc</h3>
+        <h3>{t("Cổng sạc")}</h3>
         <ul className="hub-admin-resource-list">
           {hub.chargingPoints.map((point) => (
             <li key={point.id}>
@@ -217,7 +223,7 @@ function HubEditor({
                 disabled={model.busy}
                 onClick={() => model.removeChargingPoint(hub.id, point.id)}
               >
-                Xóa
+                {t("Xóa")}
               </button>
             </li>
           ))}

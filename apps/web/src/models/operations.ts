@@ -1,3 +1,4 @@
+import { locale, t } from "../i18n/language";
 import type {
   HubDetail,
   Incident,
@@ -56,7 +57,7 @@ export interface OperationsModel {
 
 export function operationTime(value: string | null) {
   return value
-    ? new Intl.DateTimeFormat("vi-VN", {
+    ? new Intl.DateTimeFormat(locale(), {
         dateStyle: "short",
         timeStyle: "short",
       }).format(new Date(value))
@@ -65,25 +66,25 @@ export function operationTime(value: string | null) {
 
 export function operationStatus(value: string) {
   const labels: Record<string, string> = {
-    open: "Đang mở",
-    resolved: "Đã xử lý",
-    pending: "Đang chờ",
-    in_progress: "Đang điều chuyển",
-    completed: "Hoàn tất",
-    cancelled: "Đã hủy",
-    active: "Đang hoạt động",
-    inactive: "Ngừng hoạt động",
+    open: t("Đang mở"),
+    resolved: t("Đã xử lý"),
+    pending: t("Đang chờ"),
+    in_progress: t("Đang điều chuyển"),
+    completed: t("Hoàn tất"),
+    cancelled: t("Đã hủy"),
+    active: t("Đang hoạt động"),
+    inactive: t("Ngừng hoạt động"),
   };
   return labels[value] ?? value;
 }
 
 export function operationActionLabel(action: OperationLogEntry["action"]) {
   const labels: Record<OperationLogEntry["action"], string> = {
-    created: "Tạo",
-    resolved: "Xử lý sự cố",
-    started: "Bắt đầu",
-    cancelled: "Hủy",
-    completed: "Hoàn tất",
+    created: t("Tạo"),
+    resolved: t("Xử lý sự cố"),
+    started: t("Bắt đầu"),
+    cancelled: t("Hủy"),
+    completed: t("Hoàn tất"),
   };
   return labels[action];
 }

@@ -1,13 +1,22 @@
+import { t } from "../i18n/language";
 import type {
   VehicleReservationState,
   VehicleReservationView,
 } from "@emobility/contracts";
 
 export const reservationStatusLabel: Record<VehicleReservationState, string> = {
-  active: "Đang giữ xe",
-  cancelled: "Đã hủy",
-  expired: "Hết hạn",
-  fulfilled: "Đã nhận xe",
+  get active() {
+    return t("Đang giữ xe");
+  },
+  get cancelled() {
+    return t("Đã hủy");
+  },
+  get expired() {
+    return t("Hết hạn");
+  },
+  get fulfilled() {
+    return t("Đã nhận xe");
+  },
 };
 
 /** Tách lượt đang giữ và lịch sử; giữ thứ tự mới nhất trước mà API đã sắp. */
