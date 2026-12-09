@@ -1,5 +1,7 @@
 # Nhật ký hỗ trợ AI
 
+09/12/2026 — Theo yêu cầu Tường tích hợp commit campus song ngữ của Mai Anh vào main, Codex cập nhật script kiểm tra UI theo luồng chọn Hub trước, thêm kiểm tra chuyển VI/EN và lưu lựa chọn, đồng bộ form sự cố theo phiên sạc hiện tại, bổ sung hồi quy HTTP/PostgreSQL cho hồ sơ, hỗ trợ công khai và đóng tài khoản. Các kiểm tra tự động và CI không thay review hay nghiệm thu của thành viên.
+
 07/12/2026 — bổ sung bàn giao trình bày: Tường xác nhận chưa có video thuyết trình/biên nhận và chọn nhóm tự thu âm. Codex chuẩn bị lời dẫn và mốc 20 phút (gồm demo 3 phút), đưa vào speaker notes; không bàn giao video thuyết trình giọng tổng hợp thay nhóm. Bằng chứng review T27 của Claude được tải qua UI, đọc log và đối chiếu lại tree merge `b7593e3`; giữ là bằng chứng supplemental của bản main+T27, không dùng thay CI có T28.
 
 07/12/2026: Theo yêu cầu Tường hoàn tất BTL và phối hợp Claude, Codex đọc master plan/GitHub/Gmail trường qua phiên đăng nhập đúng người, đồng bộ main, tích hợp evidence T27, tái hiện/sửa T28 tại repository/service thuê xe và chạy regression/cài mới. Claude được giao review chỉ đọc qua ứng dụng, không sửa file cùng Codex. Codex đồng bộ report/PPTX/demo/ZIP, ghi giới hạn và các gate đóng góp/video thuyết trình/LMS tại docs/reports/final-closing.md. Không dùng tài khoản Drive/Gmail Vy Châu làm nguồn của Tường; không giả xác nhận thành viên, buổi trình bày hoặc biên nhận nộp. Các mục bên dưới ghi trạng thái tại execution lịch sử, không thay trạng thái Git hiện tại.

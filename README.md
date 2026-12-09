@@ -89,6 +89,8 @@ npm run format:check
 
 `npm test` chạy API integration trên PostgreSQL tạm/HTTP thật và frontend tests với Vitest/jsdom. Có thể chạy riêng `npm run test:api` hoặc `npm run test:web`. Database test dùng port trống, migration/seed riêng rồi dừng/xóa **chỉ cluster test**; không ghi vào database vận hành.
 
+CI còn chạy `scripts/record-demo.mjs` trên một database demo riêng: kiểm tra chuyển VI/EN và nhớ lựa chọn sau tải lại, chọn Hub trước khi thuê/đặt đỗ, cùng năm luồng thuê xe, đỗ, phục hồi sạc, điều chuyển và mô phỏng. Script ghi kết quả từng cảnh vào `verification.json`; lỗi vẫn làm CI thất bại. Foundation kiểm tra thêm hồ sơ/tạo bài hỗ trợ và đóng tài khoản có tài nguyên đang giữ, thu hồi phiên và giữ lịch sử sau đóng.
+
 ## Cấu trúc
 
 ```text
